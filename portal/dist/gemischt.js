@@ -2,7 +2,7 @@
 /* Gemischte Wortschatz-Runde (Übungsart „Gemischt“, mode 'mix', Abschnitt 7k-gemischt in UEBERGABE-OPUS.md).
  *
  * Jedes Wort bekommt beim Start eine Übungsart, abgestuft nach dem Lernstand (records, Lernprofil):
- *   ohne Lernstand (nie gesehen)   → „Neues Wort“: ansehen, raten, umdrehen (Build 10, R10-10: kein Raten beim Zuordnen)
+ *   ohne Lernstand (nie gesehen)   → „Neues Wort“: ansehen, anhören, umdrehen (Build 10, R10-10: kein Raten beim Zuordnen)
  *   zuletzt falsch („schwierig“)    → erkennen: Zuordnen (Block aus 4–5 Paaren, ab 8 solcher Wörter) oder Auswählen
  *   einmal geübt, Stufe 0          → erinnern: Karten
  *   ab Stufe 1                     → selbst schreiben: Schreiben
@@ -14,10 +14,11 @@
  * Laufende Runden übersteht Neuladen (app.js saveRound/restoreRound mit mixSaveFields/mixRestore).
  */
 const MIX_INFO = {
-  cards: ['Karten', 'Erinnern, umdrehen, selbst einschätzen'],
+  cards: ['Karten', 'Laut sagen, umdrehen, einschätzen'],
   // neue Wörter: Karte Italienisch → Deutsch, „Gewusst“ zählt wie Erkennen (Stufe bleibt, Build 8 LP-3)
-  // Build 9 (S9-05): kein „Erinnern“ bei einem nie gesehenen Wort; raten vor dem Umdrehen hilft beim Behalten (Kornell, Hays & Bjork 2009)
-  kennen: ['Neues Wort', 'Ansehen, Bedeutung raten, umdrehen'],
+  // Build 49: nicht mehr raten – bei Fremdwörtern behält man nach dem Raten schlechter als nach dem Lesen (Butowska u. a. 2022)
+  kennen: ['Neues Wort', 'Ansehen, anhören, umdrehen'],
+  satz: ['Im Satz', 'Welches Wort fehlt?'],
   write: ['Schreiben', 'Gib die Antwort selbst ein'],
   choice: ['Auswählen', 'Tippe die passende Bedeutung an'],
   match: ['Zuordnen', 'Verbinde jedes Wort mit seiner Bedeutung']
@@ -102,7 +103,12 @@ function mixPlan(sel, pool, opts = {}) {
   recog.slice(half).forEach(([w, k]) => push(w, k));
   // Erinnern, dann Schreiben
   L[1].forEach(w => push(w, 'cards'));
-  L[2].forEach(w => push(w, 'write'));
+  // Build 49: ab Stufe 2 jedes zweite Wort im Beispielsatz (wechselnder Zusammenhang, zählt wie Schreiben)
+  let imSatz = false;
+  L[2].forEach(w => {
+    const geht = config.direction !== 'it-de' && (records[w.id]?.step || 0) >= 2 && krSatz(w);
+    push(w, geht && (imSatz = !imSatz) ? 'satz' : 'write');
+  });
   // Nur eine Übungsart (z. B. lauter sichere Wörter)? Dann mit der nächstliegenden abwechseln.
   if (n >= 3 && new Set(items.map(x => x.k)).size === 1 && items[0].k !== 'kennen') {
     const k = items[0].k;
@@ -126,7 +132,7 @@ function mixPlan(sel, pool, opts = {}) {
 }
 /* Kleines Etikett über der Karte: welche Übungsart gerade dran ist. */
 function mixKindHTML(s, kind) {
-  const [t, d] = MIX_INFO[kind] || MIX_INFO.cards;
+  const [t, d] = MIX_INFO[kind] || KR_INFO[kind] || MIX_INFO.cards;
   return `<p class="mix-kind" data-kind="${kind}"><b>${t}</b><span>${d}</span></p>`;
 }
 /* Ankündigung, wenn nach dieser Karte die Übungsart wechselt (erst nach der Antwort sichtbar). */
@@ -151,7 +157,7 @@ function mixChoiceHTML(s, w) {
     ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${s.correct ? '' : `<p class="fb-sol"><b>${esc(w.translations.join(' / '))}</b></p>`}${picked ? `<p class="fb-yours"><span>Gewählt:</span> <s>${esc(picked.translations[0])}</s> = <span lang="${lang}">${esc(picked.target)}</span></p>` : ''}${typeof exampleHTML === 'function' ? exampleHTML(w, lang) : ''}${typeof againHTML === 'function' ? againHTML(s) : ''}</div>`
     : '';
   return {
-    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display" lang="${lang}">${wordHTML(w.target)}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
+    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image && s.checked ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display ${wortLang(w.target)}" style="${wortMass(w.target)}" lang="${lang}">${wordHTML(w.target)}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
     actions: s.checked ? '<button class="button primary large" data-action="next">Weiter</button>' : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>'
   };
 }
@@ -214,7 +220,7 @@ function mixSummaryHTML(s) {
   const n = {};
   (s.kinds || []).forEach((k, i) => !(s.rep && s.rep[i]) && (n[k] = (n[k] || 0) + 1)); // Wiederholungen nicht doppelt zählen
   if (n.kennen) n.cards = (n.cards || 0) + n.kennen;
-  const parts = ['match', 'choice', 'cards', 'write'].filter(k => n[k]).map(k => `<span><span>${MIX_INFO[k][0]}</span> <b>${n[k]}</b></span>`);
+  const parts = ['match', 'choice', 'cards', 'write', 'satz'].filter(k => n[k]).map(k => `<span><span>${MIX_INFO[k][0]}</span> <b>${n[k]}</b></span>`);
   return parts.length ? `<p class="mix-summary small muted">${parts.join('')}</p>` : '';
 }
 /* Neuladen: Übungsarten, Auswahlmöglichkeiten und angefangener Zuordnen-Block (nur Wort-IDs) */

@@ -384,6 +384,7 @@ const dajeSuche = (() => {
     { t: 'Mein Fortschritt', s: 'Was du kannst, was als Nächstes dran ist', i: 'fortschritt', a: 'data-nav="fortschritt"', k: 'fortschritt lernstand statistik starken stärken schwachen schwächen kann ich ergebnisse' },
     { t: 'Merkliste', s: 'Gemerkte Übungen', i: 'sammlung', a: 'data-nav="sammlung"', k: 'merkliste gemerkt merken favoriten lesezeichen sammlung' },
     { t: 'Verlauf', s: 'Zuletzt geöffnet', i: 'verlauf', a: 'data-nav="verlauf"', k: 'verlauf zuletzt weitermachen gestern' },
+    { t: 'Quellenverzeichnis', s: 'Lehrplan und Forschung hinter daje', i: 'hilfe', a: 'data-tip-view="quellen"', k: 'quellen quellenverzeichnis studien forschung lehrplan literatur belege' },
     { t: 'Lerntipps', s: 'So lernst du sinnvoll', i: 'hilfe', a: 'data-nav="hilfe"', k: 'lerntipps tipps hilfe lernen lernmethode' },
     { t: 'Einstellungen', s: 'Schrift, Textgröße, Farbe, Sprache, Tagesziel', i: 'einstellungen', a: 'data-settings-open', k: 'einstellungen schrift schriftart schriftgrosse schriftgröße textgrosse textgröße grosser größer farbe farbwelt dunkel hell dark modus sprache oberflache oberfläche tagesziel darstellung anweisungen' },
     { t: 'Konto', s: 'Anmelden, Lernstand auf allen Geräten', i: 'account', a: 'data-acc-open', k: 'konto anmelden registrieren passwort abmelden login profil' },

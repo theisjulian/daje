@@ -1,11 +1,11 @@
 /* Redaktionell aufbereiteter Grundwortschatz (Primo anno, Anfang).
-   Kapitelzuordnung: Ciao! sowie Unità 1, Approccio, 1A und 1B.
+   Zuordnung: Lektion 0 „Primi passi“ und Lektion 1 „La città“ (Per cominciare, Parte A, Parte B).
    Zusätzliche Beispielsätze und Definitionen sind eigene Übungsformulierungen. */
 const GROUPS = [
   [
     'ciao',
     0,
-    'Ciao!',
+    'Primi passi',
     `Ciao!|Hallo!;Servus!
 i ragazzi|die Jugendlichen
 mi chiamo|ich heiße
@@ -36,7 +36,7 @@ Che lingue parli?|Welche Sprachen sprichst du?`
   [
     'approccio',
     1,
-    'Unità 1 · Approccio',
+    'La città · Per cominciare',
     `benvenuto|willkommen
 Ecco …!|Hier ist …!;Da sind …!
 la piazza|der Platz (in einer Stadt)
@@ -70,7 +70,7 @@ il gelato|das Eis;die Eiscreme`
   [
     '1a',
     2,
-    'Unità 1 · 1A',
+    'La città · Parte A',
     `abitare|wohnen
 a|in;an;bei
 lì|da;dort
@@ -114,7 +114,7 @@ insieme|zusammen;gemeinsam`
   [
     '1b',
     3,
-    'Unità 1 · 1B',
+    'La città · Parte B',
     `il giro|die Rundfahrt;der Spaziergang
 il quartiere|das Wohnviertel
 oggi|heute

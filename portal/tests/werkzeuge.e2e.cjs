@@ -376,7 +376,7 @@ async function step(name, fn) {
     assert.equal(plan.kinds.length, plan.n);
     assert.ok(new Set(plan.kinds).size >= 2, plan.kinds.join());
     // erste Karte: Etikett nennt die Übungsart, Zähler „1 / 10“
-    const kindLabel = { cards: 'Karten', kennen: 'Neues Wort', write: 'Schreiben', choice: 'Auswählen', match: 'Zuordnen' };
+    const kindLabel = { cards: 'Karten', kennen: 'Neues Wort', write: 'Schreiben', choice: 'Auswählen', match: 'Zuordnen', satz: 'Im Satz' };
     assert.equal(await q.textContent('.mix-kind b'), kindLabel[plan.kinds[0]]);
     assert.equal((await q.textContent('.session-count')).trim(), '1 / ' + plan.n);
     const seen = new Set();
@@ -401,7 +401,7 @@ async function step(name, fn) {
         await q.click('[data-action="flip"]');
         await q.click('[data-rate="yes"]');
       } else {
-        const t = await q.evaluate(() => (config.direction === 'de-it' ? session.words[session.index].target : session.words[session.index].translations[0]));
+        const t = await q.evaluate(() => sessionKind(session) === 'satz' ? krSatz(session.words[session.index]).wort : (config.direction === 'de-it' ? session.words[session.index].target : session.words[session.index].translations[0]));
         await q.fill('#answer', t);
         await q.keyboard.press('Enter');
         assert.equal(await active(q), 'next');
@@ -894,7 +894,7 @@ async function step(name, fn) {
       nav('fortschritt');
     });
     const txt = await q.textContent('.stat-grid');
-    assert.match(txt, /1 \/ 7\s*Tag in dieser Woche geübt/);
+    assert.match(txt, /1 \/ 4\s*Tag in dieser Woche geübt/);
     assert.doesNotMatch(txt, /in Folge/);
     assert.match(await q.textContent('.chapter-progress'), /2 sicher · 6 \/ \d+/);
     assert.ok(await q.locator('.chapter-progress .progress-sure').count());
@@ -976,7 +976,7 @@ async function step(name, fn) {
     await q.click('[data-weiter="heute"]');
     assert.equal(await q.evaluate(() => session && session.mode), 'mix');
     await q.evaluate(() => { rateWord(session.words[0], true, 'checked'); session = null; nav('start'); });
-    assert.match(await q.textContent('.streak.woche'), /an 1 von 7 Tagen/);
+    assert.match(await q.textContent('.streak.woche'), /an 1 von 4 Tagen/);
     assert.doesNotMatch(await q.textContent('main'), /in Folge/);
     // Lernjahr-Seite: Häkchen erst nach „Mehrere Abschnitte wählen …“; nichts breiter als der Bildschirm
     await q.goto(base + '?seite=vokabeln', { waitUntil: 'networkidle' });

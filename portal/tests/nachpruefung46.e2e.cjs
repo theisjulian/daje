@@ -285,15 +285,15 @@ async function step(name, fn) {
         const { ctx, page: p } = await fresh({ viewport: v, klasse: 9, schrift });
         await p.evaluate(() => nav('vokabeln'));
         await p.waitForTimeout(150);
-        const r = await p.evaluate(() => [...document.querySelectorAll('.ws-cover')].filter(b => b.querySelector('.wc-num') && b.querySelector('.wc-series')).map(b => {
-          const t = document.createRange(); t.selectNodeContents(b.querySelector('.wc-series'));
-          const z = b.querySelector('.wc-num'), fs = parseFloat(getComputedStyle(z).fontSize) * z.currentCSSZoom, Z = z.getBoundingClientRect();
-          const f = b.querySelector('.wc-foot').getBoundingClientRect();
-          // Ziffer: Höhe rund 0,72 em, mittig in der Zeile
-          return { luft: Math.round(Z.top + Z.height / 2 - 0.36 * fs - b.querySelector('.wc-series').getBoundingClientRect().bottom + parseFloat(getComputedStyle(b.querySelector('.wc-series')).paddingBottom)), unten: Math.round(b.getBoundingClientRect().bottom - f.bottom) };
+        // Build 48: Kacheln je Lernjahr – Name, Angaben und Fortschritt stehen untereinander, ohne sich zu berühren, und bleiben in der Kachel
+        const r = await p.evaluate(() => [...document.querySelectorAll('.ws-cover.lj')].map(b => {
+          const R = b.getBoundingClientRect(), q = s => b.querySelector(s).getBoundingClientRect(), n = q('.lj-name'), m = q('.lj-meta');
+          const k = [...b.querySelectorAll('.lj-name, .lj-meta, .lj-stand')].map(e => e.getBoundingClientRect());
+          return { luft: Math.round(m.top - n.bottom), unten: Math.round(R.bottom - Math.max(...k.map(x => x.bottom))), rechts: Math.round(R.right - Math.max(...k.map(x => x.right))) };
         }));
+        assert.equal(r.length, 3);
         await bild(p, `deckel-${v.width}-${schrift}`);
-        for (const x of r) assert.ok(x.luft >= 5 && x.unten >= 0, `${v.width} ${schrift}: ${JSON.stringify(r)}`);
+        for (const x of r) assert.ok(x.luft >= 0 && x.unten >= 6 && x.rechts >= 6, `${v.width} ${schrift}: ${JSON.stringify(r)}`);
         await ctx.close();
       }
   });

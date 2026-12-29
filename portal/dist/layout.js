@@ -810,6 +810,9 @@ document.addEventListener('keydown', e => {
     });
   };
   addEventListener('resize', bald);
+  // Build 49: Beim Hereingleiten der Seite ist der gemessene Rand um ein paar Pixel verschoben, die Leiste stand dann
+  // schief und ragte am Handy links hinaus. Nach der Bewegung neu messen.
+  ['animationend', 'animationcancel', 'transitionend'].forEach(t => document.addEventListener(t, e => e.target.contains?.(document.getElementById('listening-form')) && bald()));
   KOMPAKT.addEventListener?.('change', bald);
   const start = () => {
     const main = document.getElementById('main');

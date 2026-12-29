@@ -445,18 +445,6 @@ function activeDays() {
   });
   return days;
 }
-function learningStreak() {
-  const days = activeDays();
-  const d = new Date();
-  const today = days.has(dateKey(d));
-  if (!today) d.setDate(d.getDate() - 1);
-  let n = 0;
-  while (days.has(dateKey(d))) {
-    n++;
-    d.setDate(d.getDate() - 1);
-  }
-  return { n, today };
-}
 function exportProgress() {
   const p = activeProfile(),
     payload = {
@@ -467,6 +455,7 @@ function exportProgress() {
         name: p.name,
         createdAt: p.createdAt,
         goal: p.goal,
+        weekGoal: p.weekGoal,
         records: p.records,
         history: p.history,
         portal: p.portal || null
@@ -563,6 +552,7 @@ function validateLegacyProgressBackup(data) {
         ? p.createdAt
         : new Date().toISOString(),
     goal: [5, 10, 20].includes(p.goal) ? p.goal : 10,
+    ...([3, 4, 5].includes(p.weekGoal) ? { weekGoal: p.weekGoal } : {}),
     records: safeRecords,
     history: safeHistory
   };
@@ -618,10 +608,9 @@ function progressV2() {
         count: p.history[key]?.attempts || 0
       };
     }),
-    max = Math.max(1, ...days.map(d => d.count)),
-    week = days.filter(d => act.has(d.date)).length;
+    max = Math.max(1, ...days.map(d => d.count));
   $('main').innerHTML =
-    `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${esc(p.name)} · Du siehst, was du geübt hast und was als Nächstes dran ist.</p></div><div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div><p class="small muted">${today.ids.length >= goal ? 'Dein selbst gewähltes Tagesziel ist erreicht.' : 'Ein kleines Ziel, das zu deinem Tag passt.'}</p><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label><button class="button primary" data-nav="lernen">Eine Runde üben</button></section><section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div></section></div><div class="stat-grid"><div class="stat-box glass"><b>${week}<small> / 7</small></b><span>${week === 1 ? 'Tag in dieser Woche geübt' : 'Tage in dieser Woche geübt'}</span></div><div class="stat-box glass"><b>${items.length}</b><span>verschiedene Wörter geübt</span></div><div class="stat-box glass"><b>${due.length}</b><span>heute wiederholen</span></div></div><section class="panel glass"><h2>Was ist als Nächstes dran?</h2><div class="session-actions" style="justify-content:flex-start"><button class="button primary" data-action="due" ${due.length ? '' : 'disabled'}>${due.length === 1 ? '1 Wort zum Wiederholen' : due.length > HEUTE_MAX ? `${Math.min(20, config.count || 10)} von ${due.length} wiederholen` : due.length + ' Wörter zum Wiederholen'}</button><button class="button secondary" data-action="difficult" ${hard.length ? '' : 'disabled'}>${hard.length === 1 ? '1 Wort zum Festigen' : hard.length + ' Wörter zum Festigen'}</button>${typeof schnellBereit === 'function' && schnellBereit() ? '<button class="button secondary" data-ws="schnell-alle">Schnell erkennen · 1 Minute</button>' : ''}</div>${Object.keys(p.history).length === 0 && items.length ? '<p class="small muted">Deine bisherigen Einträge wurden übernommen. Der Tagesverlauf wird ab jetzt aufgezeichnet.</p>' : ''}<p class="small muted">Karten schätzt du selbst ein, Schreibantworten werden automatisch verglichen. Das ist keine Note.</p></section>${chapterProgressHTML()}${portalProgressSummary()}<section class="backup-panel glass"><div><div class="eyebrow">DEIN FORTSCHRITT GEHÖRT DIR</div><h2>Mitnehmen statt neu anfangen.</h2><p>${typeof ACC !== 'undefined' && ACC.user ? 'Dein Lernstand ist in deinem Konto gespeichert. Zusätzlich kannst du ihn als Datei sichern.' : 'Dein Lernstand liegt nur in diesem Browser. Sichere ihn als Datei und importiere ihn auf einem anderen Gerät.'}</p></div><div class="backup-actions"><button class="button primary" data-extra="export">Lernstand sichern</button><button class="button secondary" data-extra="import">Datei importieren</button><button class="quiet small" data-extra="profiles">Profile verwalten</button><button class="quiet small" data-action="reset-progress">Dieses Profil zurücksetzen</button></div></section>`;
+    `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${esc(p.name)} · Du siehst, was du geübt hast und was als Nächstes dran ist.</p></div><div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div><p class="small muted">${today.ids.length >= goal ? 'Dein selbst gewähltes Tagesziel ist erreicht.' : 'Ein kleines Ziel, das zu deinem Tag passt.'}</p><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label>${wochenZielHTML()}<button class="button primary" data-nav="lernen">Eine Runde üben</button></section><section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div></section></div><div class="stat-grid"><div class="stat-box glass"><b>${wochenStand().n}<small> / ${wochenZiel()}</small></b><span>${wochenStand().n === 1 ? 'Tag in dieser Woche geübt' : 'Tage in dieser Woche geübt'}</span></div><div class="stat-box glass"><b>${items.length}</b><span>verschiedene Wörter geübt</span></div><div class="stat-box glass"><b>${due.length}</b><span>heute wiederholen</span></div></div><section class="panel glass"><h2>Was ist als Nächstes dran?</h2><div class="session-actions" style="justify-content:flex-start"><button class="button primary" data-action="due" ${due.length ? '' : 'disabled'}>${due.length === 1 ? '1 Wort zum Wiederholen' : due.length > HEUTE_MAX ? `${Math.min(20, config.count || 10)} von ${due.length} wiederholen` : due.length + ' Wörter zum Wiederholen'}</button><button class="button secondary" data-action="difficult" ${hard.length ? '' : 'disabled'}>${hard.length === 1 ? '1 Wort zum Festigen' : hard.length + ' Wörter zum Festigen'}</button>${typeof schnellBereit === 'function' && schnellBereit() ? '<button class="button secondary" data-ws="schnell-alle">Schnell erkennen · 1 Minute</button>' : ''}</div>${Object.keys(p.history).length === 0 && items.length ? '<p class="small muted">Deine bisherigen Einträge wurden übernommen. Der Tagesverlauf wird ab jetzt aufgezeichnet.</p>' : ''}<p class="small muted">Karten schätzt du selbst ein, Schreibantworten werden automatisch verglichen. Das ist keine Note.</p></section>${chapterProgressHTML()}${portalProgressSummary()}<section class="backup-panel glass"><div><div class="eyebrow">DEIN FORTSCHRITT GEHÖRT DIR</div><h2>Mitnehmen statt neu anfangen.</h2><p>${typeof ACC !== 'undefined' && ACC.user ? 'Dein Lernstand ist in deinem Konto gespeichert. Zusätzlich kannst du ihn als Datei sichern.' : 'Dein Lernstand liegt nur in diesem Browser. Sichere ihn als Datei und importiere ihn auf einem anderen Gerät.'}</p></div><div class="backup-actions"><button class="button primary" data-extra="export">Lernstand sichern</button><button class="button secondary" data-extra="import">Datei importieren</button><button class="quiet small" data-extra="profiles">Profile verwalten</button><button class="quiet small" data-action="reset-progress">Dieses Profil zurücksetzen</button></div></section>`;
 }
 function tipVisual(t) {
   switch (t.visual) {
@@ -901,15 +890,10 @@ function reviewGrund(x) {
   // Build 15 (L15-04): ohne Trefferquote („0 von 10 richtig“ entmutigt und ist keine Empfehlung)
   return `vor ${d} ${d === 1 ? 'Tag' : 'Tagen'} geübt · nochmal sichern`;
 }
-/* Woche statt Serie: an wie vielen der letzten 7 Tage geübt wurde, mit 7 Punkten (wie „Mein Fortschritt“, EMPIRIE W8). */
+/* Woche statt Serie (Build 49): Montag bis Sonntag, eigenes Ziel mit freien Tagen (anreiz.js); montags neu, ohne Rückblick. */
 function wocheHTML(heute = '') {
-  const act = activeDays(),
-    days = Array.from({ length: 7 }, (_, i) => {
-      const d = new Date();
-      d.setDate(d.getDate() - 6 + i);
-      return act.has(dateKey(d));
-    }),
-    n = days.filter(Boolean).length;
+  const { tage, n, ziel } = wochenStand();
   if (!n) return '';
-  return `<button class="streak woche" data-nav="fortschritt" aria-label="An ${n} von 7 Tagen geübt"><span class="w7" aria-hidden="true">${days.map(x => `<i${x ? ' class="on"' : ''}></i>`).join('')}</span><span class="w-text"><span aria-hidden="true">an ${n} von 7 Tagen</span>${heute}</span></button>`;
+  const text = n >= ziel ? 'Wochenziel geschafft' : `diese Woche an ${n} von ${ziel} Tagen`;
+  return `<button class="streak woche${n >= ziel ? ' ist-da' : ''}" data-nav="fortschritt" aria-label="${n >= ziel ? `Wochenziel geschafft: an ${n} Tagen geübt` : `Diese Woche an ${n} von ${ziel} Tagen geübt`}"><span class="w7" aria-hidden="true">${tage.map(t => `<i class="${t.on ? 'on' : ''}${t.heute ? ' heute' : ''}"></i>`).join('')}</span><span class="w-text"><span aria-hidden="true">${text}</span>${heute}</span></button>`;
 }

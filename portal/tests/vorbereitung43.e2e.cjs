@@ -556,8 +556,8 @@ const NEU = [
       const kopf = await p.textContent('.page-head');
       await p.locator('.ws-unit-go').first().click();
       const d = await p.textContent('#ws-train-dialog');
-      const da = /schon geübt/.test(start) && /0 geübt/.test(kopf) && /Empfohlen/.test(d) && /Lernstand/.test(d);
-      const weg = !/geübt/.test(start) && !/geübt/.test(kopf) && !/Empfohlen|Lernstand/.test(d);
+      const da = /Noch nicht begonnen/.test(start) && /0 von \d+ geübt/.test(kopf) && /Empfohlen/.test(d) && /Lernstand/.test(d);
+      const weg = !/geübt|begonnen/.test(start) && !/geübt/.test(kopf) && !/Empfohlen|Lernstand/.test(d);
       assert.ok(lernend ? da : weg, (lernend ? 'Lernende' : 'Lehrkraft') + ': ' + kopf + ' | ' + d.slice(0, 160));
       assert.equal(await p.locator('#ws-train-dialog [data-ws="print-dialog"]').count(), lernend ? 0 : 1);
       await ctx.close();

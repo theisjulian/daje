@@ -91,7 +91,7 @@ const PRIMARY_NAV = [
 const TAB_NAV = PRIMARY_NAV.filter(([r]) => r !== 'sammlung' && r !== 'pruefung');
 const SECONDARY_NAV = [
   ['fortschritt', 'Mein Fortschritt'],
-  ['hilfe', 'Lerntipps'],
+  ['hilfe', 'Hilfe und Quellen'],
   ['redaktion', 'Eigene Übungen']
 ];
 const NAV_GROUP = {

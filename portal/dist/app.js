@@ -79,10 +79,13 @@ const modeNames = {
   photo: 'Bildimpulse',
   definition: 'Erklärungen',
   match: 'Zuordnen',
-  mix: 'Gemischt'
+  mix: 'Gemischt',
+  satz: 'Im Satz',
+  buchstaben: 'Buchstaben verschwinden',
+  hoeren: 'Hören und schreiben'
 };
 const chapterName = () =>
-  config.chapter === '1' ? 'Unità 1' : GROUPS.find(g => g[0] === config.chapter)?.[2] || 'Unità 1';
+  config.chapter === '1' ? 'La città' : GROUPS.find(g => g[0] === config.chapter)?.[2] || 'La città';
 const dateKey = d =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const nowDate = () => dateKey(new Date());
@@ -314,7 +317,7 @@ function nav(next) {
       grammatik: 'Grammatik',
       zahlen: 'Zahlen, Uhrzeit, Datum',
       quellen: 'Rechtliches und Quellen',
-      hilfe: 'Lerntipps'
+      hilfe: 'Hilfe'
     }[next] || 'Mein Lernbereich';
   render();
   window.dajeMarkPruefung?.();
@@ -373,18 +376,18 @@ function home() {
     eligible = available().length;
   $('main').innerHTML =
     `<button class="quiet back-link" data-nav="vokabeln">Wortschatz</button><header class="page-head"><h1>Heute üben</h1></header>
- ${recommendationHTML()}<div class="training-layout"><section class="panel glass"><h3>Dein Lernstoff</h3><button class="chapter-choice chapter-row ${config.chapter === 'ciao' ? 'selected' : ''}" data-chapter="ciao" aria-pressed="${config.chapter === 'ciao'}"><span class="chapter-num">Ciao</span><span><b>Die ersten Worte</b><small>Ciao! · ${WORDS.filter(w => w.group === 'ciao').length} Einträge</small></span><span class="chapter-check" aria-hidden="true"></span></button><button class="chapter-choice chapter-row ${config.chapter !== 'ciao' ? 'selected' : ''}" data-chapter="1" aria-pressed="${config.chapter !== 'ciao'}"><span class="chapter-num">1</span><span><b>Benvenuti a Torino</b><small>Unità 1 · ${WORDS.filter(w => w.order > 0).length} Einträge</small></span><span class="chapter-check" aria-hidden="true"></span></button><div class="subchapters" aria-label="Teilkapitel">${[
-   ['1', 'Gesamt'],
-   ['approccio', 'Approccio'],
-   ['1a', '1A'],
-   ['1b', '1B']
+ ${recommendationHTML()}<div class="training-layout"><section class="panel glass"><h3>Dein Lernstoff</h3><button class="chapter-choice chapter-row ${config.chapter === 'ciao' ? 'selected' : ''}" data-chapter="ciao" aria-pressed="${config.chapter === 'ciao'}"><span class="chapter-num">0</span><span><b lang="it">Primi passi</b><small>${WORDS.filter(w => w.group === 'ciao').length} Wörter</small></span><span class="chapter-check" aria-hidden="true"></span></button><button class="chapter-choice chapter-row ${config.chapter !== 'ciao' ? 'selected' : ''}" data-chapter="1" aria-pressed="${config.chapter !== 'ciao'}"><span class="chapter-num">1</span><span><b lang="it">La città</b><small>${WORDS.filter(w => w.order > 0).length} Wörter</small></span><span class="chapter-check" aria-hidden="true"></span></button><div class="subchapters" aria-label="Teilkapitel">${[
+   ['1', 'Ganze Lektion'],
+   ['approccio', 'Per cominciare'],
+   ['1a', 'Parte A'],
+   ['1b', 'Parte B']
  ]
    .map(
      ([v, l]) => `<button data-chapter="${v}" aria-pressed="${config.chapter === v}">${l}</button>`
    )
    .join(
      ''
-   )}</div><div class="seg" aria-label="Lernumfang"><button data-scope="nur" aria-pressed="${config.scope === 'nur'}">Nur diese Auswahl</button><button data-scope="bis" aria-pressed="${config.scope === 'bis'}">Alles bis hier</button></div><p class="selection-note">${esc(chapterName())} · ${total} Einträge${config.scope === 'bis' ? ' einschließlich der vorherigen Abschnitte' : ''}</p></section>
+   )}</div><div class="seg" aria-label="Lernumfang"><button data-scope="nur" aria-pressed="${config.scope === 'nur'}">Nur diese Auswahl</button><button data-scope="bis" aria-pressed="${config.scope === 'bis'}">Alles bis hier</button></div><p class="selection-note">${esc(chapterName())} · ${total} Wörter${config.scope === 'bis' ? ' einschließlich der vorherigen Abschnitte' : ''}</p></section>
  <section class="panel glass"><h3>So möchtest du lernen</h3><div class="mode-list">${[
    ['cards', 'Karten', 'Denken, umdrehen, einschätzen'],
    ['write', 'Schreiben', 'Aus dem Gedächtnis eingeben'],
@@ -543,6 +546,8 @@ function help() {
 const istWendung = w => /^it-redemittel-/.test(String(w?.id || ''));
 function start(custom, mode, meta) {
   if ((custom || []).length && custom.every(istWendung) && ['write', 'definition', 'photo'].includes(mode || config.mode)) mode = 'mix';
+  if ((mode || config.mode) === 'erinnern') return krErinnern(custom || available(), meta);
+  if (krIst(mode || config.mode)) custom = krWoerter(mode || config.mode, custom || available());
   const prev = session;
   const info = roundInfo(meta, prev, custom || available());
   if ((mode || config.mode) === 'match') {
@@ -579,7 +584,9 @@ function start(custom, mode, meta) {
   session.fresh = session.words.filter(w => !records[w.id]).map(w => w.id);
   // Gemischt (gemischt.js): Reihenfolge und Übungsart je Wort festlegen; „Ganze Lektion abfragen“ schreibt jedes Wort (R10-04)
   if (session.mode === 'mix') Object.assign(session, mixPlan(session.words, words, { ganz: !!session.meta?.src?.ganz }));
+  if (session.mode === 'buchstaben') Object.assign(session, krBuchstabenPlan(words));
   if (!(Array.isArray(session.rep) && session.rep.length === session.words.length)) session.rep = session.words.map(() => 0);
+  session.etappe = etappenStart();
   weiterRunde(session, words);
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -628,14 +635,15 @@ function renderSession() {
   const kind = sessionKind(s);
   if (kind === 'match') return renderMixMatch();
   // Kennenlernen (neue Wörter in Gemischt): immer Italienisch → Deutsch
-  const reverse = kind === 'kennen' || config.direction === 'it-de' || istWendung(w),
+  const kreativ = krIst(kind),
+    reverse = !kreativ && (kind === 'kennen' || config.direction === 'it-de' || istWendung(w)),
     photo = kind === 'photo',
     def = kind === 'definition',
     cards = kind === 'cards' || kind === 'kennen',
     prompt = def ? w.def : reverse ? w.target : promptDe(w),
     answer = photo || def || !reverse ? w.target : w.translations.join(' / ');
   $('breadcrumb').textContent = `${modeNames[s.mode]} · ${w.label}`;
-  const feedback = s.checked
+  const feedback = s.checked && !kreativ
     ? wordFeedbackHTML(s, w, answer, photo || def || !reverse ? config.language : 'de')
     : '';
   // Tipp/Tippfehler-Hinweis direkt unter dem Eingabefeld, über den Akzent-Tasten: bleibt bei offener Tastatur sichtbar
@@ -645,12 +653,12 @@ function renderSession() {
     !cards && !s.checked
       ? `<form class="answer-form" id="answer-form"><label class="small muted" for="answer">${photo || def || !reverse ? 'Auf ' + portalLang(config.language) + (WITH_ARTICLE.test(w.target) ? ', mit Artikel' : '') : 'Auf Deutsch'}</label><input class="answer-input" id="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="${photo || def || !reverse ? config.language : 'de'}" placeholder="Deine Antwort" enterkeyhint="go" value="${esc(s.draft || '')}" required>${hintBox}${(photo || def || !reverse) && config.language === 'it' && typeof vbKeys === 'function' ? vbKeys() : ''}<button class="button primary" type="submit">Prüfen</button><button class="button secondary" type="button" data-action="word-hint">Tipp</button></form>`
       : '';
-  const choice = kind === 'choice' ? mixChoiceHTML(s, w) : null;
+  const choice = kind === 'choice' ? mixChoiceHTML(s, w) : kreativ ? krKarte(s, w, kind) : null;
   const content = choice
     ? choice.content
     : photo
-    ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
-    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? (kind === 'kennen' ? 'Bedeutung' : 'Lösung') : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : ''}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${(cards && s.flipped) || (!cards && !def && reverse && s.checked) ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
+    ? `<div class="flashcard photo-card"><img src="${PHOTOS[w.photo].file}" alt="${PHOTOS[w.photo].alt}"><div class="photo-content"><div class="eyebrow">Auf Italienisch?</div>${s.checked ? `<div class="word-display ${wortLang(answer)}" style="${wortMass(answer)}" lang="${config.language}">${esc(answer)}</div>${speakHTML(w)}` : ''}${form}${feedback}</div></div>`
+    : `<div class="flashcard ${cards && !s.flipped ? 'tappable' : ''}" ${cards && !s.flipped ? 'data-action="flip"' : ''}><div class="eyebrow">${def ? 'Welcher Begriff?' : s.flipped ? (kind === 'kennen' ? 'Bedeutung' : 'Lösung') : reverse ? portalLang(config.language) : 'Deutsch'}</div>${w.image && !(cards && s.flipped) && !(reverse && !s.checked) ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}${cards && s.flipped ? `<p class="card-question" ${reverse ? `lang="${config.language}"` : ''}>${esc(prompt)}</p>` : ''}<div class="word-display ${def ? 'is-definition' : wortLang(cards && s.flipped ? answer : prompt)}" style="${wortMass(cards && s.flipped ? answer : prompt)}" ${(s.flipped ? !reverse : reverse) || def ? `lang="${config.language}"` : ''}>${wordHTML(cards && s.flipped ? answer : prompt)}</div>${(cards && s.flipped) || kind === 'kennen' || (!cards && !def && reverse && s.checked) ? speakHTML(w) : ''}${cards && s.flipped && w.example ? `<p class="card-example" lang="${config.language}">${esc(w.example)}</p>` : ''}${cards && s.flipped && w.contrast ? `<p class="card-contrast"><b>Unterscheide</b><span lang="${config.language}">${esc(w.contrast)}</span></p>` : ''}${cards && s.flipped ? wordLinksHTML(w, config.language) : ''}${cards && s.flipped && w.related ? relatedHTML(w.related) : ''}${cards ? '' : form + feedback}</div>`;
   const actions = choice
     ? choice.actions
     : cards
@@ -663,9 +671,13 @@ function renderSession() {
       ? '<button class="button primary large" data-action="next">Weiter</button>'
       : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>';
   $('main').innerHTML =
-    `${sessionTopHTML(s, s.index, s.index + 1)}<section class="session">${s.mode === 'mix' ? mixKindHTML(s, kind) : ''}${content}<div class="session-actions">${actions}</div>${s.mode === 'mix' ? mixNextHTML(s, kind) : ''}</section>`;
+    `${sessionTopHTML(s, s.index, s.index + 1)}<section class="session">${s.mode === 'mix' || kreativ ? mixKindHTML(s, kind) : ''}${content}<div class="session-actions">${actions}</div>${s.mode === 'mix' ? mixNextHTML(s, kind) : ''}</section>`;
   if ($('answer') && typeof vbLastInput !== 'undefined') vbLastInput = $('answer');
   saveRound();
+  if (kind === 'hoeren' && !s.checked && !s.hint && s.gehoert !== s.index) {
+    s.gehoert = s.index;
+    krSprich(0.9);
+  }
   sessionFocus(s);
   if (s.checked || s.hint || (cards && s.flipped)) sessionReveal();
 }
@@ -690,6 +702,10 @@ function sessionReveal() {
 }
 /* Wort mit Schrägstrichen anzeigen (Build 9, S9-14/S9-22): Endungen wie „biondo/-a“, „-essa“ bleiben am Wort (kein Umbruch
    zwischen „/“ und „-a“), sonst darf nach „/“ umbrochen werden („il/la“, „tra/fra“). textContent bleibt unverändert. */
+/* Build 48: Schriftgröße der Karte nach dem längsten Wort (--wl, CSS), damit auf dem Handy kein Wort getrennt wird;
+   lange Wendungen (über 28 Zeichen) eine Stufe kleiner. */
+const wortMass = t => `--wl:${Math.max(4, ...String(t || '').split(/[\s/–-]+/).map(w => w.length))}`;
+const wortLang = t => (String(t || '').length > 28 ? 'is-lang' : '');
 function wordHTML(t) {
   return String(t ?? '')
     .split(/(\s+)/)
@@ -733,6 +749,7 @@ function requeueWord(s, w, kind, from) {
   if (s.kinds) while (p < s.words.length && p > 0 && s.kinds[p] === 'match' && s.kinds[p - 1] === 'match' && s.blk[p] === s.blk[p - 1]) p++;
   s.words.splice(p, 0, w);
   s.rep.splice(p, 0, 1);
+  if (s.phase) s.phase.splice(p, 0, s.phase[s.index]);
   if (s.kinds) {
     s.kinds.splice(p, 0, kind || 'cards');
     s.blk.splice(p, 0, -1);
@@ -764,6 +781,7 @@ function sessionCountHTML(s, n) {
     pos = s.words.slice(0, Math.min(n, total)).filter((w, i) => !rep[i]).length;
   // Build 42 (L41-10): Vorschau neuer Wörter („Ganze Lektion abfragen“) zählt für sich, danach 1 / 10 fürs Schreiben
   const neu = Math.min(n, total);
+  if (s.phase) return `${neu} / ${total}`;
   if (rep[neu - 1] === 2) return `<span>Neu</span> ${rep.slice(0, neu).filter(r => r === 2).length} / ${rep.filter(r => r === 2).length}`;
   return `${Math.max(1, pos)} / ${base}${extra ? `<small class="session-rep" title="Wiederholungen in dieser Runde"> +${extra}</small>` : ''}`;
 }
@@ -778,7 +796,7 @@ function saveRound() {
     const ids = l => (l || []).map(w => w.id);
     sessionStorage.setItem(
       ROUND_KEY,
-      JSON.stringify({ t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, si: s.secondIds || [], hi: s.hinted || [], nw: s.fresh || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
+      JSON.stringify({ ...krSaveFields(s), t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, si: s.secondIds || [], hi: s.hinted || [], nw: s.fresh || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
     );
   } catch {}
 }
@@ -800,6 +818,7 @@ function restoreRound() {
   const pool = r.p ? get(r.p).filter(Boolean) : words;
   if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
   session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null, rep: Array.isArray(r.rp) && r.rp.length === words.length ? r.rp : words.map(() => 0), second: r.sc || 0, secondIds: Array.isArray(r.si) ? r.si : [], hinted: Array.isArray(r.hi) ? r.hi : [], fresh: Array.isArray(r.nw) ? r.nw : [], wrongInput: r.wi || '', againNow: !!r.an };
+  if (!krRestore(session, r, byId)) return (session = null), forgetRound(), false;
   if (r.m === 'mix' && !mixRestore(session, r, byId)) return (session = null), forgetRound(), false;
   renderSession();
   return true;
@@ -932,15 +951,16 @@ function relatedHTML(r) {
 function checkAnswer() {
   const s = session,
     w = s.words[s.index],
-    raw = $('answer').value.trim();
+    raw = krRoh($('answer').value.trim(), sessionKind(s));
   if (!raw) return;
   s.draft = raw;
   const kind = sessionKind(s);
-  const rev = istWendung(w) || !(kind === 'photo' || kind === 'definition' || config.direction === 'de-it');
-  const result = TheisGrading.compare(w, raw, rev, rev ? gleicheStichwoerter(w) : siblingsOf(w));
+  const rev = !krIst(kind) && (istWendung(w) || !(kind === 'photo' || kind === 'definition' || config.direction === 'de-it'));
+  const wort = krWort(w, kind);
+  const result = TheisGrading.compare(wort, raw, rev, rev ? gleicheStichwoerter(w) : siblingsOf(w));
   if (result.status === 'hint') {
     s.usedHint = true;
-    s.hint = TheisGrading.hint(w, result.kind, rev, 1, result);
+    s.hint = TheisGrading.hint(wort, result.kind, rev, 1, result);
     renderSession();
     return;
   }
@@ -961,6 +981,7 @@ function checkAnswer() {
   s.checked = true;
   s.hint = '';
   s.hintLevel = 0;
+  if (krWerten(s, w, kind)) return renderSession();
   if (isRepeat(s)) secondTry(s, w, s.correct, 'checked');
   else {
     if (s.correct && s.usedHint) {
@@ -1073,7 +1094,7 @@ function finish() {
   // Tagesziel in dieser Runde erreicht: als Teil der Ergebnis-Karte statt als Meldung über den Knöpfen (S9-06)
   const goal = s.goalHit ? `<p class="erg-goal">Tagesziel geschafft</p>` : '';
   $('main').innerHTML =
-    `<section class="round-result erg glass" style="border-radius:var(--r-xl, 28px)" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${ganzHTML}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions erg-acts">${acts.length > 1 ? `<button class="button primary" ${acts[0][0]}>${acts[0][1]}</button><div class="erg-zweit">${acts.slice(1).map(([a, t]) => `<button class="button quiet" ${a}>${t}</button>`).join('')}</div>` : acts.map(([a, t]) => `<button class="button primary" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:var(--r-xl, 28px)" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${ganzHTML}${etappenErgebnisHTML(s)}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions erg-acts">${acts.length > 1 ? `<button class="button primary" ${acts[0][0]}>${acts[0][1]}</button><div class="erg-zweit">${acts.slice(1).map(([a, t]) => `<button class="button quiet" ${a}>${t}</button>`).join('')}</div>` : acts.map(([a, t]) => `<button class="button primary" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 document.addEventListener('click', e => {
@@ -1156,9 +1177,9 @@ document.addEventListener('click', e => {
     }
     session.hintLevel += 1;
     session.hint = TheisGrading.hint(
-      session.words[session.index],
+      krWort(session.words[session.index], sessionKind(session)),
       undefined,
-      istWendung(session.words[session.index]) || !(['photo', 'definition'].includes(sessionKind(session)) || config.direction === 'de-it'),
+      !krIst(sessionKind(session)) && (istWendung(session.words[session.index]) || !(['photo', 'definition'].includes(sessionKind(session)) || config.direction === 'de-it')),
       session.hintLevel
     );
     return renderSession();
@@ -1197,6 +1218,7 @@ document.addEventListener('click', e => {
     session.correct = false;
     session.wrongInput = '';
     session.feedback = 'Das übst du noch. Die Lösung lautet:';
+    if (krWerten(session, w, sessionKind(session))) return renderSession();
     if (isRepeat(session)) secondTry(session, w, false, 'checked');
     else {
       rateWord(w, false, 'checked');

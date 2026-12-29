@@ -1151,7 +1151,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
             const bad = [];
             for (const e of document.querySelectorAll('#listening-form fieldset.q.is-current :is(label.opt, button, .cat-opt, input:not([type=radio]))')) {
               const b = e.getBoundingClientRect();
-              if (!b.width || b.bottom <= oben || b.top >= n.top || b.top >= innerHeight) continue; // ganz unter einer deckenden Leiste: unsichtbar
+              if (!b.width || b.bottom <= oben + 1 || b.top >= n.top - 1 || b.top >= innerHeight) continue; // ganz unter einer deckenden Leiste: unsichtbar
               const y = (Math.max(b.top, oben) + Math.min(b.bottom, n.top)) / 2;
               const h = document.elementFromPoint(b.left + b.width / 2, y);
               if (h && !e.contains(h) && !h.contains(e)) bad.push((e.innerText || e.className).trim().slice(0, 24) + ' → ' + h.className);

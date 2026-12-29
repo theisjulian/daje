@@ -186,12 +186,18 @@ function ixPlace(box, slot, chip) {
 }
 
 /* ---------- Auswahl-Lücken ---------- */
+/* Build 48: jede Möglichkeit mit ihrem Schrägstrich untrennbar (.gc-w), dazwischen ein Leerzeichen – die Auswahl bricht im
+   Fließtext um wie Wörter, statt als starrer Kasten in die nächste Zeile zu springen. */
+const ixChoiceOpts = (opts, current) =>
+  opts
+    .map((o, i) => `<span class="gc-w"><button type="button" class="gc-o" data-ix-opt="${esc(o)}"${current === undefined ? '' : ` aria-pressed="${o === current}"`}>${esc(o)}</button>${i < opts.length - 1 ? '<span class="gc-sep" aria-hidden="true">/</span>' : ''}</span>`)
+    .join(' ');
 function ixChoiceGap(q, id, n, val, ok, checked) {
   const g = q.gaps.find(v => v.id === id);
   const opts = [...g.options].sort((a, b) => a.localeCompare(b));
   const m = checked && val ? (ok ? ' is-correct' : ' is-wrong') : checked ? ' is-wrong' : '';
   if (val) return `<span class="gc is-set${m}" data-ix-gc="${esc(q.id)}" data-part="${esc(id)}"><button type="button" class="gc-pick" data-ix-open aria-label="Lücke ${n}: ${esc(val)} (ändern)">${esc(val)}</button></span>`;
-  return `<span class="gc${m}" data-ix-gc="${esc(q.id)}" data-part="${esc(id)}" role="group" aria-label="Lücke ${n}">${opts.map(o => `<button type="button" class="gc-o" data-ix-opt="${esc(o)}">${esc(o)}</button>`).join('<span class="gc-sep" aria-hidden="true">/</span>')}</span>`;
+  return `<span class="gc${m}" data-ix-gc="${esc(q.id)}" data-part="${esc(id)}" role="group" aria-label="Lücke ${n}">${ixChoiceOpts(opts)}</span>`;
 }
 function ixChoiceOpen(span, current) {
   const q = ixQ(span.dataset.ixGc);
@@ -199,10 +205,7 @@ function ixChoiceOpen(span, current) {
   const lbl = span.dataset.gapName || (span.querySelector('.gc-pick')?.getAttribute('aria-label') || '').replace(/:.*$/, '');
   span.className = 'gc is-open';
   if (lbl) span.setAttribute('role', 'group'), span.setAttribute('aria-label', lbl), (span.dataset.gapName = lbl);
-  span.innerHTML = [...g.options]
-    .sort((a, b) => a.localeCompare(b))
-    .map(o => `<button type="button" class="gc-o" data-ix-opt="${esc(o)}" aria-pressed="${o === current}">${esc(o)}</button>`)
-    .join('<span class="gc-sep" aria-hidden="true">/</span>');
+  span.innerHTML = ixChoiceOpts([...g.options].sort((a, b) => a.localeCompare(b)), current);
   span.querySelector('[aria-pressed="true"]')?.focus();
 }
 

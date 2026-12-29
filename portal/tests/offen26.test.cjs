@@ -83,13 +83,13 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
   const app = read('app.js'), V = read('views.js');
   const escSrc = /const esc = s =>[\s\S]*?;\n/.exec(app)[0];
   const richSrc = /const RICH = \[[\s\S]*?\n\];\nfunction rich\(t\) \{[\s\S]*?\n\}\n/.exec(V)[0];
-  const gapSrc = /function gapHTML\(text, fn\) \{[\s\S]*?\n\}\n/.exec(V)[0];
+  const gapSrc = /function gapHTML\(text, fn[^)]*\) \{[\s\S]*?\n\}\n/.exec(V)[0];
   vm.runInContext(escSrc.replace(/^const /, 'var ') + richSrc.replace(/^const /, 'var ') + 'var GAP_MARK = /\\[\\[([a-z0-9-]+)\\]\\]/g;\n' + gapSrc + ';this.gapHTML = gapHTML; this.rich = rich;', ctx);
   const h = ctx.gapHTML('Dante **nacque** (= [[g1]]) a *Firenze* <img src=x onerror=alert(1)>', id => `<input data-part="${id}">`);
   ok(h === 'Dante <b>nacque</b> (= <input data-part="g1">) a <i>Firenze</i> &lt;img src=x onerror=alert(1)&gt;', 'gapHTML: erst escapen, dann auszeichnen: ' + h);
   ok(ctx.gapHTML('**[[g1]]** e [[g2]]', id => '[' + id + ']') === '<b>[g1]</b> e [g2]', 'gapHTML: Fettdruck über eine Lücke');
   ok(ctx.rich('2 * 3 = 6 e 4*5') === '2 * 3 = 6 e 4*5', 'rich: einzelne Sternchen (Rechnung) bleiben');
-  ok(/const html = gapHTML\(q\.text, \(id, n\) => gap\(id, n, satzAnf\[id\]\)\)/.test(V) && !/esc\(q\.text\.slice\(last/.test(V), 'views: Lückentext über gapHTML');
+  ok(/const html = gapHTML\(q\.text, \(id, n\) => gap\(id, n, satzAnf\[id\]\), !gfListe\)/.test(V) && !/esc\(q\.text\.slice\(last/.test(V), 'views: Lückentext über gapHTML');
   // Build 33 (Druck): das alte Druckblatt printBody war toter Code und ist entfernt; gedruckt wird über hoerblatt.js (gapHTML, s. u.)
   ok(!/function printBody\(/.test(V), 'views: kein totes Druckblatt printBody mehr');
   ok(/const html = gapHTML\(q\.text, id =>/.test(read('hoerblatt.js')) && !/esc\(q\.text\.slice/.test(read('hoerblatt.js')), 'hoerblatt: Lückentext über gapHTML');

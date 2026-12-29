@@ -90,7 +90,7 @@ const LISTEN_TIPS = [
     id: 'kurz-oft',
     num: '04',
     title: 'Lieber oft und kurz.',
-    lead: 'Fünf Minuten an vier Tagen schlagen eine Stunde am Stück.',
+    lead: 'Viermal 15 Minuten schlagen eine Stunde am Stück.',
     steps: ['Eine kurze Übung pro Tag', 'Nach ein paar Tagen dieselbe noch einmal', 'Merken, was jetzt leichter ist'],
     teach: 'Kurze Höraufgaben regelmäßig im Unterricht (Klassenlink am iPad) statt einer langen vor der Klassenarbeit.',
     visual: '<div class="tv-days"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></div>',
@@ -170,8 +170,8 @@ const WORD_TIPS = [
     id: 'laut',
     num: '06',
     title: 'Sag ein paar Wörter laut.',
-    lead: 'Gesprochene Wörter bleiben oft besser hängen.',
-    steps: ['Wort bewusst aussprechen', 'Danach selbst abrufen', 'Nur ergänzend nutzen'],
+    lead: 'Erst selbst sagen, dann anhören.',
+    steps: ['Wort aus dem Kopf laut sagen', 'Karte umdrehen und anhören', 'Danach auch schreiben'],
     teach: 'Chorisches Sprechen kurz einbauen, danach Abfrage ohne Vorlage.',
     visual: 'aloud',
     level: 'plausible',
@@ -200,9 +200,10 @@ function tipCard(t) {
       .join('')}</details></article>`;
 }
 function helpV2() {
+  if (tipView === 'quellen') return quellenSeite();
   const list = tipView === 'hoeren' ? LISTEN_TIPS : WORD_TIPS;
-  $('main').innerHTML = `<div class="page-title place-head"><h1>Lerntipps</h1><p>Kurz und praktisch. Zu jedem Tipp gibt es die Studie und ihre Grenzen.</p></div>
-  <div class="tseg" role="group" aria-label="Bereich wählen"><button data-tip-view="hoeren" aria-pressed="${tipView === 'hoeren'}">Hören</button><button data-tip-view="wortschatz" aria-pressed="${tipView === 'wortschatz'}">Wortschatz</button></div>
+  $('main').innerHTML = `<div class="page-title place-head"><h1>Hilfe</h1><p>Lerntipps, kurz und praktisch. Zu jedem Tipp gibt es die Studie und ihre Grenzen.</p></div>
+  <div class="tseg" role="group" aria-label="Bereich wählen"><button data-tip-view="hoeren" aria-pressed="${tipView === 'hoeren'}">Hören</button><button data-tip-view="wortschatz" aria-pressed="${tipView === 'wortschatz'}">Wortschatz</button><button data-tip-view="quellen" aria-pressed="false">Quellen</button></div>
   <section class="troutine" aria-label="Kurzroutine"><b>3-Minuten-Routine</b><ol>${(tipView === 'hoeren'
     ? ['Vorhersagen', 'Hören und antworten', 'Prüfen und noch einmal hören']
     : ['Selbst erinnern', 'Aufdecken und prüfen', 'Morgen wiederholen']
@@ -213,10 +214,25 @@ function helpV2() {
   <aside class="tmyth"><b>Mythos: der Lerntyp</b><p>Es gibt keine ausreichenden Belege dafür, dass Lernen besser klappt, wenn man es an den „Lerntyp“ anpasst. Wähle die Methode nach dem Ziel, nicht nach dem Typ.</p><details class="tip-evidence"><summary>Beleg ansehen</summary><div><b>${TIP_SOURCES.styles.label}</b><p>${TIP_SOURCES.styles.note}</p><p class="citation">${TIP_SOURCES.styles.citation}</p><a href="${TIP_SOURCES.styles.url}" target="_blank" rel="noopener">Studie öffnen</a></div></details></aside>
   <p class="small muted tfoot">Studien untersuchen bestimmte Gruppen und Aufgaben. Die Tipps sind begründete Anregungen, keine Garantie.</p>`;
 }
+/* ---------- Quellenverzeichnis (Build 49): Daten in quellen.js, gebaut aus uebergabe/quellen.json ---------- */
+const qText = t => esc(t).replace(/ = /g, '\u00a0=\u00a0').replace(/\((\d)\. /g, '($1.\u00a0').replace(/\((It\d+) /g, '($1\u00a0');
+const Q_BELEG = { Vorgabe: 'Vorgabe', stark: 'Gut belegt', mittel: 'Mittel belegt', schwach: 'Schwach belegt' };
+const Q_PRUEF = { Volltext: 'Am Original geprüft', Zusammenfassung: 'An der Zusammenfassung geprüft', Bibliografie: 'Angaben geprüft, Inhalt aus zweiter Hand' };
+function quellenSeite() {
+  const Q = window.dajeQuellen,
+    n = Q.gruppen.reduce((a, g) => a + g.q.length, 0);
+  const karte = q => `<details class="qv-q" id="q-${q.id}"><summary><span class="qv-kopf"><b lang="${/[äöüß]|und |der /i.test(q.t) && !/ the | of /i.test(q.t) ? 'de' : 'en'}">${qText(q.t)}</b><small>${esc(q.a)} (${esc(q.j)})</small></span></summary><div class="qv-mehr"><dl><dt>Kernaussage</dt><dd>${qText(q.b)}</dd><dt>So nutzt daje das</dt><dd>${qText(q.n)}</dd><dt>Fundstelle</dt><dd>${qText(q.w)}</dd></dl><p class="qv-stand"><span class="qv-beleg" data-s="${q.s}">${Q_BELEG[q.s]}</span><span>${Q_PRUEF[q.p]}</span></p><a class="button secondary" href="${esc(q.u)}" target="_blank" rel="noopener noreferrer">Quelle öffnen</a></div></details>`;
+  $('main').innerHTML = `<div class="page-title place-head"><h1>Hilfe</h1><p>Worauf sich daje stützt: Lehrplan und Forschung. ${n} Quellen, Stand ${Q.stand}.</p></div>
+  <div class="tseg" role="group" aria-label="Bereich wählen"><button data-tip-view="hoeren" aria-pressed="false">Hören</button><button data-tip-view="wortschatz" aria-pressed="false">Wortschatz</button><button data-tip-view="quellen" aria-pressed="true">Quellen</button></div>
+  <section class="qv-intro glass"><h2>So liest du das Verzeichnis</h2><p>Bei jeder Quelle steht, was sie sagt, was daje daraus macht, wo es steht und wie genau es geprüft ist.</p><p>Die meisten Studien liefen mit Studierenden, keine mit Italienisch als dritter Fremdsprache. Die Übungen sind deshalb begründet, aber nicht bewiesen. Wo der Beleg nur indirekt ist, steht in der App „Experimentell“.</p></section>
+  ${Q.gruppen.map((g, i) => `<section class="qv-gruppe"><h2>${esc(g.t)} <small>${g.q.length}</small></h2><div class="qv-liste glass">${g.q.map(karte).join('')}</div></section>`).join('')}
+  <p class="small muted tfoot">Quellen zu Texten, Bildern und Aufnahmen stehen direkt bei der jeweiligen Übung. Lizenzen der Schriften und Bausteine: <button class="quiet" data-nav="quellen">Rechtliches</button></p>`;
+}
 document.addEventListener('click', e => {
   const v = e.target.closest('[data-tip-view]');
   if (v) {
     tipView = v.dataset.tipView;
+    if (view !== 'hilfe') return nav('hilfe');
     helpV2();
     return;
   }

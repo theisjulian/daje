@@ -43,15 +43,15 @@ Stand: 23.12.2026. Zweck: Maßstab für die Prüfrunden (Schüler·in, Lehrkraft
 
 ### 1.2 Verteiltes Üben (spacing)
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380. 839 Vergleiche aus 317 Experimenten: **Verteilt schlägt massiert**. Der beste Abstand wächst mit dem gewünschten Behaltenszeitraum. [✓] · **belastbar**
-- Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. *Psychological Science, 19*(11), 1095–1102. Der optimale Abstand ist **kein fester Anteil**. Bei langen Behaltenszeiträumen liegt er grob bei 10–20 % davon, bei kurzen höher. [✓B] (die Zahl 20 % ist bestätigt, die Spanne als Faustregel) · **mittel**
+- Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. *Psychological Science, 19*(11), 1095–1102. Der optimale Abstand ist **kein fester Anteil**. Bei einer Woche liegt er bei 20–40 % davon, bei einem Jahr bei **5–10 %** (Abstract, geprüft 29.12.2026). [✓] · **mittel**
 - Kim, S. K., & Webb, S. (2022). The effects of spaced practice on second language learning: A meta-analysis. *Language Learning, 72*(1), 269–319. doi:10.1111/lang.12479. 48 Experimente, 3.411 Teilnehmende, **mittlerer bis großer Effekt** fürs Fremdsprachenlernen. Kurze Abstände helfen sofort genauso, im verzögerten Test aber weniger. **Gleichbleibende und wachsende Abstände unterscheiden sich kaum.** [✓] (Sekundärangabe: g ≈ 0,58 sofort, g ≈ 0,80 verzögert) · **belastbar**
 
-**Gestaltungsregeln:** Die 1/3/7/14-Tage-Regel ist vertretbar, aber **keine validierte Optimierung**. So steht es bereits in der App, und das ist richtig. Sinnvoller als ein exakter Plan: fällige Wörter zuerst, keine Bestrafung fürs Verschieben, über Schuljahre wiederkehren. Vor Schulaufgaben hilft ein Hinweis wie „Beginne 1–2 Wochen vorher, nicht am Vorabend“.
+**Gestaltungsregeln:** Die Abstandsregel (im Code 1, 1, 3, 7, 14, 30, 60, 120 Tage) ist vertretbar, aber **keine validierte Optimierung**. So steht es bereits in der App, und das ist richtig. Sinnvoller als ein exakter Plan: fällige Wörter zuerst, keine Bestrafung fürs Verschieben, über Schuljahre wiederkehren. Vor Schulaufgaben hilft ein Hinweis wie „Beginne 1–2 Wochen vorher, nicht am Vorabend“.
 **Prüffragen:** Schlägt „Für heute üben“ zuerst fällige Wörter vor? Gibt es Massenlernen (50 Wörter am Stück) ohne Hinweis?
 
 ### 1.3 Verschachteltes Üben (interleaving): Nuancen beachten
 - Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. *Psychological Bulletin, 145*(11), 1029–1052. doi:10.1037/bul0000209. 59 Studien, 238 Effekte: **insgesamt g = 0,42**, stark heterogen. Groß bei schwer unterscheidbaren Kategorien (Malstile, Mathematik-Aufgabentypen). **Bei Wörtern negativ** (im Preprint g ≈ –0,39) und bei Sachtexten schwach. Die Autoren raten bei Wortlisten ausdrücklich ab. [✓] (g = 0,42 und Warnung zu Wörtern bestätigt; –0,39 nur im Snippet) · **mittel–belastbar**
-- Pan, S. C., Tajran, J., Lovelett, J., Osuna, J., & Rickard, T. C. (2019). Does interleaved practice enhance foreign language learning? The effects of training schedule on Spanish verb conjugation skills. *Journal of Educational Psychology, 111*(7), 1172–1188. Bei **Verbkonjugation** (Zeiten unterscheiden) **hilft Verschachteln**, wenn vorher geblockt eingeführt wurde. [L] · **mittel (wenige Studien)**
+- Pan, S. C., Tajran, J., Lovelett, J., Osuna, J., & Rickard, T. C. (2019). Does interleaved practice enhance foreign language learning? The effects of training schedule on Spanish verb conjugation skills. *Journal of Educational Psychology, 111*(7), 1172–1188. Bei **Verbkonjugation** (Zeiten unterscheiden) **hilft Verschachteln**, wenn über **zwei Sitzungen** geübt wird; innerhalb einer Sitzung kein Vorteil (Studierende). [✓] · **mittel (wenige Studien)**
 
 **Für daje heißt das:** Verschachteln lohnt sich bei **Grammatik-Unterscheidungen** (passato prossimo vs. imperfetto, essere/avere, Artikel il/lo/l’, Präpositionen). „Gemischt“ im Wortschatz mischt dagegen **Übungsarten**, nicht ähnliche Wortkategorien. Das ist durch 1.1 (Abstufung erkennen → erinnern → schreiben) und durch Abwechslung gedeckt, **nicht durch den Interleaving-Effekt**. So darf es auch nicht beworben werden.
 **Prüffragen:** Gibt es eine gemischte Wiederholung über Grammatikthemen nach geblockter Einführung? Behauptet ein Tipp, dass Mischen von Wörtern besser lernen lässt?
@@ -93,7 +93,7 @@ Stand: 23.12.2026. Zweck: Maßstab für die Prüfrunden (Schüler·in, Lehrkraft
 ### 2.1 Wortschatz
 - Nation, I. S. P. (2013). *Learning vocabulary in another language* (2. Aufl.). Cambridge University Press. Vier Stränge im Gleichgewicht: bedeutungsorientierter Input, bedeutungsorientierter Output, **bewusstes Sprachlernen** (Karten, Listen) und Flüssigkeit. Bewusstes Vokabellernen ist effizient, aber nur ein Viertel. Wort**wissen** hat viele Teile (Form, Bedeutung, Gebrauch, Kollokationen, Genus). [L] · **Standardwerk**
 - Webb, S. (2007). The effects of repetition on vocabulary knowledge. *Applied Linguistics, 28*(1), 46–65. Mehr Begegnungen → mehr Wortwissen auf mehreren Dimensionen. Etwa 10 Begegnungen bringen deutliche Zugewinne, aber kein vollständiges Wissen. [L] · **mittel**
-- Uchihara, T., Webb, S., & Yanagisawa, A. (2019). The effects of repetition on incidental vocabulary learning: A meta-analysis of correlational studies. *Language Learning, 69*(3), 559–599. **Mittlere positive Korrelation zwischen Anzahl der Begegnungen und Lernerfolg.** Wiederholung allein erklärt nur einen Teil der Varianz (Sekundärangabe in Webb et al. 2022: r = .41, ≈ 17 %). [✓B] (Zitierung bestätigt, r-Wert im Original prüfen) · **mittel–belastbar**
+- Uchihara, T., Webb, S., & Yanagisawa, A. (2019). The effects of repetition on incidental vocabulary learning: A meta-analysis of correlational studies. *Language Learning, 69*(3), 559–599. **Mittlere positive Korrelation zwischen Anzahl der Begegnungen und Lernerfolg.** Wiederholung allein erklärt nur einen Teil der Varianz: **r = .34**, rund 12 % (26 Studien, N = 1.918; Abstract). [✓] · **mittel–belastbar**
 - Inzidentell vs. intentional: Bewusstes Lernen bringt pro Minute deutlich mehr als beiläufiges Lernen beim Lesen und Hören. Beiläufiges Lernen braucht viele Begegnungen und großen Input (Nation 2013; Schmitt 2008). [L] · **belastbar**
 
 **Für daje:** Beispielsatz, Genus/Artikel, Plural und Verwendung zeigen (ist im Datenmodell vorhanden). Wörter aus den Hörübungen in Wortschatz-Listen verknüpfen (ist vorhanden: „Wörter aus den Hörübungen“). Ein Wort gilt erst nach mehreren erfolgreichen Abrufen an verschiedenen Tagen als „sicher“.
@@ -117,7 +117,7 @@ Stand: 23.12.2026. Zweck: Maßstab für die Prüfrunden (Schüler·in, Lehrkraft
 - Sung, Y.-T., Chang, K.-E., & Yang, J.-M. (2015). How effective are mobile devices for language learning? A meta-analysis. *Educational Research Review, 16*, 68–84. 44 Studien, N = 9.154, **mittlerer Gesamteffekt 0,55**. [✓] (über Sekundärquelle) · **mittel** (Studien meist kurz, Vergleich oft gegen „kein Zusatz“)
 - Burston, J. (2015). Twenty years of MALL project implementation: A meta-analysis of learning outcomes. *ReCALL, 27*(1), 4–20. Wenige methodisch belastbare Studien, kurze Laufzeiten, kleine Stichproben. [L] · **kritische Übersicht**
 - Loewen, S., Crowther, D., Isbell, D. R., Kim, K. M., Maloney, J., Miller, Z. F., & Rawal, H. (2019). Mobile-assisted language learning: A Duolingo case study. *ReCALL, 31*(3), 293–311. doi:10.1017/S0958344019000065. 9 Teilnehmende, ein Semester: Zugewinne korrelieren mit der Übungszeit. **Gamification wurde geschätzt, aber Motivation schwankte, und es gab Frust über Inhalte.** [✓] · **schwach (Fallstudie)**
-- Loewen, S., Isbell, D. R., & Sporn, Z. (2020). The effectiveness of app-based language instruction for developing receptive linguistic knowledge and oral communicative ability. *Foreign Language Annals, 53*(2), 209–233. Zugewinne vor allem rezeptiv, kaum mündlich. [L] · **schwach–mittel**
+- Loewen, S., Isbell, D. R., & Sporn, Z. (2020). The effectiveness of app-based language instruction for developing receptive linguistic knowledge and oral communicative ability. *Foreign Language Annals, 53*(2), 209–233. Zuwachs rezeptiv **und mündlich** (54 Personen, 12 Wochen); stärkster Prädiktor war die Übungszeit. [✓] · **schwach–mittel**
 
 **Für daje:** Apps ergänzen den Unterricht, sie ersetzen ihn nicht. Das passt zu daje als Begleiter zum Lehrwerk. Daraus folgt: Inhalte nah am Unterricht (Lernjahr/Lektion) sind wichtiger als Spielmechanik.
 
@@ -141,7 +141,7 @@ Stand: 23.12.2026. Zweck: Maßstab für die Prüfrunden (Schüler·in, Lehrkraft
 ### 3.2 Gamification
 - Sailer, M., & Homner, L. (2020). The gamification of learning: A meta-analysis. *Educational Psychology Review, 32*(1), 77–112. doi:10.1007/s10648-019-09498-w. **Kleine positive Effekte**: kognitiv g = 0,49, motivational g = 0,36, verhaltensbezogen g ≈ 0,25 [L]. **Nur der kognitive Effekt hält in methodisch strengen Studien.** Geschichte/Fiktion und Wettbewerb kombiniert mit Kooperation wirkten günstig. [✓] (kognitiv/motivational bestätigt) · **mittel**
 - Bai, S., Hew, K. F., & Huang, B. (2020). Does gamification improve student learning outcome? Evidence from a meta-analysis and synthesis of qualitative data in educational contexts. *Educational Research Review, 30*, 100322. doi:10.1016/j.edurev.2020.100322. 30 Interventionen: **g = 0,50**. Kürzere Interventionen zeigen größere Effekte (Hinweis auf Neuheitseffekt). In qualitativen Daten werden Bestenlisten teils als demotivierend erlebt. [✓] (g bestätigt; Band 30 vs. 33 widersprüchlich, DOI maßgeblich) · **mittel**
-- Hanus, M. D., & Fox, J. (2015). Assessing the effects of gamification in the classroom: A longitudinal study on intrinsic motivation, social comparison, satisfaction, effort, and academic performance. *Computers & Education, 80*, 152–161. **Bestenliste + Abzeichen über 16 Wochen: weniger intrinsische Motivation, Zufriedenheit und Selbstwirksamkeit, schlechtere Abschlussprüfung** (über Motivation vermittelt). [✓] · **mittel (eine Längsschnittstudie, Studierende)**
+- Hanus, M. D., & Fox, J. (2015). Assessing the effects of gamification in the classroom: A longitudinal study on intrinsic motivation, social comparison, satisfaction, effort, and academic performance. *Computers & Education, 80*, 152–161. **Bestenliste + Abzeichen über 16 Wochen: weniger intrinsische Motivation, Zufriedenheit und Selbstwirksamkeit, schlechtere Abschlussprüfung** (über Motivation vermittelt). [✓] (rund 71 Studierende; Corrigendum 2018, Bd. 127, S. 298, Inhalt nicht geprüft) · **mittel (eine Längsschnittstudie, Studierende)**
 
 **Für daje:** Gut belegt sind **Fortschrittsanzeige, unmittelbare Rückmeldung, klare Ziele**. Riskant sind **Bestenlisten** (soziale Vergleiche, vor allem für Schwächere), Punkte/XP als Selbstzweck und Belohnungen, die die Aufgabe ersetzen. Neuheitseffekte verblassen.
 
@@ -187,7 +187,7 @@ Stand: 23.12.2026. Zweck: Maßstab für die Prüfrunden (Schüler·in, Lehrkraft
 ## 4 · UI/UX nach aktuellem Stand
 
 ### 4.1 Apple Human Interface Guidelines (iOS/iPadOS 26, Liquid Glass)
-- Apple (2025/2026). *Human Interface Guidelines*. https://developer.apple.com/design/human-interface-guidelines/ – Kernaussagen [L, Seite nicht lesbar]: **Bedienelemente mindestens 44 × 44 pt**. **Liquid Glass gehört in die Steuerungs- und Navigationsebene, die über dem Inhalt schwebt, nicht in den Inhalt selbst.** Glas nicht auf Glas stapeln. Lesbarkeit hat Vorrang. Dynamic Type unterstützen, Systemeinstellungen respektieren.
+- Apple (2025/2026). *Human Interface Guidelines*. https://developer.apple.com/design/human-interface-guidelines/ – Kernaussagen [Original gelesen 29.12.2026]: **44 × 44 pt ist die Standardgröße, 28 × 28 pt das Minimum**; Trefferfläche von Knöpfen mindestens 44 × 44 pt. **Liquid Glass gehört in die Steuerungs- und Navigationsebene, die über dem Inhalt schwebt, nicht in den Inhalt selbst.** Glas nicht auf Glas stapeln. Lesbarkeit hat Vorrang. Dynamic Type unterstützen, Systemeinstellungen respektieren.
 - Apple Developer Documentation: *Adopting Liquid Glass*. https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass – Nutzer können **„Transparenz reduzieren“, „Kontrast erhöhen“ und „Bewegung reduzieren“** wählen, wodurch Effekte entfallen oder sich ändern. **Eigene Hintergründe in Steuerelementen und Navigation reduzieren**, sie stören das Glas. [✓] · **Norm**
 - Budiu, R. (2025). *Liquid Glass is cracked, and usability suffers in iOS 26*. Nielsen Norman Group. https://www.nngroup.com/articles/liquid-glass/ – Kritik: geringere **Lesbarkeit** (Text über bewegtem, durchscheinendem Grund) und Vorhersagbarkeit. Apple führte daraufhin eine Einstellung für weniger Transparenz ein. [✓] (über Sekundärberichte; Expertenbewertung, keine kontrollierte Studie) · **schwach–mittel**
 
@@ -376,6 +376,8 @@ Priorität: **M** = muss, **S** = soll, **K** = kann. Verweis = Abschnitt dieser
 
 ## 8 · Was das für daje konkret heißt: 15 Empfehlungen, abgeglichen mit dem Code (Stand Build 7, 23.12.2026)
 
+> **Überholt seit Build 49:** Zeile 8 (Lernserie) – es gibt nur noch die Woche mit selbst gewähltem Ziel. Zeile 10 („Bleib dran!“) und Zeile 14 („leicht lesbar“) sind im Code längst ersetzt.
+
 | # | Empfehlung (Evidenz) | daje heute (Fundstelle) | Bewertung / nächster Schritt |
 |---|---|---|---|
 | 1 | **Zieh-Aufgaben ohne Ziehen lösbar** (WCAG 2.5.7) | `uebung-ui.js`: Ordnen per Antippen → Satzzeile, Listen mit Pfeilen oder zwei Einträge nacheinander antippen. Zuordnen: Karte antippen, Feld antippen. Tastatur: Enter auf Feld, Fokus wandert zum Nachbarn. | **Erfüllt.** Offen: VoiceOver-Ansagen der Position/Zuordnung auf echtem Gerät prüfen (A2). |
@@ -406,3 +408,19 @@ Priorität: **M** = muss, **S** = soll, **K** = kann. Verweis = Abschnitt dieser
 - **Nur Bibliografie bestätigt [✓B]: 9** (Effektstärken vor Zitat im Original prüfen: Adesope, Cepeda 2008, Van der Kleij, Butterfield & Metcalfe, Uchihara, Spada & Tomita, Montero Perez, Wery & Diliberto, Hoober).
 - **Nach Literaturkenntnis [L]: ≈ 49** (darunter WCAG 2.2 und Apple HIG im Wortlaut, weil die Seiten in dieser Sitzung gesperrt bzw. nicht lesbar waren).
 - Nicht aufgenommen, weil nicht belegbar: konkrete Studien zu Mindestschriftgrößen am Beamer, zu Lernserien bei Jugendlichen, zur Wirksamkeit von Atkinson Hyperlegible.
+
+
+## 10 · Build 49: neue Abfrageformen, Anreize, Quellenverzeichnis (29.12.2026)
+
+**Maßgebliches Verzeichnis:** `uebergabe/quellen.json` (88 Quellen, je mit Befund, Nutzung, Belastbarkeit, Prüfstand). `python3 werkzeuge/quellen-bauen.py` erzeugt daraus `portal/dist/quellen.js`; angezeigt wird es unter Hilfe → Quellen. Nur eintragen, was gebaut ist und geprüft wurde. Unbestätigte Effektstärken stehen dort nicht.
+
+| Form | Grundlage | Umsetzung | Grenze |
+|---|---|---|---|
+| Im Satz | Butowska 2024, Folse 2006 | Lücke im eigenen Beispielsatz, zählt wie Schreiben, in „Gemischt“ ab Stufe 2 im Wechsel | rund die Hälfte der Wörter hat einen passenden Satz |
+| Buchstaben verschwinden | Finley 2011, Fiechter & Benjamin 2018, Qu 2026 | höchstens 5 Wörter, 4 Durchgänge, letzter ohne Hilfe; hebt die Stufe nicht | nützt vor allem bei Schwerem |
+| Hören und schreiben (experimentell) | Cheng & Matthews 2018 | nur mit italienischer Stimme; hebt die Stufe nicht | nur Zusammenhang belegt |
+| Was weißt du noch? (experimentell) | Karpicke, Blunt & Smith 2016 | freies Aufschreiben, danach kurze Runde mit dem Rest | keine direkte Studie zu Fremdsprachenvokabeln |
+
+**Geändert, weil widerlegt:** „Bedeutung raten“ bei neuen Wörtern (Butowska 2022: Raten schadet), „Fünf Minuten an vier Tagen schlagen eine Stunde“ (gilt nur bei gleicher Gesamtzeit), Bild vor der Antwort bei Italienisch → Deutsch (van den Broek 2021).
+
+**Anreize:** Etappen zu 10 *sicheren* Wörtern (nahes Ziel, Kompetenz sichtbar), Wochenziel 3/4/5 Tage mit Luft (Sharif & Shu 2017, Silverman & Barasch 2023), Wenn-dann-Plan (Gollwitzer & Sheeran 2006, Duckworth 2011), einmal angeboten, nur auf dem Gerät. **Nicht bauen:** Punkte, Abzeichen, Ranglisten, Serien, Zufallsbelohnungen, Verlustmeldungen.

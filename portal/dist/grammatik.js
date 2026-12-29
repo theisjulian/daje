@@ -259,7 +259,7 @@ function grOverview() {
           if (!cards) return '';
           const extra = !q && typeof EXTRA_LP !== 'undefined' && EXTRA_LP.test(u.key);
           if (extra) extraN = u.topics.filter(card).length;
-          return `<section class="gr-unit${u.abi ? ' gr-abi' : ''}"${extra ? ' id="gr-extra-lp" tabindex="-1"' : ''}>${sectionHead('', u.key)}<div class="gr-topics">${cards}</div></section>`;
+          return `<section data-band="${GR_STATE.band}" class="gr-unit${u.abi ? ' gr-abi' : ''}"${extra ? ' id="gr-extra-lp" tabindex="-1"' : ''}>${sectionHead('', window.dajeLektionTitel ? window.dajeLektionTitel(u.key) : u.key)}<div class="gr-topics">${cards}</div></section>`;
         })
         .join('') || '<p class="muted">In dieser Stufe gibt es hier noch keine Übungen.</p>'
     : `<p class="muted">${GR_STATE.band === 2 || GR_STATE.band === 3 ? 'Für dieses Lernjahr kommen die Grammatikübungen als Nächstes. Verben und Zahlen kannst du schon üben.' : 'Noch keine Übungen.'}</p>`;

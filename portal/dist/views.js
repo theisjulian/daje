@@ -158,9 +158,9 @@ const vocabCard = x => setCard(x, 'package');
 function baseVocabCard() {
   const seen = WORDS.filter(w => records[w.id]).length;
   return `<article class="set-card">
-    <div class="eyebrow">Italienisch · 1. Lernjahr</div>
+    <div class="eyebrow">1. Lernjahr</div>
     <h3>Primo anno</h3>
-    <p>Ciao! und Unità 1 · ${WORDS.length} aufbereitete Einträge</p>
+    <p>Primi passi und La città · ${WORDS.length} Wörter</p>
     <div class="lcard-progress" role="progressbar" aria-label="Geübte Einträge" aria-valuemin="0" aria-valuemax="${WORDS.length}" aria-valuenow="${seen}"><i style="width:${Math.round((100 * seen) / WORDS.length)}%"></i></div>
     <div class="lcard-state">${seen} von ${WORDS.length} schon geübt</div>
     <div class="lcard-foot"><button class="button primary" data-nav="lernen">Üben</button>${favoriteButton('vocabulary', 'ecco-piu-1')}</div>
@@ -310,7 +310,7 @@ function areaTiles(teacher) {
    sonst das Neueste aus Grammatik/Hörübung (Verlauf im Lernprofil) und Wortschatz/Verben/Zahlen (daje-weiter-v1,
    je Lernprofil: nur Auswahl und Übungsart, keine Bewertungen). */
 const WEITER_KEY = 'daje-weiter-v1';
-const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder', mix: 'Gemischt' };
+const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder', mix: 'Gemischt', satz: 'Im Satz', buchstaben: 'Buchstaben verschwinden', hoeren: 'Hören und schreiben' };
 function weiterAlle() {
   try {
     const x = JSON.parse(localStorage.getItem(WEITER_KEY) || '{}');
@@ -640,6 +640,7 @@ function learnerHome(list, p) {
       }
     </section>
     ${weiterHTML(resume || main)}
+    ${!fresh && lang === 'it' ? etappenHTML() + planHTML() : ''}
     ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
     ${lang === 'it' && typeof abiNiveau === 'function' && !abiNiveau() && typeof klassenLernjahr === 'function' && klassenLernjahr() >= 5 ? niveauWahlHTML() : ''}
     ${searchField('Thema, Lektion oder Wort suchen')}
@@ -994,7 +995,7 @@ const gapZeilen = html =>
       if (at < 0 || offen.length !== zu.length) return `<span class="gl">${l}</span>`;
       const end = l.indexOf('>', l.indexOf('<input', at)) + 1;
       const rest = l.slice(end).trim();
-      return `<span class="gl"><span class="gl-t">${l.slice(0, at).trim()}</span>${l.slice(at, end)}${rest ? `<span class="gl-e">${rest}</span>` : ''}</span>`;
+      return `<span class="gl${plainRich(l.replace(/<[^>]*>/g, '')).trim().length > 28 ? ' gl-lang' : ''}"><span class="gl-t">${l.slice(0, at).trim()}</span>${l.slice(at, end)}${rest ? `<span class="gl-e">${rest}</span>` : ''}</span>`;
     })
     .join('');
 /* Build 37 (D36-15): Auswahl-Lücken als kurze Liste – mindestens vier Zeilen, jede mit genau einer Lücke und höchstens
@@ -1003,12 +1004,27 @@ function gcListe(text) {
   const lines = String(text).split('\n').filter(l => l.trim());
   return lines.length >= 4 && lines.every(l => (l.match(GAP_MARK) || []).length === 1 && plainRich(l.replace(GAP_MARK, '')).trim().length <= 32);
 }
-function gapHTML(text, fn) {
+/* Build 50: Breite der längsten Zeile samt Auswahl (in ch) – zweispaltig nur, wenn sie ohne Umbruch in die Spalte passt */
+function gcBreite(q) {
+  const wahl = Math.max(0, ...(q.gaps || []).map(g => (g.options || []).reduce((n, o) => n + String(o).length + 3.5, 0)));
+  const text = Math.max(...String(q.text).split('\n').filter(l => l.trim()).map(l => plainRich(l.replace(GAP_MARK, '')).trim().length));
+  return Math.ceil((text + wahl) * 0.95);
+}
+function gapHTML(text, fn, kleb = false) {
   // Lücken erst durch Platzhalter ersetzen, damit Auszeichnungen auch über eine Lücke hinweg reichen dürfen
   const parts = [];
   const marked = String(text).replace(GAP_MARK, (m, id) => '\uE000' + parts.push(id) + '\uE001');
   let n = 0;
-  return rich(marked).replace(/\uE000(\d+)\uE001/g, (m, k) => fn(parts[k - 1], ++n));
+  // Build 48: Satzzeichen (und Apostroph/Anführung davor) hängen untrennbar an der Lücke (<span class="gap-kleb">, nowrap) –
+  // auf dem Handy standen Punkt und Komma sonst allein am Anfang der nächsten Zeile. Nur auf dem Bildschirm (kleb).
+  // Absätze längerer Texte (Schnitt über 45 Zeichen je Zeile) bekommen Luft (.gap-abs)
+  const zeilen = String(text).split('\n').filter(l => l.trim());
+  const luft = kleb && zeilen.length > 1 && String(text).length / zeilen.length > 45;
+  const html = luft ? rich(marked).replace(/(?:<br>|\n)+/g, '<span class="gap-abs"></span>') : rich(marked);
+  return html.replace(/((?:[^\s<>&;\uE001]*(?:’|&#39;)|[«„“(])?)\uE000(\d+)\uE001([.,;:!?…)»”]*)/g, (m, vor, k, nach) => {
+    const h = fn(parts[k - 1], ++n);
+    return kleb && (vor || nach) ? `<span class="gap-kleb">${vor}${h}${nach ? '\u2060' + nach : ''}</span>` : vor + h + nach;
+  });
 }
 const sameAnswer = (list, v) => list.some(a => TheisContent.sameText(a, v));
 
@@ -1606,6 +1622,12 @@ function oaTrotzdem() {
   renderListening();
   document.getElementById('q-' + k.q.id)?.querySelector('.oa-fb')?.scrollIntoView({ block: 'start' });
 }
+const langesWort = (c, n) => typeof c === 'string' && c.split(/[\s-]+/).some(w => w.length > n);
+const tfKarten = q =>
+  q.columns.length > 3 ||
+  (q.columns.length === 3 &&
+    (q.rows.some(r => typeof r[0] === 'string' && r[0].length > 12) || q.rows.flat().some(c => (typeof c === 'string' ? c.length > 14 : c.acceptedAnswers[0].length > 7)) || q.rows.some(r => r.slice(1).some(c => langesWort(c, 7))))) ||
+  (q.columns.length === 2 && q.rows.flat().some(c => langesWort(c, 14)));
 function questionHTML(x, q, index, state) {
   const value = state.answers[q.id] ?? '';
   const correct = state.checked && TheisContent.assessAnswer(q, value);
@@ -1692,7 +1714,7 @@ function questionHTML(x, q, index, state) {
     const satzAnf = {};
     for (const m of q.text.matchAll(GAP_MARK)) satzAnf[m[1]] = SATZ_ANFANG.test(q.text.slice(0, m.index).replace(GAP_MARK, 'x').replace(/\*/g, ''));
     const gfListe = gapListe(q.text);
-    const html = gapHTML(q.text, (id, n) => gap(id, n, satzAnf[id]));
+    const html = gapHTML(q.text, (id, n) => gap(id, n, satzAnf[id]), !gfListe);
     const liste = gfListe;
     // Build 12 (FD-11): „Alcune parole si usano più volte“ – benutzte Wörter nicht ausgrauen
     // Build 26 (B24-offen): benutzte Wörter sind gesperrt (nicht nur grau), bis sie aus der Lücke entfernt werden
@@ -1714,11 +1736,11 @@ function questionHTML(x, q, index, state) {
       '</div>';
   } else if (q.type === 'gap_choice')
     // Build 37 (D36-15): kurze Zeilen mit je einer Lücke („il / la / lo parco“) als Liste – ab 700 px zweispaltig (CSS .gc-liste)
-    field = `<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}" lang="${x.language}">${gapHTML(q.text, (id, n) => {
+    field = `<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}" ${gcListe(q.text) ? `style="--gc-b: ${gcBreite(q)}ch"` : ''} lang="${x.language}">${gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       return mitNr(n, val === g.answer, ixChoiceGap(q, id, n, val, val === g.answer, state.checked));
-    })}</p>`;
+    }, true)}</p>`;
   else if (q.type === 'note_fill') {
     const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
     const html = gapHTML(q.text, (id, n) => {
@@ -1735,16 +1757,17 @@ function questionHTML(x, q, index, state) {
         const e = q.errors.find(v => v.id === id);
         const val = ownPart(parts, id) ? parts[id] : '';
         return `<span class="ec"><s>${esc(e.wrong)}</s> <input class="gap${gapSize(qAns) === 3 ? ' gap-short' : ''}${mark(TheisContent.assessAnswer({ type: 'error_correction', errors: [e] }, JSON.stringify({ [id]: val })))}${nearCls(id)}" data-listen-part="${q.id}" data-part="${id}" value="${esc(val)}" maxlength="80" size="${gapSize(qAns)}" style="--gap-ch:${gapChFest(gapCh(qAns), val, state.checked)}" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Korrektur ${n}"></span>`;
-      })}</p>`;
+      }, true)}</p>`;
   } else if (q.type === 'table_fill')
-    field = `<div class="tbl-wrap"><table class="fill-table" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
+    // Build 48: auf dem Handy eine Karte je Zeile (CSS .tf-karten), wenn die Tabelle sonst seitlich scrollt oder Wörter zerreißt
+    field = `<div class="tbl-wrap"><table class="fill-table${tfKarten(q) ? ' tf-karten' : ''}" lang="${x.language}"><thead><tr>${q.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${q.rows
       .map(
         r =>
           `<tr>${r
             .map((c, k) => {
-              if (typeof c === 'string') return `<td${/^-\S{1,12}$|^\S{1,12}-$/.test(c.trim()) ? ' class="tf-affix"' : ''}>${esc(c)}</td>`; // „-zione“, „in-“: nie am Bindestrich umbrechen (AL-19)
+              if (typeof c === 'string') return `<td data-label="${esc(q.columns[k])}"${/^-\S{1,12}$|^\S{1,12}-$/.test(c.trim()) ? ' class="tf-affix"' : ''}>${esc(c)}</td>`; // „-zione“, „in-“: nie am Bindestrich umbrechen (AL-19)
               const val = ownPart(parts, c.id) ? parts[c.id] : '';
-              return `<td><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}${nearCls(c.id)}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
+              return `<td data-label="${esc(q.columns[k])}"><input class="gap cell${mark(sameAnswer(c.acceptedAnswers, val))}${nearCls(c.id)}" data-listen-part="${q.id}" data-part="${c.id}" value="${esc(val)}" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="${esc(q.columns[k])}"></td>`;
             })
             .join('')}</tr>`
       )
