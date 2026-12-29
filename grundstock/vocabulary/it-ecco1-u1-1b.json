@@ -105,6 +105,9 @@
    "acceptedTranslations": [
     "das Rad"
    ],
+   "acceptedAnswers": [
+    "la bici"
+   ],
    "definition": "Mezzo con due ruote e pedali.",
    "example": "Vado a scuola in bicicletta.",
    "related": "E bicycle; F la bicyclette",
@@ -625,6 +628,9 @@
     "hinten",
     "im Hintergrund"
    ],
+   "acceptedTranslations": [
+    "am Ende"
+   ],
    "definition": "Nella parte più lontana o più bassa di qualcosa.",
    "example": "In fondo alla strada c’è un parco.",
    "usage": "avv."
@@ -644,6 +650,10 @@
    "translations": [
     "Los!"
    ],
+   "acceptedTranslations": [
+    "Komm!",
+    "Komm schon!"
+   ],
    "definition": "Esclamazione per incoraggiare o per insistere.",
    "example": "Dai, andiamo!",
    "usage": "richtet sich an eine Person"
@@ -653,6 +663,10 @@
    "target": "Ciao a tutti!",
    "translations": [
     "Hallo alle zusammen!"
+   ],
+   "acceptedTranslations": [
+    "Hallo zusammen!",
+    "Hallo an alle!"
    ],
    "definition": "Saluto rivolto a un gruppo di persone.",
    "example": "Ciao a tutti! Come state?"

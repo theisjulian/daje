@@ -19214,7 +19214,8 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
   /* Auswahl-Lücken: zweispaltig nur, wenn die längste Zeile ganz hineinpasst */
   html:not(.is-beamer) .lesson-page .q .gap-text.gc-liste[style*='--gc-b'] { columns: 2 max(260px, var(--gc-b)); }
   /* Kurze Lückenlisten (Rechnen, Formen): zwei Spalten, die Lücke steht nah an der Frage */
-  html:not(.is-beamer) .lesson-page .q .gap-text.is-liste:has(.gl:nth-child(6)):not(:has(.gl-lang)) { columns: 2 280px; column-gap: 44px; }
+  /* Build 74: Raster statt Spaltensatz – mit break-inside entstand sonst eine dritte Spalte außerhalb des Bildschirms */
+  html:not(.is-beamer) .lesson-page .q .gap-text.is-liste:has(.gl:nth-child(6)):not(:has(.gl-lang)) { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 44px; }
   html:not(.is-beamer) .lesson-page .q .gap-text.is-liste:has(.gl:nth-child(6)):not(:has(.gl-lang)) .gl { break-inside: avoid; }
   /* Umschalter so breit wie sein Inhalt statt grauer Balken über die Seite */
   #main .lesson-page .view-switch { display: inline-grid; grid-template-columns: 1fr 1fr; width: auto; justify-self: start; }
@@ -19754,3 +19755,101 @@ html.is-beamer .gc-reihe .gc.is-set .gc-w:has(> .gc-o) { display: none; }
   html:not(.is-beamer) .gc-reihe > .gcz .gap-n.gap-n { position: absolute; inset: 0 2px 0 auto; margin: auto 0; display: grid; place-items: center; min-width: 22px; width: auto; height: 22px; padding: 0 5px; border-radius: 8px; line-height: 1; transform: none; }
   html:not(.is-beamer) .gc-reihe > .gcz:has(.gap-n) .gcz-t { padding-right: 28px; }
 }
+
+/* ===== Build 71 · Lernjahre: ein Wahrzeichen als feine Linienzeichnung, ruhige Fläche in einem Farbton ===== */
+.ws-cover.lj { --lj-c: #7f1a55; --lj-b: #c53c5c; background: linear-gradient(155deg, var(--lj-c) 0%, var(--lj-b) 100%); box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 1px 2px rgba(20, 10, 40, 0.1), 0 16px 30px -22px color-mix(in srgb, var(--lj-c) 80%, #000); overflow: hidden; }
+.ws-cover.lj[data-vol='2'] { --lj-c: #09465f; --lj-b: #12787f; }
+.ws-cover.lj[data-vol='3'] { --lj-c: #2f1f7d; --lj-b: #5f45c4; }
+.ws-cover.lj[data-vol='4'] { --lj-c: #6d3712; --lj-b: #a8661f; }
+#main .ws-cover.lj:not(.has-img)::before { content: none; }
+#main .ws-cover.lj svg.lj-bild { z-index: -1; right: 0; bottom: 0; width: 100%; height: 92%; overflow: visible; opacity: 0.92; -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.3) 38%, #000 60%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.3) 38%, #000 60%); }
+.lj .lj-kopf { justify-content: flex-start; gap: 8px; }
+.lj .lj-ort { font-size: 13px; font-weight: 500; line-height: 1.3; opacity: 0.92; white-space: nowrap; }
+.lj :is(.lj-ort, .lj-klasse)::before { content: '·'; margin-right: 8px; opacity: 0.7; }
+.lj .lj-dein + .lj-klasse::before { content: none; }
+#main .lj .lj-klasse { padding: 0; background: none; font-size: 13px; font-weight: 500; opacity: 0.92; white-space: nowrap; }
+.lj .lj-stand.is-null .lj-pz { font-weight: 500; opacity: 0.88; }
+#main .lj .lj-bar { height: 4px; }
+@media (min-width: 700px) {
+  #main .ws-books.lj-kacheln .ws-cover.lj svg.lj-bild { height: 60%; -webkit-mask-image: none; mask-image: none; }
+  #main .ws-books.lj-kacheln .lj-stand { margin-top: 12px; flex-direction: row; align-items: center; }
+  #main .ws-books.lj-kacheln .lj-bar { flex: 0 1 90px; order: 0; }
+  #main .ws-books.lj-kacheln .lj-text { flex: none; margin-top: 12px; }
+}
+@media (max-width: 699px) { #main .ws-cover.lj:not(.gr-hero) svg.lj-bild { height: 84%; } }
+@media (max-width: 370px) { #main .ws-cover.lj:not(.gr-hero) svg.lj-bild { height: 62%; } }
+@media (min-width: 700px) { #main .ws-books.lj-kacheln .ws-cover.lj svg.lj-bild { height: 57%; } }
+@media (min-width: 700px) and (max-width: 900px) { .ws-books.lj-kacheln .lj-stufe { white-space: nowrap; } }
+/* Lektionskarten: Zeichen zum Thema, Lektion klein darüber */
+#main .ws-page { --lj-c: #7f1a55; --lj-b: #c53c5c; }
+#main .ws-page:has(.lj-hero[data-vol='2']) { --lj-c: #09465f; --lj-b: #12787f; }
+#main .ws-page:has(.lj-hero[data-vol='3']) { --lj-c: #2f1f7d; --lj-b: #5f45c4; }
+.lj-sym { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: var(--lj-b); background: color-mix(in srgb, var(--lj-b) 10%, transparent); }
+:root[data-theme='dark'] .lj-sym { color: color-mix(in srgb, var(--lj-b) 45%, #fff); background: color-mix(in srgb, var(--lj-b) 30%, transparent); }
+.lj-sym svg { width: 25px; height: 25px; }
+.lj-tt { display: grid; gap: 1px; min-width: 0; }
+.lj-lk { font-family: var(--text, inherit); font-size: 12.5px; font-weight: 550; letter-spacing: 0; line-height: 1.3; color: var(--label-2); }
+#main .ws-page .ws-unit-head { padding: 12px 10px 12px 14px; }
+#main .ws-page.lj-seite .ws-jump + .ws-tools:has(> .ws-multi-on) { margin: 2px 0 10px; }
+/* Nummern und Etappen im selben Farbton wie die Kacheln */
+#main .gr-page .gr-unit .lj-nr, .etappe .lj-nr, #main .ws-page .lj-nr { background: linear-gradient(150deg, #7f1a55, #c53c5c); }
+#main .gr-page .gr-unit[data-band='2'] .lj-nr, .etappe[data-vol='2'] .lj-nr, #main .ws-page:has(.lj-hero[data-vol='2']) .lj-nr { background: linear-gradient(150deg, #09465f, #12787f); }
+#main .gr-page .gr-unit[data-band='3'] .lj-nr, .etappe[data-vol='3'] .lj-nr, #main .ws-page:has(.lj-hero[data-vol='3']) .lj-nr { background: linear-gradient(150deg, #2f1f7d, #5f45c4); }
+@media (max-width: 699px) {
+  #main .ws-cover.lj.lj-hero:not(.gr-hero) svg.lj-bild { height: 68%; }
+  #main .page-head.lj-hero { min-height: 176px; }
+  #main .lj-hero .lj-bar { flex-basis: 90px; }
+  .lj .lj-stufe { white-space: nowrap; }
+}
+@media (max-width: 370px) { #main .lj .lj-kopf { gap: 6px; } #main .lj :is(.lj-ort, .lj-klasse) { font-size: 12.5px; } #main .lj :is(.lj-ort, .lj-klasse)::before { margin-right: 6px; } #main .ws-cover.lj.lj-hero:not(.gr-hero) svg.lj-bild { height: 60%; } }
+#main .ws-page.lj-seite .page-head.lj-hero { margin-bottom: 0; }
+/* Themenlisten: ruhige Zeilenkarten; ohne Stand kein leerer Balken */
+#main .ws-colls { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+#main .ws-colls .ws-coll { position: relative; min-height: 0; padding: 16px 44px 16px 18px; justify-content: center; gap: 3px; }
+#main .ws-colls .ws-coll::after { content: ''; position: absolute; right: 20px; top: 50%; width: 8px; height: 8px; margin-top: -5px; border-right: 2px solid var(--label-3, #9a96ab); border-top: 2px solid var(--label-3, #9a96ab); transform: rotate(45deg); }
+#main .lj-kacheln .lj-kopf { min-height: 26px; }
+/* ===== Build 74 · Umbrüche (gemessen an allen Übungen auf neun Breiten, 320–1366 px) ===== */
+/* Gruppen: jede Beschriftung so breit wie nötig, statt „prima di / oggi“ neben leerem Platz */
+:root[data-skin] .lesson-page .cat-koerbe .cat-opts { display: flex; flex-wrap: nowrap; }
+:root[data-skin] .lesson-page .cat-koerbe .cat-opt { flex: 1 1 auto; min-width: 0; }
+.lesson-page .cat-opt span, .lesson-page .cat-korb-k, .lesson-page .mt-left, .lesson-page .ix-chip-t { text-wrap: balance; }
+.lesson-page :is(.sc-start, .opt-text, .cat-text, .gl-t, .q-prompt), .rule-table :is(td, th) { text-wrap: pretty; }
+.rule-table td { overflow-wrap: break-word; word-break: normal; }
+/* Breite Tabellen neben dem Merkkasten: schmalere Felder statt abgeschnittener Spalte */
+@media (min-width: 1000px) and (max-width: 1400px) {
+  .lesson-page .lay-regel .fill-table:has(th:nth-child(5)) :is(td, th) { padding-inline: 7px; }
+  .lesson-page .lay-regel .fill-table:has(th:nth-child(5)) .gap.cell { min-width: 62px; padding-inline: 7px; }
+}
+@media (max-width: 389px) { #main .lesson-head .lesson-chips > .chip-plain.chip-ort { white-space: normal; line-height: 1.3; padding-block: 5px; border-radius: 12px; } }
+/* Kartenstreifen: läuft rechts weich aus, damit man sieht, dass es weitergeht */
+.lesson-page :is(.mt.is-streifen > .mt-pool, .word-bank.is-streifen) { padding-right: 30px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
+/* Italienische Wörter nie nach deutschen Regeln trennen („pazi-enza“): im Merkkasten und in Erklärungen keine automatische Trennung */
+#main :is(.rule-body, .rule-card, .rule-fold, .q-help, .listen-feedback, .q-explain) :is(p, li, td, th, span, b, i, em),
+#main :is(.rule-body, .q-help) { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+/* Quellenangaben mit langen Adressen machen die Seite nicht breiter */
+.lesson-page details :is(p, li, a) { overflow-wrap: anywhere; }
+.lesson-page details:not(.rule-fold) { min-width: 0; max-width: 100%; }
+:root[data-skin] .lesson-page .cat-koerbe .cat-offen .cat-opt span { padding: 2px 4px; font-size: 14px; }
+:root[data-skin] .lesson-page .cat-koerbe .cat-opts { gap: 2px; }
+/* Reiter der Hilfe auf dem kleinsten Handy: passt in die Breite */
+@media (max-width: 374px) { #main .tseg { display: flex; max-width: 100%; } #main .tseg > button { flex: 1 1 auto; min-width: 0; padding-inline: 10px; font-size: 15px; } }
+/* Übungsarten am großen Handy: untereinander wie am kleinen, sonst brechen „Erklärungen“ und „Buchstaben“ im Wort */
+@media (min-width: 421px) and (max-width: 480px) { #ws-train-dialog .mode-list { grid-template-columns: minmax(0, 1fr); gap: 8px; } #ws-train-dialog .mode { min-height: 70px; justify-content: center; } #ws-train-dialog .mode::before { top: 50%; margin-top: -19px; } #ws-train-dialog .mode::after { top: 50%; margin-top: -10px; } }
+@media (max-width: 374px) { #main .tv-steps { gap: 4px; } #main .tv-steps b { padding-inline: 6px; font-size: 13px; } }
+/* Startseite am Handy: Bereiche kompakter, ohne Pfeil – mehr passt ohne Blättern auf den Bildschirm */
+@media (max-width: 560px) {
+  :root[data-skin] #main .areas > .area { min-height: 0; padding: 13px 13px 14px; gap: 9px; }
+  :root[data-skin] #main .areas > .area::after { display: none; }
+  :root[data-skin] #main .areas > .area > .ico { width: 38px; height: 38px; padding: 8px; border-radius: 11px; }
+  #main .areas > .area b { font-size: 16px; line-height: 1.25; }
+  #main .areas > .area small { text-wrap: pretty; }
+}
+/* Hören am iPad quer: zwei ruhige Spalten statt drei enger */
+@media (min-width: 700px) { #main .page > .cards-grid:not(.is-reihen):has(> .lcard.is-zeile) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); } }
+#main :is(.today-copy, .page-head, .page-intro, header) > p { text-wrap: pretty; }
+#main .ws-page.lj-seite .ws-jump + .ws-tools:has(> .ws-multi-on) { margin: -12px 0; }
+#main .lj-seite > .ws-tools > .ws-multi-on { margin-left: -10px; }
+/* Kurzlisten mit langen Antworten: zwei Spalten nur, wenn Text und Feld nebeneinander passen */
+@media screen { html:not(.is-beamer) .lesson-page .q .gap-text.is-liste.gl-weit:has(.gl:nth-child(6)):not(:has(.gl-lang)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); } }
+/* Kurze Zeilen: Feld neben dem Text, solange beides passt; sonst das Feld darunter, der Text bleibt in einer Zeile */
+.lesson-page .gap-text.is-liste .gl:not(.gl-lang) > .gl-t { flex-basis: auto; min-width: min(6ch, 100%); }

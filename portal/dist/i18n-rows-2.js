@@ -2218,4 +2218,5 @@ UI_ROWS_EXTRA.push(
   ["Wer wie weit ist und was schwerfällt", "Chi è a che punto e che cosa è difficile", "Who is where and what is hard", "Qui en est où et ce qui est difficile", "Chi è a che punto e che cosa è difficile"],
   ["Neue Konten schaltet die Redaktion von Hand frei. Der Klassenlink aus der Mappe geht auch ohne Konto.", "La redazione attiva i nuovi account a mano. Il link per la classe funziona anche senza account.", "New accounts are activated by hand. The class link from the folder also works without an account.", "La rédaction active les nouveaux comptes à la main. Le lien de classe fonctionne aussi sans compte.", "La redazione attiva i nuovi account a mano. Il link per la classe funziona anche senza account."],
   ["Auswahl ändern", "Cambia la scelta", "Change selection", "Modifier le choix", "Cambia la scelta"],
+  ["Nachschlagen", "Consultare", "Look up", "Consulter", "Cercare"],
 );

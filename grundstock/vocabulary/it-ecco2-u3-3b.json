@@ -278,6 +278,12 @@
    "translations": [
     "Wasser mit Kohlensäure"
    ],
+   "acceptedTranslations": [
+    "Mineralwasser mit Kohlensäure",
+    "das Sprudelwasser",
+    "der Sprudel",
+    "kohlensäurehaltiges Wasser"
+   ],
    "definition": "Liquido da bere con le bollicine.",
    "example": "Preferisco l’acqua frizzante.",
    "grammar": {
@@ -354,7 +360,19 @@
    "id": "u3-3b-024",
    "target": "che cosa vuol dire",
    "translations": [
-    "was bedeutet (es) / …"
+    "was bedeutet",
+    "was heißt"
+   ],
+   "acceptedTranslations": [
+    "was bedeutet das",
+    "was heißt das",
+    "was bedeutet es"
+   ],
+   "acceptedAnswers": [
+    "cosa vuol dire",
+    "che vuol dire",
+    "che cosa significa",
+    "cosa significa"
    ],
    "definition": "Domanda per capire il significato.",
    "example": "Che cosa vuol dire “coperto”?"
@@ -461,8 +479,11 @@
     "von Weitem",
     "aus der Ferne"
    ],
+   "acceptedTranslations": [
+    "von weit her"
+   ],
    "definition": "Da un posto distante.",
-   "example": "Vengo da lontano."
+   "example": "Da lontano si vede la cupola."
   },
   {
    "id": "u3-3b-033",
@@ -576,6 +597,10 @@
    "target": "visto che",
    "translations": [
     "da"
+   ],
+   "acceptedAnswers": [
+    "dato che",
+    "siccome"
    ],
    "definition": "Poiché.",
    "example": "Visto che piove, restiamo a casa.",

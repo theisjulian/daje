@@ -77,6 +77,10 @@
    "translations": [
     "der Ausbruch"
    ],
+   "acceptedTranslations": [
+    "der Vulkanausbruch",
+    "die Eruption"
+   ],
    "definition": "Quando un vulcano butta fuori fuoco e lava.",
    "example": "L’ultima eruzione del Vesuvio è stata nel 1944.",
    "usage": "f.",
@@ -371,6 +375,11 @@
    "translations": [
     "sich um etw. sorgen"
    ],
+   "acceptedTranslations": [
+    "sich um etw. Sorgen machen",
+    "sich Sorgen machen",
+    "sich sorgen"
+   ],
    "definition": "Pensare con ansia a un problema.",
    "example": "Non preoccuparti, va tutto bene.",
    "acceptedAnswers": [
@@ -400,7 +409,7 @@
    ],
    "definition": "Una lingua parlata in alcune valli delle Dolomiti.",
    "example": "In Val Gardena molte persone parlano il ladino.",
-   "usage": "Minderheitensprache / Dialekt",
+   "usage": "anerkannte Minderheitensprache",
    "grammar": {
     "partOfSpeech": "noun",
     "article": "il",

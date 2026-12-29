@@ -78,6 +78,10 @@
     "am Morgen",
     "am Vormittag"
    ],
+   "acceptedTranslations": [
+    "der Morgen",
+    "der Vormittag"
+   ],
    "definition": "Parte del giorno dopo l’alba.",
    "example": "La mattina vado a scuola.",
    "antonyms": "la sera",
@@ -364,6 +368,10 @@
    "translations": [
     "schweizerisch"
    ],
+   "acceptedTranslations": [
+    "aus der Schweiz",
+    "Schweizer"
+   ],
    "definition": "Che viene da un paese alpino a nord dell’Italia, famoso per il cioccolato.",
    "example": "Il mio amico è svizzero."
   },
@@ -373,6 +381,10 @@
    "translations": [
     "Mit herzlichem Gruß!"
    ],
+   "acceptedTranslations": [
+    "Herzliche Grüße!",
+    "Liebe Grüße!"
+   ],
    "definition": "Formula finale di una lettera a una persona cara.",
    "example": "Ti scrivo presto. Con affetto, Anna."
   },
@@ -381,6 +393,9 @@
    "target": "Tutto a posto!/?",
    "translations": [
     "Alles in Ordnung!/?"
+   ],
+   "acceptedTranslations": [
+    "Alles klar!"
    ],
    "definition": "Frase per dire o chiedere che non ci sono problemi.",
    "example": "Tutto a posto? – Sì, grazie!",
@@ -429,6 +444,9 @@
    "translations": [
     "das Kitesurfing"
    ],
+   "acceptedTranslations": [
+    "das Kitesurfen"
+   ],
    "definition": "Sport con una tavola e un grande aquilone.",
    "example": "Faccio kitesurf in vacanza.",
    "acceptedAnswers": [
@@ -469,6 +487,9 @@
    "target": "Buono studio!",
    "translations": [
     "Viel Spaß beim Lernen!"
+   ],
+   "acceptedTranslations": [
+    "Viel Erfolg beim Lernen!"
    ],
    "definition": "Augurio a chi deve prepararsi per la scuola o per un esame.",
    "example": "Buono studio, ci vediamo domani!"
@@ -613,7 +634,8 @@
    "example": "Leo, fai vedere la cartolina di Anna!",
    "acceptedAnswers": [
     "far vedere",
-    "fare vedere"
+    "fare vedere",
+    "mostrare"
    ],
    "usage": "pres. faccio, fai, fa, facciamo, fate, fanno; p.p. fatto"
   },

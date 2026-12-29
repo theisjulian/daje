@@ -129,6 +129,10 @@
     "der Betreuer",
     "die Betreuerin"
    ],
+   "acceptedTranslations": [
+    "der Tutor",
+    "die Tutorin"
+   ],
    "definition": "La persona che segue e aiuta lo studente durante lo stage.",
    "example": "Gli studenti non lavorano da soli: un tutor della scuola li segue e, se l’attività si svolge fuori dalla scuola, collabora con un tutor dell’azienda o dell’ente.",
    "grammar": {
@@ -234,6 +238,11 @@
    "target": "le competenze linguistiche",
    "translations": [
     "die Sprachkenntnisse"
+   ],
+   "acceptedTranslations": [
+    "die Sprachkompetenzen",
+    "die Sprachkompetenz",
+    "die sprachlichen Kompetenzen"
    ],
    "definition": "Quello che una persona sa fare in una lingua.",
    "example": "La FSL può svolgersi anche all’estero, per migliorare anche le competenze linguistiche degli studenti.",

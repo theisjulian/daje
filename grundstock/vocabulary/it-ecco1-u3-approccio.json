@@ -507,7 +507,9 @@
    "example": "Torno a casa alle due e mezzo.",
    "acceptedAnswers": [
     "e mezzo",
-    "l’una e mezzo"
+    "l’una e mezzo",
+    "e mezza",
+    "l’una e mezza"
    ]
   },
   {
@@ -587,6 +589,12 @@
    "target": "Che ore sono?",
    "translations": [
     "Wie spät ist es?"
+   ],
+   "acceptedTranslations": [
+    "Wie viel Uhr ist es?"
+   ],
+   "acceptedAnswers": [
+    "Che ora è?"
    ],
    "definition": "Domanda per sapere l’ora.",
    "example": "Che ore sono? – Sono le tre.",

@@ -31,6 +31,9 @@
    "translations": [
     "römisch"
    ],
+   "acceptedTranslations": [
+    "aus Rom"
+   ],
    "definition": "Che viene dalla capitale d’Italia.",
    "example": "La mia amica è di Roma. È romana."
   },
@@ -165,7 +168,9 @@
    ],
    "acceptedTranslations": [
     "preiswert",
-    "preisgünstig"
+    "preisgünstig",
+    "zu einem guten Preis",
+    "zu einem günstigen Preis"
    ],
    "definition": "Che costa poco.",
    "example": "Ho comprato la giacca a buon prezzo."
@@ -233,6 +238,9 @@
    "target": "l’autobus",
    "translations": [
     "der Bus"
+   ],
+   "acceptedAnswers": [
+    "il bus"
    ],
    "definition": "Mezzo pubblico per la città.",
    "example": "Abbiamo perso l’autobus.",
@@ -514,6 +522,9 @@
    ],
    "acceptedTranslations": [
     "bald"
+   ],
+   "acceptedAnswers": [
+    "fra poco"
    ],
    "definition": "Fra pochissimo tempo.",
    "example": "Tra poco arriviamo."

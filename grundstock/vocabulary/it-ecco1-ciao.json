@@ -33,6 +33,9 @@
     "Hallo!",
     "Servus!"
    ],
+   "acceptedTranslations": [
+    "Tschüss!"
+   ],
    "definition": "Saluto tra amici, quando ci si incontra o ci si lascia.",
    "example": "Ciao, Marco!"
   },
@@ -191,6 +194,10 @@
     "Hallo!",
     "Servus!"
    ],
+   "acceptedTranslations": [
+    "Guten Tag!",
+    "Grüß Gott!"
+   ],
    "definition": "Saluto cortese, tra “ciao” e “buongiorno”.",
    "example": "Salve, signora!",
    "related": "L salve"
@@ -219,6 +226,9 @@
    "translations": [
     "Guten Tag!",
     "Grüß Gott!"
+   ],
+   "acceptedTranslations": [
+    "Guten Morgen!"
    ],
    "definition": "Saluto formale che si dice la mattina o fino al primo pomeriggio.",
    "example": "Buongiorno, professoressa!",
@@ -307,6 +317,9 @@
    "target": "Di dove sei?",
    "translations": [
     "Woher bist du?"
+   ],
+   "acceptedTranslations": [
+    "Woher kommst du?"
    ],
    "definition": "Domanda per sapere da dove viene una persona.",
    "example": "Di dove sei? – Sono di Torino."

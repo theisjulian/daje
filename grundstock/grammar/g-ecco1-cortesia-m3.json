@@ -91,7 +91,9 @@
      "start": "Puoi aiutarmi? → …",
      "acceptedAnswers": [
       "Può aiutarmi",
-      "Mi può aiutare"
+      "Mi può aiutare",
+      "Potrebbe aiutarmi",
+      "Mi potrebbe aiutare"
      ],
      "modelAnswer": "Può aiutarmi?",
      "reject": [

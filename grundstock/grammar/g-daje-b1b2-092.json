@@ -48,7 +48,7 @@
    "id": "q1",
    "type": "open_answer",
    "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto indicato elimina le omonimie.\n1. voi: «partiate»\n2. io: «avevo scelto»\n3. io: «conserverei»\n4. loro: «ascoltino»\n5. voi: «poteste»\n6. io: «venda»\n7. io: «ho scelto»\n8. loro: «temono»\n9. io: «ascolti»\n10. tu: «andresti»",
-   "modelAnswer": "1. partire — congiuntivo — presente — voi\n2. scegliere — indicativo — trapassato prossimo — io\n3. conservare — condizionale — presente — io\n4. ascoltare — congiuntivo — presente — loro\n5. potere — congiuntivo — imperfetto — voi\n6. vendere — congiuntivo — presente — io\n7. scegliere — indicativo — passato prossimo — io\n8. temere — indicativo — presente — loro\n9. ascoltare — congiuntivo — presente — io\n10. andare — condizionale — presente — tu",
+   "modelAnswer": "1. partire — congiuntivo — presente — voi\n2. scegliere — indicativo — trapassato prossimo — io\n3. conservare — condizionale — presente — io\n4. ascoltare — congiuntivo — presente — loro\n5. potere — congiuntivo — imperfetto (o indicativo — passato remoto) — voi\n6. vendere — congiuntivo — presente — io\n7. scegliere — indicativo — passato prossimo — io\n8. temere — indicativo — presente — loro\n9. ascoltare — congiuntivo — presente — io\n10. andare — condizionale — presente — tu",
    "lines": 11,
    "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das angegebene Subjekt macht gleich lautende Formen eindeutig."
   }

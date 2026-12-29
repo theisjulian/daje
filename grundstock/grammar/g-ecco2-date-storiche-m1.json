@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Scrivi gli anni in lettere.",
    "promptHelp": "Schreibe die Jahreszahlen in Buchstaben.",
-   "explanation": "Una sola parola: mille + novecento + ottantanove. I numeri con tre alla fine hanno l’accento: cinquantatré.",
-   "explanationHelp": "Ein Wort: mille + novecento + ottantanove. Zahlen, die auf drei enden, haben einen Akzent: cinquantatré.",
+   "explanation": "Una sola parola: mille + novecento + ottantanove → millenovecentottantanove (davanti a ottanta di solito cade la -o di cento). I numeri con tre alla fine hanno l’accento: cinquantatré.",
+   "explanationHelp": "Ein Wort: mille + novecento + ottantanove → millenovecentottantanove (vor ottanta fällt das -o von cento meist weg). Zahlen, die auf drei enden, haben einen Akzent: cinquantatré.",
    "type": "gap_fill",
    "text": "Secondo la leggenda, Romolo ha fondato Roma nel 753 a.C.: nel [[g1]] avanti Cristo.\nL’Impero romano d’Occidente è finito nel 476 d.C.: nel [[g2]] dopo Cristo.\nColombo è arrivato in America nel 1492: nel [[g3]].\nL’Italia è diventata un Paese unito nel 1861: nel [[g4]].\nGli italiani hanno scelto la repubblica nel 1946: nel [[g5]].\nSei Paesi europei hanno firmato i Trattati di Roma nel 1957: nel [[g6]].\nIl Muro di Berlino è caduto nel 1989: nel [[g7]].\nL’euro è arrivato nelle tasche degli italiani nel 2002: nel [[g8]].",
    "gaps": [
@@ -93,7 +93,8 @@
     {
      "id": "g7",
      "acceptedAnswers": [
-      "millenovecentottantanove"
+      "millenovecentottantanove",
+      "millenovecentoottantanove"
      ]
     },
     {

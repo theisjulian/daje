@@ -106,7 +106,8 @@
    "example": "Faccio parte della squadra di calcio.",
    "family": "la parte, partecipare",
    "acceptedAnswers": [
-    "fare parte di"
+    "fare parte di",
+    "far parte di"
    ]
   },
   {
@@ -126,6 +127,9 @@
    "target": "l’apparecchio, gli apparecchi",
    "translations": [
     "der Apparat"
+   ],
+   "acceptedTranslations": [
+    "das Gerät"
    ],
    "definition": "Strumento per fare qualcosa.",
    "example": "Questo apparecchio è nuovo.",
@@ -562,6 +566,11 @@
    "id": "u5-5a-033",
    "target": "prendere una decisione",
    "translations": [
+    "eine Entscheidung treffen"
+   ],
+   "acceptedTranslations": [
+    "einen Entschluss fassen",
+    "sich entscheiden",
     "eine Entscheidung fassen"
    ],
    "definition": "Scegliere.",

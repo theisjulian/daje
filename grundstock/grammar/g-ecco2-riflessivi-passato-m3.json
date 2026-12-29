@@ -81,7 +81,8 @@
      "id": "s4",
      "start": "I bambini si sono lavati le mani? – Sì, …",
      "acceptedAnswers": [
-      "si sono lavati"
+      "si sono lavati",
+      "se le sono lavate"
      ],
      "modelAnswer": "Sì, si sono lavati le mani."
     },

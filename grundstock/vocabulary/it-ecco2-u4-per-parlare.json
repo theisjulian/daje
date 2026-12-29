@@ -50,6 +50,9 @@
    "translations": [
     "Nachhilfeunterricht geben"
    ],
+   "acceptedTranslations": [
+    "Nachhilfe geben"
+   ],
    "definition": "Dare lezioni private di una materia.",
    "example": "Do ripetizioni di inglese."
   },
@@ -123,6 +126,9 @@
    "translations": [
     "Rasen mähen"
    ],
+   "acceptedTranslations": [
+    "den Rasen mähen"
+   ],
    "definition": "Accorciare il prato.",
    "example": "Taglio l’erba nel giardino."
   },
@@ -140,6 +146,9 @@
    "target": "lavorare al (supermercato)",
    "translations": [
     "in einem (Supermarkt) arbeiten"
+   ],
+   "acceptedTranslations": [
+    "im Supermarkt arbeiten"
    ],
    "definition": "Avere un impiego in un negozio.",
    "example": "Lavoro al supermercato.",
@@ -248,6 +257,10 @@
    "translations": [
     "der/die Designer/in"
    ],
+   "acceptedTranslations": [
+    "der/die Modedesigner/in",
+    "der/die Modeschöpfer/in"
+   ],
    "definition": "Persona che disegna vestiti.",
    "example": "La stilista presenta la collezione."
   },
@@ -280,6 +293,9 @@
    "acceptedTranslations": [
     "der Rechtsanwalt",
     "die Rechtsanwältin"
+   ],
+   "acceptedAnswers": [
+    "l’avvocata"
    ],
    "definition": "Persona che difende qualcuno in tribunale.",
    "example": "L’avvocato difende il cliente.",
@@ -352,6 +368,9 @@
    "target": "fare/dare un esame",
    "translations": [
     "eine Prüfung ablegen"
+   ],
+   "acceptedTranslations": [
+    "eine Prüfung machen"
    ],
    "definition": "Sostenere una prova.",
    "example": "Domani faccio un esame."

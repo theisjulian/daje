@@ -154,6 +154,9 @@
    "translations": [
     "Ich weiß es nicht."
    ],
+   "acceptedTranslations": [
+    "Das weiß ich nicht."
+   ],
    "definition": "Frase per dire che non hai la risposta.",
    "example": "Non lo so, chiedi a Marco."
   },

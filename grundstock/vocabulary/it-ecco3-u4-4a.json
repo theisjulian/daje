@@ -51,6 +51,10 @@
    "translations": [
     "die Einwanderung"
    ],
+   "acceptedTranslations": [
+    "die Zuwanderung",
+    "die Immigration"
+   ],
    "definition": "L’arrivo di persone da altri paesi.",
    "example": "L’immigrazione cambia la società italiana.",
    "usage": "f.",
@@ -92,6 +96,9 @@
    "translations": [
     "die Zusammenarbeit"
    ],
+   "acceptedTranslations": [
+    "die Kooperation"
+   ],
    "definition": "Il lavoro fatto insieme.",
    "example": "Con la cooperazione di tutti il progetto è riuscito.",
    "grammar": {
@@ -118,6 +125,10 @@
    "target": "la legalità",
    "translations": [
     "die Rechtmäßigkeit"
+   ],
+   "acceptedTranslations": [
+    "die Legalität",
+    "die Gesetzmäßigkeit"
    ],
    "definition": "Il rispetto delle leggi.",
    "example": "A scuola facciamo un progetto sulla legalità.",
@@ -252,7 +263,7 @@
    "translations": [
     "die Gesamtheit"
    ],
-   "definition": "Tutte le parti considerate insieme.",
+   "definition": "Tutte le parti di una cosa, viste come un tutto.",
    "example": "L’insieme dei dati mostra un problema.",
    "usage": "m.",
    "grammar": {
@@ -287,6 +298,7 @@
    "id": "u4-4a-016",
    "target": "lavorare",
    "translations": [
+    "(das Land) bearbeiten",
     "bewirtschaften"
    ],
    "definition": "Coltivare la terra.",
@@ -317,6 +329,9 @@
    "target": "confiscare",
    "translations": [
     "beschlagnahmen"
+   ],
+   "acceptedTranslations": [
+    "konfiszieren"
    ],
    "definition": "Prendere un bene a qualcuno per legge.",
    "example": "Lo stato ha confiscato le case del boss."
@@ -364,6 +379,9 @@
    "translations": [
     "jdn verhaften"
    ],
+   "acceptedTranslations": [
+    "jdn festnehmen"
+   ],
    "definition": "Prendere una persona e portarla in prigione.",
    "example": "La polizia ha arrestato due ladri.",
    "related": "E to arrest; F arrêter",
@@ -376,6 +394,9 @@
    "target": "mafioso/-a",
    "translations": [
     "Mafia-"
+   ],
+   "acceptedTranslations": [
+    "mafiös"
    ],
    "definition": "Tipico di Cosa Nostra e delle organizzazioni criminali simili.",
    "example": "È un’organizzazione di tipo mafioso."

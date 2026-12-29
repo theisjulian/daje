@@ -51,6 +51,10 @@
    "translations": [
     "der/die Designer/in"
    ],
+   "acceptedTranslations": [
+    "der/die Modedesigner/in",
+    "der/die Modeschöpfer/in"
+   ],
    "definition": "Persona che crea moda.",
    "example": "La stilista presenta la collezione.",
    "related": "E stylist"
@@ -107,6 +111,9 @@
    "target": "appassionato/-a",
    "translations": [
     "begeistert"
+   ],
+   "acceptedTranslations": [
+    "leidenschaftlich"
    ],
    "definition": "Che ama molto qualcosa.",
    "example": "Sono appassionato di calcio.",
@@ -218,6 +225,9 @@
    "translations": [
     "der/die Barkeeper/in"
    ],
+   "acceptedTranslations": [
+    "der/die Barista"
+   ],
    "definition": "Persona che prepara bevande al bar.",
    "example": "Il barista prepara un caffè."
   },
@@ -298,7 +308,7 @@
    "target": "la banca, le banche",
    "translations": [
     "die Bank",
-    "Kreditinstitut"
+    "das Kreditinstitut"
    ],
    "definition": "Istituto che custodisce i soldi.",
    "example": "Vado in banca.",
@@ -339,6 +349,9 @@
     "der",
     "die",
     "das"
+   ],
+   "acceptedTranslations": [
+    "welche(r, s)"
    ],
    "definition": "Pronome relativo.",
    "example": "La persona alla quale scrivo è gentile.",
@@ -459,6 +472,10 @@
    "translations": [
     "die Ingenieurwissenschaft"
    ],
+   "acceptedTranslations": [
+    "die Ingenieurwissenschaften",
+    "das Ingenieurwesen"
+   ],
    "definition": "Studio per costruire macchine e strutture.",
    "example": "Studio ingegneria.",
    "grammar": {
@@ -476,6 +493,10 @@
    "target": "la residenza",
    "translations": [
     "das Wohnheim"
+   ],
+   "acceptedTranslations": [
+    "das Studentenwohnheim",
+    "der Wohnsitz"
    ],
    "definition": "Alloggio per studenti.",
    "example": "Vivo in residenza.",
@@ -540,6 +561,9 @@
    "translations": [
     "sowohl … als auch"
    ],
+   "acceptedAnswers": [
+    "sia … sia"
+   ],
    "definition": "Costruzione che unisce due elementi.",
    "example": "Parlo sia italiano che inglese."
   },
@@ -548,6 +572,9 @@
    "target": "avere conosciuto",
    "translations": [
     "kennengelernt haben"
+   ],
+   "acceptedAnswers": [
+    "aver conosciuto"
    ],
    "definition": "Aver incontrato una persona.",
    "example": "Ho conosciuto un ragazzo.",
@@ -712,6 +739,9 @@
    "translations": [
     "der/die Immatrikulierte"
    ],
+   "acceptedTranslations": [
+    "der/die Eingeschriebene"
+   ],
    "definition": "Persona registrata.",
    "example": "Gli iscritti sono cento.",
    "grammar": {
@@ -728,7 +758,7 @@
    "id": "u6-6a-044",
    "target": "extracomunitario/-a",
    "translations": [
-    "nicht EU-",
+    "Nicht-EU-",
     "nicht zur EU gehörend"
    ],
    "definition": "Che viene da un paese fuori dall’Unione Europea.",

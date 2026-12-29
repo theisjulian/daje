@@ -120,6 +120,12 @@
    "translations": [
     "der/die (Körper-)Behinderte"
    ],
+   "acceptedTranslations": [
+    "der Mensch mit Behinderung"
+   ],
+   "acceptedAnswers": [
+    "la persona con disabilità"
+   ],
    "definition": "Persona con una disabilità.",
    "example": "Il bagno è per portatori di handicap.",
    "usage": "heute üblicher: la persona con disabilità (der Mensch mit Behinderung)"
@@ -233,6 +239,13 @@
    "translations": [
     "Tennis-/Beachvolleyball-Platz"
    ],
+   "acceptedTranslations": [
+    "der Tennisplatz",
+    "der Beachvolleyballplatz"
+   ],
+   "acceptedAnswers": [
+    "il campo da beach volley"
+   ],
    "definition": "Area per giocare a tennis o pallavolo sulla sabbia.",
    "example": "Giochiamo sul campo da beach volley."
   },
@@ -281,8 +294,13 @@
    "id": "u5-approccio-017",
    "target": "l’agriturismo",
    "translations": [
+    "der Ferienbauernhof",
+    "der Urlaub auf dem Bauernhof"
+   ],
+   "acceptedTranslations": [
     "der Agrotourismus",
-    "Urlaub auf dem Bauernhof"
+    "Ferien auf dem Bauernhof",
+    "der Bauernhof"
    ],
    "definition": "Azienda agricola che accoglie turisti.",
    "example": "Passiamo il weekend in un agriturismo.",
@@ -302,7 +320,7 @@
    "translations": [
     "der Olivenhain"
    ],
-   "definition": "Terreno con ulivi.",
+   "definition": "Terreno con molti alberi da cui si ricava l’olio.",
    "example": "Il casale è in mezzo a un uliveto.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -721,6 +739,9 @@
    "target": "cordialmente",
    "translations": [
     "Mit freundlichen Grüßen (Brief)"
+   ],
+   "acceptedAnswers": [
+    "cordiali saluti"
    ],
    "definition": "Formula finale di una lettera.",
    "example": "Cordialmente, Marco Rossi."

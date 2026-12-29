@@ -50,6 +50,9 @@
    "translations": [
     "der/die Eigentümer/in"
    ],
+   "acceptedTranslations": [
+    "der/die Besitzer/in"
+   ],
    "definition": "Persona a cui appartiene qualcosa.",
    "example": "Il proprietario del negozio è gentile."
   },
@@ -106,10 +109,17 @@
    "translations": [
     "in etw. seinen (Universitäts-)Abschluss machen"
    ],
+   "acceptedTranslations": [
+    "einen Universitätsabschluss machen",
+    "einen Hochschulabschluss machen",
+    "seinen Abschluss machen",
+    "das Studium abschließen"
+   ],
    "definition": "Finire gli studi all’università.",
    "example": "Mi laureo in medicina.",
    "acceptedAnswers": [
-    "laurearsi in"
+    "laurearsi in",
+    "laurearsi"
    ]
   },
   {
@@ -166,7 +176,8 @@
    "acceptedTranslations": [
     "der/die Reiseführer/in",
     "der Reiseleiter",
-    "die Reiseleiterin"
+    "die Reiseleiterin",
+    "die Fremdenführerin"
    ],
    "definition": "Persona che accompagna i turisti; anche il libro.",
    "example": "La guida racconta la storia della città.",
@@ -202,6 +213,10 @@
    "target": "originalmente",
    "translations": [
     "ursprünglich"
+   ],
+   "acceptedAnswers": [
+    "originariamente",
+    "in origine"
    ],
    "definition": "In origine.",
    "example": "Originalmente era una chiesa.",
@@ -541,6 +556,9 @@
     "sich eintragen",
     "sich anmelden"
    ],
+   "acceptedTranslations": [
+    "sich einschreiben"
+   ],
    "definition": "Registrarsi a un corso.",
    "example": "Mi iscrivo all’università.",
    "usage": "p.p. iscritto"
@@ -695,6 +713,10 @@
     "die Website",
     "die Webseite",
     "die Internet-Seite"
+   ],
+   "acceptedAnswers": [
+    "il sito",
+    "il sito web"
    ],
    "definition": "Insieme di pagine web.",
    "example": "Visito il sito della scuola.",

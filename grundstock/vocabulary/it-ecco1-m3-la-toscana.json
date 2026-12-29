@@ -210,6 +210,9 @@
    "tags": [
     "fakultativ"
    ],
+   "acceptedAnswers": [
+    "la turista"
+   ],
    "definition": "Persona che viaggia per divertimento.",
    "example": "A Roma ci sono tanti turisti.",
    "related": "E tourist; F touriste",
@@ -331,6 +334,9 @@
    "tags": [
     "fakultativ"
    ],
+   "acceptedTranslations": [
+    "der Fasching"
+   ],
    "definition": "Festa di febbraio con maschere e costumi.",
    "example": "Domani vado a una festa di carnevale.",
    "grammar": {
@@ -351,6 +357,9 @@
    ],
    "tags": [
     "fakultativ"
+   ],
+   "acceptedTranslations": [
+    "der Umzug"
    ],
    "definition": "Gruppo di persone che sfila in strada.",
    "example": "Oggi un grande corteo parte da Piazza Duomo.",

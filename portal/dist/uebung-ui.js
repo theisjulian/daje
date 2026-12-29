@@ -605,6 +605,39 @@ new MutationObserver(() => {
 }).observe(document.getElementById('main') || document.body, { childList: true, subtree: true });
 addEventListener('resize', () => ixPoolFit());
 
+/* Build 74: „…“, „·“ und Satzzeichen mit Leerzeichen davor bleiben am vorigen Wort (geschütztes Leerzeichen), sonst beginnt eine
+   Zeile mit „…“ oder „·“. Nur Anzeige der Inhalte (Merkkasten, Aufgaben, Lesetext); Daten, Eingaben und Karten bleiben unberührt. */
+{
+  const WO = '.rule-body, .q-prompt, .q-help, .sc-start, .gap-text, .opt-text, .cat-text, .cat-korb-k, .cat-opt, .mt-left, .reading-card, .listen-feedback, .lesson-head h1';
+  const LOS = /(\S) (?=…|[?!:;»)]|·(?: |$))/g;
+  window.dajeZeilenhalt = wurzel => {
+    wurzel.querySelectorAll(WO).forEach(b => {
+      const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode()); ) {
+        if (!n.data.includes(' ') || n.parentElement.closest('button, input, textarea, select, .ix-chip')) continue;
+        let t = n.data.replace(LOS, '$1\u00a0');
+        // „**sperare che** …“: das Leerzeichen steht am Anfang des Textstücks hinter der Auszeichnung
+        if (/^ (?:…|·(?: |$)|[?!:;»)])/.test(t) && n.previousSibling) t = '\u00a0' + t.slice(1);
+        // „quanto/-a **?**“: das Leerzeichen steht am Ende, das Zeichen in der nächsten Auszeichnung
+        if (/\S $/.test(t) && n.nextSibling && /^(?:…|[?!:;»)])/.test(n.nextSibling.textContent)) t = t.slice(0, -1) + '\u00a0';
+        if (t !== n.data) n.data = t;
+      }
+    });
+    // Zahlen und einzelne kurze Formen in Tabellen („1.000.000“) nicht zerlegen
+    wurzel.querySelectorAll('.rule-table td').forEach(z => z.textContent.length < 18 && !/\s/.test(z.textContent.trim()) && (z.style.whiteSpace = 'nowrap'));
+  };
+  const main = document.getElementById('main');
+  let offen = 0;
+  if (main)
+    new MutationObserver(() => {
+      if (offen) return;
+      offen = requestAnimationFrame(() => {
+        offen = 0;
+        window.dajeZeilenhalt(main);
+      });
+    }).observe(main, { childList: true, subtree: true });
+}
+
 /* Video und Ton laufen weiter, wenn die Aufgabenseite neu aufgebaut wird (Prüfen, Fokus-Modus, Sprache):
    der Player wird vor dem Neuaufbau herausgenommen und danach wieder eingesetzt. */
 {

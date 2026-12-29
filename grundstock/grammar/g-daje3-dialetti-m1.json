@@ -156,7 +156,7 @@
    "id": "q5",
    "prompt": "Un riassunto per il giornalino: scegli la forma giusta.",
    "promptHelp": "Eine Zusammenfassung für die Schülerzeitung: Wähle die richtige Form.",
-   "explanation": "Percentuale con l’articolo (il 13 %, l’81 %); «dal … al …» per un cambiamento; «una persona su cinque»; «meno … che in»: davanti a una preposizione c’è «che».",
+   "explanation": "Percentuale con l’articolo (il 13 %, l’81 %); «dal … al …» per un cambiamento; «una persona su cinque»; «più … che con»: davanti a una preposizione c’è «che».",
    "explanationHelp": "Prozentzahl mit Artikel (il 13 %, l’81 %); „dal … al …“ für eine Veränderung; „una persona su cinque“; vor einer Präposition steht „che“.",
    "type": "gap_choice",
    "text": "In Italia l’uso del dialetto è [[g1]]. In famiglia la quota di chi parla solo o soprattutto dialetto è scesa [[g2]] 32 % nel 1988 [[g3]] 9,6 % nel 2024.\nPiù le persone sono giovani, [[g4]] usano il dialetto. In famiglia si parla più dialetto [[g5]] con gli estranei.\nNel Nord-ovest usa il dialetto in famiglia circa una persona [[g6]] cinque, in Calabria invece [[g7]] delle persone.\nE sul lavoro? Secondo l’Istat [[g8]] dei lavoratori usa soprattutto l’italiano.",

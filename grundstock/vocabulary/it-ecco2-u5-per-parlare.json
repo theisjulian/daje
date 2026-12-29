@@ -32,6 +32,10 @@
    "translations": [
     "Urlaub verbringen"
    ],
+   "acceptedTranslations": [
+    "die Ferien verbringen",
+    "den Urlaub verbringen"
+   ],
    "definition": "Trascorrere il tempo libero.",
    "example": "Passo le vacanze al mare."
   },
@@ -40,6 +44,9 @@
    "target": "vacanze in città",
    "translations": [
     "Städtereise"
+   ],
+   "acceptedTranslations": [
+    "Urlaub in der Stadt"
    ],
    "definition": "Periodo di ferie passato visitando un grande centro urbano.",
    "example": "Quest’anno facciamo le vacanze in città."
@@ -50,6 +57,9 @@
    "translations": [
     "Urlaub am Meer"
    ],
+   "acceptedTranslations": [
+    "Ferien am Meer"
+   ],
    "definition": "Periodo di ferie passato sulla costa.",
    "example": "Passiamo le vacanze al mare."
   },
@@ -58,6 +68,10 @@
    "target": "vacanze in montagna",
    "translations": [
     "Urlaub in den Bergen"
+   ],
+   "acceptedTranslations": [
+    "Urlaub im Gebirge",
+    "Ferien in den Bergen"
    ],
    "definition": "Periodo di ferie passato tra le vette.",
    "example": "Faccio le vacanze in montagna."
@@ -68,6 +82,10 @@
    "translations": [
     "Urlaub auf dem Lande"
    ],
+   "acceptedTranslations": [
+    "Urlaub auf dem Land",
+    "Ferien auf dem Land"
+   ],
    "definition": "Periodo di ferie passato in zona rurale, tra campi e fattorie.",
    "example": "Mi piacciono le vacanze in campagna."
   },
@@ -76,6 +94,9 @@
    "target": "vacanze in campeggio",
    "translations": [
     "Urlaub auf dem Campingplatz"
+   ],
+   "acceptedTranslations": [
+    "Campingurlaub"
    ],
    "definition": "Periodo di ferie passato dormendo in tenda.",
    "example": "Facciamo le vacanze in campeggio."
@@ -296,7 +317,8 @@
    "definition": "Con panorama sulla distesa d’acqua salata.",
    "example": "La camera ha vista sul mare.",
    "acceptedAnswers": [
-    "con una vista sul mare"
+    "con una vista sul mare",
+    "con vista sul mare"
    ]
   },
   {
@@ -401,6 +423,9 @@
    "translations": [
     "der Beachvolleyballplatz"
    ],
+   "acceptedAnswers": [
+    "il campo da beach volley"
+   ],
    "definition": "Terreno di sabbia dove si gioca a pallavolo.",
    "example": "Il campo da beach-volley è sulla spiaggia.",
    "grammar": {
@@ -438,6 +463,9 @@
    "translations": [
     "die Mountainbike-Tour"
    ],
+   "acceptedAnswers": [
+    "la gita in mountain bike"
+   ],
    "definition": "Giro in bicicletta tra monti e sentieri.",
    "example": "Facciamo una gita in mountain-bike.",
    "grammar": {
@@ -454,7 +482,11 @@
    "id": "u5-per-parlare-027",
    "target": "la passeggiata nel verde",
    "translations": [
-    "das Wandern im Grünen"
+    "der Spaziergang im Grünen"
+   ],
+   "acceptedTranslations": [
+    "das Wandern im Grünen",
+    "die Wanderung im Grünen"
    ],
    "definition": "Camminata nella natura.",
    "example": "Facciamo una passeggiata nel verde.",
@@ -509,6 +541,9 @@
    "target": "andare in barca",
    "translations": [
     "Boot fahren"
+   ],
+   "acceptedTranslations": [
+    "mit dem Boot fahren"
    ],
    "definition": "Navigare su un lago o sul mare.",
    "example": "Andiamo in barca sul lago."

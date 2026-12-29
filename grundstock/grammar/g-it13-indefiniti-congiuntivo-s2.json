@@ -92,7 +92,8 @@
      "id": "s5",
      "start": "Provava a fare di tutto, ma sbagliava sempre. → Qualsiasi cosa …",
      "acceptedAnswers": [
-      "facesse"
+      "facesse",
+      "provasse a fare"
      ],
      "modelAnswer": "Qualsiasi cosa facesse, sbagliava sempre."
     },

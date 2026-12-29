@@ -129,8 +129,8 @@
    "id": "q4",
    "prompt": "– Ascoltate musica quando studiate? Rispondi di no. Metti in ordine.",
    "promptHelp": "– Hört ihr Musik, wenn ihr lernt? Antworte mit Nein. Bringe die Teile in die richtige Reihenfolge.",
-   "explanation": "non va subito prima del verbo.",
-   "explanationHelp": "non steht direkt vor dem Verb.",
+   "explanation": "«Non» va subito prima del verbo.",
+   "explanationHelp": "„non“ steht direkt vor dem Verb.",
    "type": "ordering",
    "items": [
     {

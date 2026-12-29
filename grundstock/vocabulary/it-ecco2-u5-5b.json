@@ -142,6 +142,9 @@
    "translations": [
     "männlich"
    ],
+   "acceptedAnswers": [
+    "maschile"
+   ],
    "definition": "Del sesso di un uomo o di un ragazzo.",
    "example": "Il cane è maschio."
   },
@@ -317,6 +320,10 @@
     "altertümlich",
     "antiquiert"
    ],
+   "acceptedTranslations": [
+    "altmodisch",
+    "veraltet"
+   ],
    "definition": "Fuori moda.",
    "example": "Un’idea antiquata.",
    "related": "L antiquus"
@@ -468,6 +475,11 @@
    "translations": [
     "jdn/etw. halten für"
    ],
+   "acceptedTranslations": [
+    "betrachten als",
+    "ansehen als",
+    "betrachten"
+   ],
    "definition": "Valutare o ritenere.",
    "example": "Considero questa idea molto bella.",
    "related": "E to consider"
@@ -506,7 +518,7 @@
    "translations": [
     "so (+Adv.) wie möglich"
    ],
-   "definition": "Il massimo possibile.",
+   "definition": "Nella misura più grande che si può raggiungere.",
    "example": "Corro il più velocemente possibile.",
    "acceptedAnswers": [
     "il più possibile"
@@ -578,7 +590,7 @@
    "target": "la gara",
    "translations": [
     "der Wettbewerb",
-    "Wettkampf"
+    "der Wettkampf"
    ],
    "acceptedTranslations": [
     "das Rennen"
@@ -654,6 +666,11 @@
    "translations": [
     "nachfolgend",
     "anschließend"
+   ],
+   "acceptedTranslations": [
+    "folgend",
+    "darauffolgend",
+    "nächste(r, s)"
    ],
    "definition": "Quello che viene dopo.",
    "example": "Il giorno successivo è domenica."

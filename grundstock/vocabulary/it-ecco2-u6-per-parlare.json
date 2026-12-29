@@ -131,6 +131,9 @@
    "translations": [
     "der Torwart"
    ],
+   "acceptedTranslations": [
+    "der Torhüter"
+   ],
    "definition": "Giocatore che difende la porta.",
    "example": "Il portiere para il rigore.",
    "grammar": {
@@ -167,6 +170,10 @@
    "target": "il/la stilista",
    "translations": [
     "der/die Designer/in"
+   ],
+   "acceptedTranslations": [
+    "der/die Modedesigner/in",
+    "der/die Modeschöpfer/in"
    ],
    "definition": "Persona che disegna vestiti.",
    "example": "La stilista presenta la collezione."
@@ -378,6 +385,10 @@
    "translations": [
     "die Grafik"
    ],
+   "acceptedTranslations": [
+    "das Diagramm",
+    "das Schaubild"
+   ],
    "definition": "Disegno che mostra dati.",
    "example": "Il grafico mostra i risultati.",
    "grammar": {
@@ -436,6 +447,9 @@
    "target": "il grafico fa vedere / mostra che …",
    "translations": [
     "die Grafik veranschaulicht, dass …"
+   ],
+   "acceptedTranslations": [
+    "Die Grafik zeigt, dass …"
    ],
    "definition": "Frase per introdurre i dati di un grafico.",
    "example": "Il grafico mostra che molti usano il telefono."

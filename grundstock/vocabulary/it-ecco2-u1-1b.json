@@ -113,6 +113,10 @@
     "plötzlich",
     "auf einmal"
    ],
+   "acceptedAnswers": [
+    "a un tratto",
+    "all’improvviso"
+   ],
    "definition": "Improvvisamente.",
    "example": "Ad un tratto è andata via la luce."
   },
@@ -244,11 +248,16 @@
    "translations": [
     "jdn anlächeln"
    ],
+   "acceptedTranslations": [
+    "lächeln",
+    "jdm zulächeln"
+   ],
    "definition": "Mostrare allegria con il viso.",
    "example": "Sorrido a mia nonna.",
    "related": "F sourire",
    "acceptedAnswers": [
-    "sorridere a, sorriso"
+    "sorridere a, sorriso",
+    "sorridere"
    ],
    "usage": "p.p. sorriso"
   },
@@ -319,7 +328,10 @@
    "definition": "Raggiungere qualcuno in un luogo per portarlo con sé.",
    "example": "Papà arriva a prendermi alle sei.",
    "acceptedAnswers": [
-    "arrivare a prendere"
+    "arrivare a prendere",
+    "venire a prendere",
+    "andare a prendere",
+    "passare a prendere"
    ]
   },
   {
@@ -470,7 +482,8 @@
    "acceptedTranslations": [
     "etw. können",
     "etw. schaffen",
-    "gelingen"
+    "gelingen",
+    "es schaffen"
    ],
    "definition": "Avere successo in qualcosa.",
    "example": "Riesco a nuotare per un’ora.",
@@ -498,7 +511,8 @@
    "example": "Mi hanno convinto a venire.",
    "related": "E to convince; F convaincre",
    "acceptedAnswers": [
-    "convincere di + sost. / a fare, convinto"
+    "convincere di + sost. / a fare, convinto",
+    "convincere"
    ],
    "usage": "p.p. convinto"
   },
@@ -564,6 +578,10 @@
    "translations": [
     "sich etw. austauschen"
    ],
+   "acceptedTranslations": [
+    "austauschen",
+    "etw. austauschen"
+   ],
    "definition": "Darsi a vicenda qualcosa.",
    "example": "Ci scambiamo i numeri di telefono.",
    "acceptedAnswers": [
@@ -599,10 +617,14 @@
    "translations": [
     "die Erinnerung an etw./jdn"
    ],
+   "acceptedTranslations": [
+    "die Erinnerung"
+   ],
    "definition": "Cosa che resta nella memoria.",
    "example": "Ho un bel ricordo di quell’estate.",
    "acceptedAnswers": [
-    "il ricordo di"
+    "il ricordo di",
+    "il ricordo"
    ],
    "grammar": {
     "partOfSpeech": "noun",

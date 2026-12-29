@@ -139,7 +139,9 @@
       "l’albergo meno caro della città",
       "il meno caro della città",
       "l’albergo più economico della città",
-      "il più economico della città"
+      "il più economico della città",
+      "l’albergo meno costoso della città",
+      "il meno costoso della città"
      ],
      "modelAnswer": "Questo è l’albergo meno caro della città. (Anche: il meno caro della città.)",
      "reject": [

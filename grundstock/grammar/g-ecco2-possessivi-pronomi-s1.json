@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Correggi i nove errori.",
    "promptHelp": "Korrigiere die neun Fehler.",
-   "explanation": "Pronome: sempre con l’articolo (la tua). Aggettivo + famiglia al singolare: senza articolo (mio fratello). Loro non cambia.",
-   "explanationHelp": "Pronomen: immer mit Artikel (la tua). Begleiter + Verwandte im Singular: ohne Artikel (mio fratello). loro bleibt unverändert.",
+   "explanation": "Pronome: con l’articolo (la tua); solo dopo essere l’articolo può mancare (Sono miei. / Sono i miei.). Aggettivo + famiglia al singolare: senza articolo (mio fratello). Loro non cambia.",
+   "explanationHelp": "Pronomen: mit Artikel (la tua); nur nach essere darf er fehlen (Sono miei. / Sono i miei.). Begleiter + Verwandte im Singular: ohne Artikel (mio fratello). loro bleibt unverändert.",
    "type": "error_correction",
    "text": "Mia sorella studia a Bologna. E [[g1]]?\nIl mio stage è finito, [[g2]] comincia lunedì.\nNoi abbiamo i nostri problemi, loro hanno [[g3]].\nDi chi sono questi occhiali? – Sono [[g4]].\nLe mie scarpe sono nuove, [[g5]] sono vecchie.\n[[g6]] fratello cerca lavoro, il tuo ha già un posto.\nQuesta non è la mia giacca, è [[g7]].\nLa vostra classe è grande, [[g8]] è piccola.\nI tuoi genitori lavorano in centro, [[g9]] lavorano a casa.",
    "errors": [
@@ -101,7 +101,8 @@
      "id": "g7",
      "wrong": "il suo",
      "acceptedAnswers": [
-      "la sua"
+      "la sua",
+      "sua"
      ]
     },
     {

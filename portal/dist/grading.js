@@ -179,7 +179,7 @@
     if (lang === 'de') {
       // „hier: ein Tor schießen“ -> „ein Tor schießen“; „bei + Pers.“ -> „bei“; „jdn/etw. + Adj. machen“ -> „jdn/etw. machen“
       for (const t of [...out]) {
-        const h = t.replace(/^hier:\s*/i, '');
+        const h = t.replace(/^(?:hier|auch|pl\.|sg\.):\s*/i, '');
         if (h !== t && h.trim()) out.add(h.trim());
       }
       for (const t of [...out]) {
@@ -187,6 +187,16 @@
         if (p !== t && /\p{L}/u.test(p)) out.add(p);
       }
     }
+    // Build 72: der Zusatz in der Klammer darf mitgeschrieben werden – „(be)zahlen“, „die (Sonnen-)Brille“, „(er/sie/es) ist“
+    if (lang === 'de')
+      for (const t of [...out]) {
+        if (!t.includes('(')) continue;
+        const mit = t
+          .replace(/\((\p{L}+)-\)(\p{L})/gu, (_, a, b) => a + b.toLowerCase())
+          .replace(/\((\p{L}+)\)(?=\p{L})/gu, '$1')
+          .replace(/\(([^()]*)\)/g, (g, inhalt) => (/ \/ |[;,+:=]|^\s*\/|\p{L}\/\p{L}{1,2}(?!\p{L})/u.test(inhalt) ? g : inhalt));
+        if (mit !== t) out.add(mit.replace(/\s+/g, ' ').trim());
+      }
     for (let k = 0; k < 3; k++) for (const t of [...out]) gluedAlts(t).forEach(v => out.add(v));
     const dropParen = () => {
       for (const t of [...out]) {

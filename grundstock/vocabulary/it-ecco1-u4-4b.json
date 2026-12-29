@@ -138,6 +138,9 @@
    "translations": [
     "(tot-)müde"
    ],
+   "acceptedTranslations": [
+    "todmüde"
+   ],
    "definition": "Senza energia dopo molta attività.",
    "example": "Anna ha fatto molto sport. Adesso è stanca.",
    "acceptedAnswers": [
@@ -260,6 +263,9 @@
    "target": "schifo!",
    "translations": [
     "Igitt!"
+   ],
+   "acceptedAnswers": [
+    "Che schifo!"
    ],
    "definition": "Esclamazione che esprime disgusto.",
    "example": "Che schifo, questo cibo!"
@@ -520,7 +526,7 @@
     "der Abend"
    ],
    "definition": "Parte del giorno dopo il pomeriggio.",
-   "example": "La sera sono stanca e vado a letto.",
+   "example": "È una bella sera d’estate.",
    "related": "F le soir",
    "grammar": {
     "partOfSpeech": "noun",
@@ -539,6 +545,7 @@
     "abends",
     "am Abend"
    ],
+   "example": "La sera sono stanca e vado a letto.",
    "definition": "Parte del giorno dopo il pomeriggio.",
    "usage": "avv.",
    "grammar": {

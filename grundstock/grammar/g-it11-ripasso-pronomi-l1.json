@@ -133,8 +133,8 @@
    "type": "matching",
    "prompt": "È sabato, la festa comincia. Abbina ogni domanda alla risposta giusta.",
    "promptHelp": "Es ist Samstag, die Party beginnt. Ordne jeder Frage die passende Antwort zu.",
-   "explanation": "Nella risposta il pronome indiretto cambia persona e sta prima del diretto: mi presti? → te la presto; ci fai? → ve le faccio; a Sara + il regalo → glielo. Con «ne»: ce ne ho messe sedici (di candeline), non se n’è accorta (della sorpresa).",
-   "explanationHelp": "In der Antwort wechselt die Person, das indirekte Pronomen steht vor dem direkten: mi presti? → te la presto; ci fai? → ve le faccio; a Sara + il regalo → glielo. Mit ne: ce ne ho messe sedici (Kerzen), non se n’è accorta (hat nichts davon gemerkt).",
+   "explanation": "Nella risposta il pronome indiretto cambia persona e sta prima del diretto: mi presti la sedia? → te la lascio; ci fai? → ve le faccio; a Sara + il regalo → glielo. Con «ne»: ce ne ho messe sedici (di candeline), non se n’è accorta (della sorpresa).",
+   "explanationHelp": "In der Antwort wechselt die Person, das indirekte Pronomen steht vor dem direkten: mi presti la sedia? → te la lascio; ci fai? → ve le faccio; a Sara + il regalo → glielo. Mit ne: ce ne ho messe sedici (Kerzen), non se n’è accorta (hat nichts davon gemerkt).",
    "pairs": [
     {
      "id": "p1",

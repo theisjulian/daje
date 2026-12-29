@@ -138,6 +138,10 @@
    "translations": [
     "sich erlauben"
    ],
+   "acceptedTranslations": [
+    "sich leisten",
+    "sich etw. leisten"
+   ],
    "definition": "Avere il coraggio di fare qualcosa.",
    "example": "Non mi permetto di parlare così.",
    "usage": "p.p. permesso"
@@ -486,6 +490,10 @@
     "der Gebrauch",
     "die Benutzung"
    ],
+   "acceptedTranslations": [
+    "die Nutzung",
+    "die Verwendung"
+   ],
    "definition": "Modo di utilizzare qualcosa.",
    "example": "L’uso del telefono è vietato.",
    "related": "E use; F l’usage",
@@ -555,7 +563,9 @@
    "definition": "Desiderare di fare qualcosa.",
    "example": "Ho voglia di un gelato.",
    "acceptedAnswers": [
-    "avere voglia di / + inf."
+    "avere voglia di / + inf.",
+    "avere voglia",
+    "avere voglia di fare qs"
    ]
   },
   {

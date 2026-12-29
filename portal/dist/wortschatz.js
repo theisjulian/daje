@@ -84,9 +84,12 @@ let wsBook = { get: () => null, set() {} };
   const lektionen = c => new Set(c.secs.map(z => (z.unit || '').match(/^([1-9]\d*) ·/)?.[1]).filter(Boolean)).size;
   const ljBild = c => (c.img ? `<img class="lj-bild wc-img" src="${esc(c.img)}" alt="" loading="lazy">` : window.dajeLernjahrBild ? window.dajeLernjahrBild(c.volume) : '');
   const dein = c => !isTeacher() && c.volume > 0 && Number(c.volume) === klassenLernjahr();
+  // Build 71: Ort des Lernjahrs (Torino, Roma, Siena e Venezia) passend zur Zeichnung
+  const ort = c => { const o = c.img || !window.dajeLernjahrOrt ? '' : window.dajeLernjahrOrt(c.volume); return o ? `<span class="lj-ort" lang="it">${o}</span>` : ''; };
+  const stand = (p, text) => `<span class="lj-stand${p ? '' : ' is-null'}">${p ? `<span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="lj-pz">${text}</span></span>`;
   function ljKachel(c) {
     const l = lektionen(c), p = prozent(c);
-    return `<button class="ws-cover lj ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}" data-vol="${c.volume}">${ljBild(c)}<span class="lj-kopf"><span class="lj-stufe${dein(c) ? ' lj-dein' : ''}">${dein(c) ? `Dein ${c.volume}. Lernjahr` : esc(c.sub || 'Lehrwerk')}</span>${c.grade ? `<span class="lj-klasse">${'Klasse ' + c.grade}</span>` : ''}</span><span class="lj-text"><span class="lj-name"${c.label ? ' lang="it"' : ''}>${esc(c.label || c.series)}</span><span class="lj-meta">${l ? `<span>${plural(l, 'Lektion', 'Lektionen')}</span> · ` : ''}<span>${plural(c.n, 'Wort', 'Wörter')}</span></span>${isTeacher() ? '' : `<span class="lj-stand"><span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="lj-pz">${p ? `${p} % geübt` : 'Noch nicht begonnen'}</span></span>`}</span></button>`;
+    return `<button class="ws-cover lj ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}" data-vol="${c.volume}">${ljBild(c)}<span class="lj-kopf"><span class="lj-stufe${dein(c) ? ' lj-dein' : ''}">${dein(c) ? `Dein ${c.volume}. Lernjahr` : esc(c.sub || 'Lehrwerk')}</span>${c.grade ? `<span class="lj-klasse">${'Klasse ' + c.grade}</span>` : ''}</span><span class="lj-text"><span class="lj-name"${c.label ? ' lang="it"' : ''}>${esc(c.label || c.series)}</span><span class="lj-meta">${l ? `<span>${plural(l, 'Lektion', 'Lektionen')}</span> · ` : ''}<span>${plural(c.n, 'Wort', 'Wörter')}</span></span>${isTeacher() ? '' : stand(p, p ? `${p} % geübt` : 'Noch nicht begonnen')}</span></button>`;
   }
 
   function home() {
@@ -105,17 +108,17 @@ let wsBook = { get: () => null, set() {} };
       const cs = all.filter(c => kinds.includes(c.kind));
       if (kinds[0] === 'Lehrwerk' && cs.length) return `${sectionHead('', title)}${books(cs)}`;
       return cs.length
-        ? `${sectionHead('', title)}<div class="cards-grid ws-colls">${cs.map(c => `<button class="ws-coll ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}">${c.img ? `<span class="ws-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ''}<span class="ws-kind">${esc([c.kind === 'Automatisch' ? '' : c.kind, c.sub].filter(Boolean).join(' · '))}</span><b>${esc(c.title)}</b><span class="ws-meta">${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}</span>${teacher ? '' : `${bar(c.n, c.seen)}<span class="ws-state">${c.seen} von ${c.n} schon geübt</span>`}</button>`).join('')}</div>`
+        ? `${sectionHead('', title)}<div class="cards-grid ws-colls">${cs.map(c => `<button class="ws-coll ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}">${c.img ? `<span class="ws-img"><img src="${esc(c.img)}" alt="" loading="lazy"></span>` : ''}${c.sub ? `<span class="ws-kind">${esc(c.sub)}</span>` : ''}<b>${esc(c.title)}</b><span class="ws-meta">${plural(c.secs.length, 'Abschnitt', 'Abschnitte')} · ${plural(c.n, 'Wort', 'Wörter')}</span>${teacher ? '' : !c.seen ? '' : `${bar(c.n, c.seen)}<span class="ws-state">${c.seen} von ${c.n} schon geübt</span>`}</button>`).join('')}</div>`
         : '';
     };
     $('main').innerHTML = `<div class="page">
       <header class="page-head place-head"><h1>Wortschatz</h1><p>Wähle ein Lernjahr oder eine Liste. Dort suchst du dir Lektionen aus und übst.</p></header>
       ${lead}
       ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste', 'Automatisch'])}
-      <section class="lookup-grid">
-        <article class="lookup-card"><div><h3>Wörter nachschlagen</h3><p class="muted">In allen Listen suchen, auf Italienisch, Englisch oder Deutsch.</p></div><button class="button secondary" data-nav="wortschatz">Öffnen</button></article>
-        <article class="lookup-card"><div><h3>Verben</h3><p class="muted">Formen aller Zeiten üben und überprüfen.</p></div><button class="button secondary" data-nav="verben">Öffnen</button></article>
-      </section>
+      ${sectionHead('', 'Nachschlagen')}<div class="cards-grid ws-colls">
+        <button class="ws-coll" data-nav="wortschatz"><b>Wörter nachschlagen</b><span class="ws-meta">In allen Listen suchen, auf Italienisch, Englisch oder Deutsch.</span></button>
+        <button class="ws-coll" data-nav="verben"><b>Verben</b><span class="ws-meta">Formen aller Zeiten üben und überprüfen.</span></button>
+      </div>
     </div>`;
   }
 
@@ -124,10 +127,16 @@ let wsBook = { get: () => null, set() {} };
     const m = /^(\d+) · (.+)$/.exec(n);
     return m ? `<span class="lj-nr">${m[1]}</span><span class="sr-only"> · </span><span class="lj-t">${esc(m[2])}</span>` : `<span class="lj-t">${esc(n)}</span>`;
   };
+  // Build 71: im Wortschatz steht statt der Nummer ein Zeichen zum Thema; die Lektion steht klein darüber
+  const ljKopf = n => {
+    const m = /^(?:(\d+)|(Extra(?: \d+)?)) · (.+)$/.exec(n);
+    if (!m || !window.dajeLektionBild) return ljTitel(n);
+    return `<span class="lj-sym" aria-hidden="true">${window.dajeLektionBild(m[3])}</span><span class="lj-tt"><small class="lj-lk">${m[1] ? 'Lektion ' + m[1] : esc(m[2])}</small><span class="sr-only"> · </span><span class="lj-t" lang="it">${esc(m[3])}</span></span>`;
+  };
   window.dajeLektionTitel = ljTitel; // auch Grammatik (grammatik.js)
   function ljHero(c) {
     const l = lektionen(c), p = prozent(c);
-    return `<header class="page-head ws-cover lj lj-hero ${c.img ? 'has-img' : ''}" data-vol="${c.volume}">${ljBild(c)}<div class="lj-kopf"><span class="lj-stufe">${esc(c.sub || 'Italienisch')}</span>${c.grade ? `<span class="lj-klasse">${'Klasse ' + c.grade}</span>` : ''}</div><div class="lj-text"><h1 class="lj-name" lang="it">${esc(c.title)}</h1><p class="lj-meta">${l ? `<span>${plural(l, 'Lektion', 'Lektionen')}</span> · ` : ''}<span>${plural(c.n, 'Wort', 'Wörter')}</span></p>${isTeacher() ? '' : `<div class="lj-stand"><span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="lj-pz">${c.seen} von ${c.n} geübt</span></div>`}</div></header>`;
+    return `<header class="page-head ws-cover lj lj-hero ${c.img ? 'has-img' : ''}" data-vol="${c.volume}">${ljBild(c)}<div class="lj-kopf"><span class="lj-stufe">${esc(c.sub || 'Italienisch')}</span>${c.grade ? `<span class="lj-klasse">${'Klasse ' + c.grade}</span>` : ''}${ort(c)}</div><div class="lj-text"><h1 class="lj-name" lang="it">${esc(c.title)}</h1><p class="lj-meta">${l ? `<span>${plural(l, 'Lektion', 'Lektionen')}</span> · ` : ''}<span>${plural(c.n, 'Wort', 'Wörter')}</span></p>${isTeacher() ? '' : stand(p, `${c.seen} von ${c.n} geübt`)}</div></header>`;
   }
 
   const current = () => sections().find(c => c.id === ws.coll);
@@ -167,13 +176,13 @@ let wsBook = { get: () => null, set() {} };
     });
     // Build 9 (S9-07): Mehrfachauswahl (Häkchen, „Bis Lektion …“, frühere Lernjahre) erst nach „Mehrere Abschnitte wählen“
     const multi = ws.multi || ws.sel.size > 0 || ws.mode === 'page';
-    const row = s => `<div class="ws-row">${multi ? `<label class="ws-pick"><input type="checkbox" data-ws="pick" data-key="${esc(s.key)}" ${ws.sel.has(s.key) ? 'checked' : ''}>` : '<span class="ws-pick">'}<span><b>${esc(s.title)}</b><small>${[pagesText(s.pages), !isTeacher() && s.seen ? `<span class="ws-geuebt">${s.seen} von ${s.n} geübt</span>` : plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span>${multi ? '</label>' : '</span>'}${isTeacher() ? '' : bar(s.n, s.seen)}${s.id && typeof hwButton === 'function' ? hwButton('v:' + s.id) : ''}${s.id && isTeacher() ? (editorState.items.some(i => edId(i) === s.id) ? `<button class="quiet" data-ed-edit="${esc(s.id)}" title="Eigene Liste auf diesem Gerät">Eigene Liste · bearbeiten</button>` : typeof liveEditButton === 'function' ? liveEditButton(s.id, 'quiet') : '') : ''}<button class="button secondary" data-ws="one" data-key="${esc(s.key)}">Üben</button></div>`;
+    const row = s => `<div class="ws-row">${multi ? `<label class="ws-pick"><input type="checkbox" data-ws="pick" data-key="${esc(s.key)}" ${ws.sel.has(s.key) ? 'checked' : ''}>` : '<span class="ws-pick">'}<span><b>${esc(s.title)}</b><small>${[pagesText(s.pages), !isTeacher() && s.seen ? `<span class="ws-geuebt">${s.seen} von ${s.n} geübt</span>` : plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span>${multi ? '</label>' : '</span>'}${isTeacher() || !s.seen ? '' : bar(s.n, s.seen)}${s.id && typeof hwButton === 'function' ? hwButton('v:' + s.id) : ''}${s.id && isTeacher() ? (editorState.items.some(i => edId(i) === s.id) ? `<button class="quiet" data-ed-edit="${esc(s.id)}" title="Eigene Liste auf diesem Gerät">Eigene Liste · bearbeiten</button>` : typeof liveEditButton === 'function' ? liveEditButton(s.id, 'quiet') : '') : ''}<button class="button secondary" data-ws="one" data-key="${esc(s.key)}">Üben</button></div>`;
     // Sprung zu einer Lektion (lange Lernjahre: Lektion 5 lag ~2500 px tiefer)
     const jump = units.filter(u => u.name).length > 2 ? `<nav class="ws-jump chip-row" aria-label="Zu einer Lektion springen">${units.filter(u => u.name).map(u => `<button type="button" class="chip" data-ws="jump" data-unit="${esc(u.name)}">${esc(/^\d/.test(u.name) ? 'Lektion ' + u.name.match(/^\d+/)[0] : u.name.replace(/ · .*$/, ''))}</button>`).join('')}</nav>` : '';
     const tools = multi
       ? `<div class="ws-tools"><label>Bis Abschnitt … alles <select data-ws="upto"><option value="">–</option>${c.secs.map(s => `<option value="${esc(s.key)}">${esc((s.unit ? s.unit + ' · ' : '') + s.title)}</option>`).join('')}</select></label><button class="quiet" data-ws="all">Alle</button>${ws.sel.size ? '<button class="quiet" data-ws="none">Auswahl aufheben</button>' : '<button class="quiet" data-ws="multi-off">Fertig mit Auswählen</button>'}</div>`
       : `<div class="ws-tools"><button class="quiet ws-multi-on" data-ws="multi-on">Mehrere Abschnitte wählen …</button></div>`;
-    const lessonView = `${jump}${tools}<div class="ws-units">${units.map(u => `<section class="ws-unit" data-unit="${esc(u.name || '')}">${u.name ? `<div class="ws-unit-head"><h3>${ljTitel(u.name)}</h3>${u.items.length > 1 ? `<button class="quiet ws-unit-go" data-ws="unit" data-unit="${esc(u.name)}">${/^\d/.test(u.name) ? 'Lektion üben' : 'Alle üben'}</button>` : ''}</div>` : ''}${u.items.map(row).join('')}</section>`).join('')}</div>`;
+    const lessonView = `${jump}${tools}<div class="ws-units">${units.map(u => `<section class="ws-unit" data-unit="${esc(u.name || '')}">${u.name ? `<div class="ws-unit-head"><h3>${c.label ? ljKopf(u.name) : ljTitel(u.name)}</h3>${u.items.length > 1 ? `<button class="quiet ws-unit-go" data-ws="unit" data-unit="${esc(u.name)}">${/^\d/.test(u.name) ? 'Lektion üben' : 'Alle üben'}</button>` : ''}</div>` : ''}${u.items.map(row).join('')}</section>`).join('')}</div>`;
     const inRange = chosen(c);
     const pageView = `<div class="ws-tools"><label>von Seite <input type="number" inputmode="numeric" data-ws="from" min="${pMin}" max="${pMax}" value="${esc(String(ws.from))}"></label><label>bis einschließlich Seite <input type="number" inputmode="numeric" data-ws="to" min="${pMin}" max="${pMax}" value="${esc(String(ws.to))}"></label><button class="quiet" data-ws="allpages">Ganzes Buch</button></div><p class="muted small">Abschnitte, die den Seitenbereich berühren, sind enthalten.</p>${inRange.map(s => `<div class="ws-row"><span class="ws-pick"><span><b>${esc(s.title)}</b><small>${[s.unit, pagesText(s.pages), plural(s.n, 'Wort', 'Wörter')].filter(Boolean).join(' · ')}</small></span></span></div>`).join('') || '<p class="muted">In diesem Bereich liegt noch kein Abschnitt.</p>'}`;
     // Frühere Lernjahre zählen nur mit, wenn in diesem Buch etwas gewählt ist (sonst stünde „1026 Wörter ausgewählt“ ohne Auswahl).

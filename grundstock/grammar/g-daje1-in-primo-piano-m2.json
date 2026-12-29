@@ -48,7 +48,7 @@
    "id": "q1",
    "prompt": "Comincia con l’oggetto e continua la frase. Attenzione al pronome!",
    "promptHelp": "Beginne mit dem Objekt und führe den Satz weiter. Achte auf das Pronomen!",
-   "explanation": "il latte → lo, la mail → la, i fumetti → li, le scarpe → le. Il pronome va prima del verbo, non va prima del pronome: non li leggo.",
+   "explanation": "il latte → lo, la mail → la, i fumetti → li, le scarpe → le. Il pronome va prima del verbo; «non» va prima del pronome: non li leggo.",
    "explanationHelp": "il latte → lo, la mail → la, i fumetti → li, le scarpe → le. Das Pronomen steht vor dem Verb, non vor dem Pronomen: non li leggo.",
    "type": "sentence_completion",
    "items": [

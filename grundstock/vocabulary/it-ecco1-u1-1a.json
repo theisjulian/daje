@@ -133,6 +133,10 @@
    "translations": [
     "Angenehm!"
    ],
+   "acceptedTranslations": [
+    "Freut mich!",
+    "Sehr erfreut!"
+   ],
    "definition": "Si dice quando conosci una persona nuova.",
    "example": "Piacere, sono Marco!"
   },
@@ -151,6 +155,9 @@
    "target": "Che carino!",
    "translations": [
     "Wie niedlich!"
+   ],
+   "acceptedTranslations": [
+    "Wie süß!"
    ],
    "definition": "Esclamazione quando qualcosa è molto simpatico.",
    "example": "Che carino quel cagnolino!"
@@ -182,6 +189,11 @@
    "translations": [
     "(er/sie/es) heißt"
    ],
+   "acceptedTranslations": [
+    "er heißt",
+    "sie heißt",
+    "es heißt"
+   ],
    "definition": "Così dici il nome di una persona o di un animale.",
    "example": "Il mio gatto si chiama Micio."
   },
@@ -190,6 +202,9 @@
    "target": "Come si chiama?",
    "translations": [
     "Wie heißt (er/sie)?"
+   ],
+   "acceptedTranslations": [
+    "Wie heißen Sie?"
    ],
    "definition": "Domanda per sapere il nome di una terza persona.",
    "example": "Come si chiama il tuo cane?"
@@ -242,6 +257,10 @@
    "translations": [
     "nicht wahr?"
    ],
+   "acceptedTranslations": [
+    "stimmt’s?",
+    "oder?"
+   ],
    "definition": "Si dice alla fine di una frase per avere conferma.",
    "example": "Sei di Roma, vero?"
   },
@@ -250,6 +269,9 @@
    "target": "È vero!",
    "translations": [
     "Das stimmt!"
+   ],
+   "acceptedTranslations": [
+    "Das ist wahr!"
    ],
    "definition": "Si dice quando qualcosa è giusto e corrisponde alla realtà.",
    "example": "È vero, hai ragione!"
@@ -272,6 +294,10 @@
    "target": "Come va?",
    "translations": [
     "Wie geht’s (denn so)?"
+   ],
+   "acceptedTranslations": [
+    "Wie geht es dir?",
+    "Wie geht’s dir?"
    ],
    "definition": "Domanda amichevole per sapere come sta una persona.",
    "example": "Ciao Sara, come va?"
@@ -302,6 +328,10 @@
    "translations": [
     "Alles in Ordnung?/!"
    ],
+   "acceptedTranslations": [
+    "Alles gut?",
+    "Alles gut!"
+   ],
    "definition": "Domanda o risposta per dire che va bene ogni cosa.",
    "example": "Tutto bene? – Sì, grazie!"
   },
@@ -310,6 +340,10 @@
    "target": "Come stai?",
    "translations": [
     "Wie geht es dir?"
+   ],
+   "acceptedTranslations": [
+    "Wie geht’s dir?",
+    "Wie geht’s?"
    ],
    "definition": "Domanda per sapere se una persona sta bene.",
    "example": "Ciao Luca, come stai?"
@@ -354,6 +388,9 @@
    "target": "Senti!",
    "translations": [
     "Hör mal!"
+   ],
+   "acceptedTranslations": [
+    "Hör zu!"
    ],
    "definition": "Per attirare l’attenzione di una persona che conosci.",
    "example": "Senti, hai un minuto?"

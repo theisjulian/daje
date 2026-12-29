@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "In ogni frase c’è un errore nel tempo o nel modo. Correggilo.",
    "promptHelp": "In jedem Satz steckt ein Fehler bei Zeit oder Modus. Korrigiere ihn.",
-   "explanation": "Dopo sapere e essere sicuro: indicativo. Dopo pensare, credere, sperare, sembrare: congiuntivo.",
-   "explanationHelp": "Nach sapere und essere sicuro: Indikativ. Nach pensare, credere, sperare, sembrare: congiuntivo.",
+   "explanation": "Dopo sapere e essere sicuro: indicativo; ma per un fatto futuro visto dal passato: condizionale composto (sapevo che sarebbe venuta). Dopo pensare, credere, sperare, sembrare: congiuntivo.",
+   "explanationHelp": "Nach sapere und essere sicuro: Indikativ; für etwas, das von der Vergangenheit aus noch bevorstand: condizionale composto (sapevo che sarebbe venuta). Nach pensare, credere, sperare, sembrare: congiuntivo.",
    "type": "error_correction",
    "text": "Pensavo che tu [[g1]] di Napoli.\nSpero che tu [[g2]] capito tutto.\nSapevo che Luisa [[g3]] alla festa del giorno dopo.\nNon credevo che i biglietti [[g4]] così tanto.\nMi sembrava che Paolo [[g5]] l’appuntamento.\nPenso che domani [[g6]].\nEravamo sicuri che voi [[g7]] prima di noi.\nSo che l’anno scorso Sara [[g8]] a Bologna.",
    "errors": [

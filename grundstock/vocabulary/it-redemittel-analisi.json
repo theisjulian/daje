@@ -154,6 +154,9 @@
    "translations": [
     "Einerseits …, andererseits …"
    ],
+   "acceptedTranslations": [
+    "Auf der einen Seite …, auf der anderen Seite …"
+   ],
    "definition": "Per confrontare due aspetti.",
    "example": "Da un lato il testo informa, dall’altro esprime un giudizio."
   },

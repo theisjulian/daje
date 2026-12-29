@@ -86,6 +86,9 @@
    "translations": [
     "eine Sendung über"
    ],
+   "acceptedAnswers": [
+    "una trasmissione su"
+   ],
    "definition": "Programma che parla di un argomento.",
    "example": "Guardo una trasmissione di cucina."
   },

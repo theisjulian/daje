@@ -119,8 +119,11 @@
    "translations": [
     "die Übernachtung (in der Statistik)"
    ],
+   "acceptedTranslations": [
+    "die Übernachtungen"
+   ],
    "definition": "Nella statistica: una notte passata da un turista in un luogo.",
-   "example": "Nel 2018 la città ha registrato 36.628.419 presenze turistiche ed è stata, dopo Roma e Milano, la terza città più visitata d’Italia.",
+   "example": "Nel 2018 la città è stata, dopo Roma e Milano, la terza città più visitata d’Italia per presenze turistiche.",
    "grammar": {
     "partOfSpeech": "noun",
     "article": "la",
@@ -155,7 +158,11 @@
    "translations": [
     "die Kurzzeitvermietung"
    ],
-   "definition": "Appartamenti affittati ai turisti per pochi giorni.",
+   "acceptedTranslations": [
+    "die Kurzzeitvermietungen",
+    "die Kurzzeitmieten"
+   ],
+   "definition": "Quando i proprietari danno un appartamento ai turisti solo per pochi giorni e si fanno pagare.",
    "example": "Oggi i residenti occupano solo il 30% del centro storico; il resto è dedicato all’ospitalità turistica (alberghi, B&B, affitti brevi).",
    "grammar": {
     "partOfSpeech": "noun",

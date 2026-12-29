@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi un breve testo sulla tua città o sul tuo paese per la classe italiana (40–60 parole). Usa ci sono e almeno sei nomi al plurale con l’articolo (i negozi, le strade, gli alberi …).",
-   "promptHelp": "Schreibe für die italienische Klasse einen kurzen Text über deine Stadt oder deinen Ort (40–60 Wörter). Verwende ci sono und mindestens sechs Nomen im Plural mit Artikel (i negozi, le strade, gli alberi …).",
+   "prompt": "Scrivi un breve testo sulla tua città o sul tuo paese per la classe italiana (40–60 parole). Usa ci sono e almeno sei nomi al plurale, alcuni con l’articolo (tanti negozi, due parchi, le strade, gli alberi …).",
+   "promptHelp": "Schreibe für die italienische Klasse einen kurzen Text über deine Stadt oder deinen Ort (40–60 Wörter). Verwende ci sono und mindestens sechs Nomen im Plural, einige davon mit Artikel (tanti negozi, due parchi, le strade, gli alberi …).",
    "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua città. (2) **Plurale:** -o → -i, -a → -e, -e → -i; articolo giusto (i parchi, gli studenti, le strade). (3) **Lingua:** ci sono + plurale, c’è + singolare.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deiner Stadt. (2) **Plural:** -o → -i, -a → -e, -e → -i; richtiger Artikel (i parchi, gli studenti, le strade). (3) **Sprache:** ci sono + Plural, c’è + Singular.",
    "type": "open_answer",

@@ -241,6 +241,28 @@ let fehler = 0;
         assert.deepEqual(r, { zeilen: true, spalten: 2, rechts: true, punkt: '7px' }, w + ' px');
         await ctx.close();
       }
+    }],
+    ['Build 71–75: Lernjahr-Kacheln passen, Kurzlisten im Bild, kein „…“ am Zeilenanfang', async () => {
+      for (const [w, h] of [[320, 640], [430, 932], [744, 1133], [820, 1180], [1024, 768]]) {
+        const { ctx, page } = await fresh(w, h);
+        const r = await page.evaluate(async () => {
+          const warte = ms => new Promise(r => setTimeout(r, ms));
+          nav('vokabeln');
+          await warte(300);
+          const main = document.getElementById('main'), orte = [...main.querySelectorAll('.lj-kacheln > [data-vol]')].length >= 3 && dajeLernjahrOrt(1) === 'Torino' && dajeLernjahrOrt(2) === 'Roma' && [...main.querySelectorAll('.lj-kacheln > [data-vol]')].every(k => k.scrollWidth <= k.clientWidth + 1), breit = document.documentElement.scrollWidth <= innerWidth + 1;
+          openListening('g-daje-b1b2-019');
+          await warte(500);
+          const drin = [...document.querySelectorAll('.gl')].every(g => g.getBoundingClientRect().right <= innerWidth);
+          openListening('g-daje-202-004');
+          await warte(300);
+          const halt = !/\S …/.test(document.querySelector('.rule-body').textContent);
+          nav('hilfe');
+          await warte(300);
+          return { orte, breit, drin, halt, hilfe: document.documentElement.scrollWidth <= innerWidth + 1 };
+        });
+        assert.deepEqual(r, { orte: true, breit: true, drin: true, halt: true, hilfe: true }, w + ' px');
+        await ctx.close();
+      }
     }]
   ];
   await Promise.all([0, 1].map(async k => { for (let i = k; i < alle.length; i += 2) await step(...alle[i]); }));

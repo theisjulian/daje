@@ -82,7 +82,8 @@
    "definition": "Non avere dubbi.",
    "example": "Sono sicuro di venire.",
    "acceptedAnswers": [
-    "essere sicuro/-a di / + inf."
+    "essere sicuro/-a di / + inf.",
+    "essere sicuro/-a"
    ],
    "usage": "+ di: sono sicuro di …"
   },
@@ -159,6 +160,10 @@
    "target": "il/la titolare",
    "translations": [
     "der/die Ladenbesitzer/in"
+   ],
+   "acceptedTranslations": [
+    "der/die Inhaber/in",
+    "der/die Besitzer/in"
    ],
    "definition": "Proprietario di un negozio.",
    "example": "La titolare del negozio è gentile."
@@ -272,6 +277,10 @@
     "Wieso?",
     "Wie kommt es?"
    ],
+   "acceptedTranslations": [
+    "Warum?",
+    "Wie kommt das?"
+   ],
    "definition": "Domanda per sapere il motivo.",
    "example": "Come mai sei in ritardo?"
   },
@@ -326,6 +335,9 @@
    "target": "stare attento/-a a qn/qs",
    "translations": [
     "aufpassen auf jdn/etw."
+   ],
+   "acceptedTranslations": [
+    "aufpassen"
    ],
    "definition": "Fare attenzione a qualcuno o qualcosa.",
    "example": "Sta’ attento alla strada!",

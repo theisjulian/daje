@@ -336,6 +336,10 @@
    "translations": [
     "erschrecken (jdn)"
    ],
+   "acceptedTranslations": [
+    "jdn erschrecken",
+    "jdm Angst machen"
+   ],
    "definition": "Fare paura a qualcuno.",
    "example": "Il cane ha spaventato il bambino."
   },
@@ -626,6 +630,9 @@
    "target": "rubare",
    "translations": [
     "stehlen"
+   ],
+   "acceptedTranslations": [
+    "klauen"
    ],
    "definition": "Prendere una cosa che non è tua.",
    "example": "Mi hanno rubato la bici davanti alla scuola."

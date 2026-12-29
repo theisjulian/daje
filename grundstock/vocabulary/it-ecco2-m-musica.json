@@ -495,6 +495,9 @@
    "tags": [
     "fakultativ"
    ],
+   "acceptedAnswers": [
+    "la vincitrice"
+   ],
    "definition": "Chi vince.",
    "example": "Il vincitore riceve un premio.",
    "related": "L victor",
@@ -627,6 +630,10 @@
    ],
    "tags": [
     "fakultativ"
+   ],
+   "acceptedTranslations": [
+    "gestorben",
+    "verstorben"
    ],
    "definition": "Che non è più in vita.",
    "example": "Suo nonno è morto.",

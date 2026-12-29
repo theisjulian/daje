@@ -77,7 +77,9 @@
      "start": "Io cucino stasera. (io)",
      "acceptedAnswers": [
       "Sono io che cucino stasera",
-      "Sono io a cucinare stasera"
+      "Sono io a cucinare stasera",
+      "Stasera sono io che cucino",
+      "Stasera sono io a cucinare"
      ],
      "modelAnswer": "Sono io che cucino stasera."
     },

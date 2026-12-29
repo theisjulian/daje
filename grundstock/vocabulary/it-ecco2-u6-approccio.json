@@ -70,6 +70,10 @@
    "translations": [
     "die Dienstleistung"
    ],
+   "acceptedTranslations": [
+    "der Dienst",
+    "der Service"
+   ],
    "definition": "Attività che si fa per gli altri.",
    "example": "A Milano molte persone lavorano nei servizi.",
    "family": "servire",
@@ -148,6 +152,11 @@
    "target": "la decina",
    "translations": [
     "etwa zehn"
+   ],
+   "acceptedTranslations": [
+    "ungefähr zehn",
+    "circa zehn",
+    "rund zehn"
    ],
    "definition": "Circa dieci unità.",
    "example": "Ci sono una decina di persone.",
@@ -472,6 +481,9 @@
    "translations": [
     "der Süden"
    ],
+   "acceptedAnswers": [
+    "il sud"
+   ],
    "definition": "La parte sud di un paese.",
    "example": "Il Mezzogiorno è molto caldo.",
    "antonyms": "settentrione"
@@ -502,11 +514,11 @@
    "id": "u6-approccio-028",
    "target": "particolare",
    "translations": [
-    "besonderer",
-    "besondere/-s"
+    "besondere(r, s)"
    ],
    "acceptedTranslations": [
-    "speziell"
+    "speziell",
+    "besonders"
    ],
    "definition": "Speciale.",
    "example": "Ha una caratteristica particolare.",
@@ -538,6 +550,10 @@
    "target": "la pesca",
    "translations": [
     "die Fischerei"
+   ],
+   "acceptedTranslations": [
+    "der Fischfang",
+    "das Fischen"
    ],
    "definition": "Mestiere di chi cattura animali in mare con reti e ami.",
    "example": "La pesca è un’attività del Sud.",

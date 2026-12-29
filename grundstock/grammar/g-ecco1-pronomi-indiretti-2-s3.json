@@ -95,7 +95,8 @@
      "id": "s4",
      "start": "Scrivo una mail a te. → …",
      "acceptedAnswers": [
-      "Ti scrivo una mail"
+      "Ti scrivo una mail",
+      "Te la scrivo"
      ],
      "modelAnswer": "Ti scrivo una mail.",
      "reject": [
@@ -132,7 +133,8 @@
      "id": "s7",
      "start": "Rispondo a voi domani. → …",
      "acceptedAnswers": [
-      "Vi rispondo domani"
+      "Vi rispondo domani",
+      "Domani vi rispondo"
      ],
      "modelAnswer": "Vi rispondo domani.",
      "reject": [

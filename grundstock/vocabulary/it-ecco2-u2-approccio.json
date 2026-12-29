@@ -254,6 +254,9 @@
    "translations": [
     "der/die Klassenkamerad/in"
    ],
+   "acceptedTranslations": [
+    "der/die Mitschüler/in"
+   ],
    "definition": "Persona della stessa classe.",
    "example": "Il mio compagno di classe si chiama Luca.",
    "acceptedAnswers": [

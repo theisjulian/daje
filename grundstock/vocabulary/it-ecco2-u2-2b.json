@@ -192,6 +192,9 @@
    "acceptedTranslations": [
     "bereit sein (etw. zu tun)"
    ],
+   "acceptedAnswers": [
+    "disposto/-a"
+   ],
    "definition": "Pronto a fare qualcosa.",
    "example": "Sono disposto ad aiutarti.",
    "related": "F disposé à"
@@ -424,6 +427,9 @@
    "translations": [
     "der/die Pfadfinder/in"
    ],
+   "acceptedAnswers": [
+    "lo/la scout"
+   ],
    "definition": "Giovane che fa parte di un movimento educativo con campi e attività all’aperto.",
    "example": "Mio fratello è boy-scout."
   },
@@ -483,7 +489,9 @@
    "acceptedTranslations": [
     "pflücken",
     "ernten",
-    "aufheben"
+    "aufheben",
+    "aufsammeln",
+    "einsammeln"
    ],
    "definition": "Prendere qualcosa da terra o da più posti.",
    "example": "Raccolgo le mele nel frutteto.",
@@ -499,6 +507,9 @@
    "translations": [
     "der Abfall",
     "der Müll"
+   ],
+   "acceptedTranslations": [
+    "die Abfälle"
    ],
    "definition": "Cose che si buttano via.",
    "example": "Separiamo i rifiuti per la raccolta differenziata.",

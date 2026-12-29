@@ -259,6 +259,9 @@
    "translations": [
     "ich habe bekommen"
    ],
+   "acceptedTranslations": [
+    "ich habe gehabt"
+   ],
    "definition": "Forma del passato: ho ricevuto.",
    "example": "Per il mio compleanno ho avuto uno snowboard.",
    "usage": "passato prossimo di avere"
@@ -392,6 +395,9 @@
    "translations": [
     "Entschuldige!"
    ],
+   "acceptedTranslations": [
+    "Entschuldigung!"
+   ],
    "definition": "Per chiedere perdono o attirare l’attenzione, a una persona a cui dai del tu.",
    "example": "Scusa! Ma non posso venire.",
    "family": "scusi"
@@ -451,6 +457,9 @@
    "target": "stasera",
    "translations": [
     "heute Abend"
+   ],
+   "acceptedAnswers": [
+    "questa sera"
    ],
    "definition": "Questa sera.",
    "example": "Stasera vado al cinema.",
@@ -558,6 +567,9 @@
    "target": "sciare (scii)",
    "translations": [
     "Ski fahren"
+   ],
+   "acceptedTranslations": [
+    "Ski laufen"
    ],
    "definition": "Scivolare sulla neve con gli sci.",
    "example": "D’inverno vado a sciare.",

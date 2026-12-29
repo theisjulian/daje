@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Rispondi al passato prossimo.",
    "promptHelp": "Antworte im passato prossimo.",
-   "explanation": "non va prima dell’ausiliare: non ho dormito.",
-   "explanationHelp": "non steht vor dem Hilfsverb: non ho dormito.",
+   "explanation": "«Non» va prima dell’ausiliare: non ho dormito.",
+   "explanationHelp": "„non“ steht vor dem Hilfsverb: non ho dormito.",
    "type": "sentence_completion",
    "items": [
     {
@@ -89,7 +89,8 @@
      "id": "s5",
      "start": "Hai dormito bene? (no) – …",
      "acceptedAnswers": [
-      "non ho dormito bene"
+      "non ho dormito bene",
+      "ho dormito male"
      ],
      "modelAnswer": "No, non ho dormito bene."
     },
@@ -97,7 +98,8 @@
      "id": "s6",
      "start": "Avete ascoltato la radio? (sì) – …",
      "acceptedAnswers": [
-      "abbiamo ascoltato"
+      "abbiamo ascoltato",
+      "l’abbiamo ascoltata"
      ],
      "modelAnswer": "Sì, abbiamo ascoltato la radio."
     },
@@ -105,7 +107,8 @@
      "id": "s7",
      "start": "Hai comprato il pane? (no) – …",
      "acceptedAnswers": [
-      "non ho comprato"
+      "non ho comprato",
+      "non l’ho comprato"
      ],
      "modelAnswer": "No, non ho comprato il pane."
     },
@@ -113,7 +116,8 @@
      "id": "s8",
      "start": "Ha finito i compiti Sara? (sì) – …",
      "acceptedAnswers": [
-      "ha finito"
+      "ha finito",
+      "li ha finiti"
      ],
      "modelAnswer": "Sì, Sara ha finito i compiti."
     }

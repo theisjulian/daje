@@ -183,7 +183,7 @@
    "id": "u1-1a-012",
    "target": "la campagna",
    "translations": [
-    "das Land"
+    "das Land (≠ Stadt)"
    ],
    "definition": "Zona fuori dalla città, con campi e fattorie.",
    "example": "Mio nonno vive in campagna.",
@@ -256,6 +256,10 @@
     "eine Plauderei",
     "ein Schwätzchen (halten)"
    ],
+   "acceptedTranslations": [
+    "plaudern",
+    "ein bisschen plaudern"
+   ],
    "definition": "Parlare un po’ in modo informale.",
    "example": "Facciamo due chiacchiere al bar.",
    "acceptedAnswers": [
@@ -268,6 +272,9 @@
    "target": "conoscersi",
    "translations": [
     "sich kennen"
+   ],
+   "acceptedTranslations": [
+    "sich kennenlernen"
    ],
    "definition": "Sapere chi è l’altro.",
    "example": "Ci conosciamo da tre anni.",
@@ -292,6 +299,9 @@
    "target": "ad un certo punto",
    "translations": [
     "irgendwann"
+   ],
+   "acceptedAnswers": [
+    "a un certo punto"
    ],
    "definition": "In un momento imprecisato.",
    "example": "Ad un certo punto è arrivato Luca."
@@ -368,10 +378,11 @@
   },
   {
    "id": "u1-1a-026",
-   "target": "si pron.",
+   "target": "si",
    "translations": [
     "man"
    ],
+   "usage": "pron.",
    "definition": "Pronome che indica le persone in generale.",
    "example": "In Italia si mangia molta pasta."
   },
@@ -552,6 +563,9 @@
    "target": "comunicare (-chi-)",
    "translations": [
     "kommunizieren"
+   ],
+   "acceptedTranslations": [
+    "mitteilen"
    ],
    "definition": "Far sapere qualcosa agli altri.",
    "example": "Comunico con i miei amici online.",

@@ -29,6 +29,9 @@
    "translations": [
     "Meiner Meinung nach …"
    ],
+   "acceptedTranslations": [
+    "Meiner Ansicht nach …"
+   ],
    "definition": "Per dire la propria opinione.",
    "example": "Secondo me, la scuola dovrebbe cominciare più tardi."
   },
@@ -37,6 +40,9 @@
    "target": "A mio parere …",
    "translations": [
     "Meiner Ansicht nach …"
+   ],
+   "acceptedTranslations": [
+    "Meiner Meinung nach …"
    ],
    "definition": "Un altro modo, un po’ più formale, per dire la propria opinione.",
    "example": "A mio parere, il progetto è utile per tutti."
@@ -97,6 +103,9 @@
    "translations": [
     "Einerseits …, andererseits …"
    ],
+   "acceptedTranslations": [
+    "Auf der einen Seite …, auf der anderen Seite …"
+   ],
    "definition": "Per confrontare due aspetti di una questione.",
    "example": "Da un lato i social uniscono, dall’altro distraggono."
   },
@@ -125,6 +134,10 @@
    "translations": [
     "Jedoch …",
     "Trotzdem …"
+   ],
+   "acceptedTranslations": [
+    "Dennoch …",
+    "Allerdings …"
    ],
    "definition": "Per introdurre un’idea che si oppone a quella precedente.",
    "example": "L’idea è buona. Tuttavia, mancano i soldi."

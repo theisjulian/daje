@@ -119,6 +119,11 @@
    "translations": [
     "das Finale"
    ],
+   "acceptedTranslations": [
+    "der Schluss",
+    "das Ende",
+    "der Schlussteil"
+   ],
    "definition": "La parte conclusiva di una gara, di un film o di uno spettacolo.",
    "example": "Abbiamo guardato il finale insieme.",
    "family": "finire",
@@ -350,6 +355,9 @@
     "ausüben",
     "treiben"
    ],
+   "acceptedTranslations": [
+    "betreiben"
+   ],
    "definition": "Fare regolarmente un’attività.",
    "example": "Pratico nuoto da cinque anni.",
    "related": "F pratiquer",
@@ -401,6 +409,10 @@
    "target": "avvicinare",
    "translations": [
     "annähern"
+   ],
+   "acceptedTranslations": [
+    "näherbringen",
+    "näher bringen"
    ],
    "definition": "Portare più vicino.",
    "example": "Lo sport avvicina le persone.",
@@ -511,9 +523,9 @@
    ],
    "acceptedTranslations": [
     "auf etw. basieren",
-    "etw. auf etw. basieren"
+    "basieren"
    ],
-   "definition": "Avere come base.",
+   "definition": "Usare una cosa come fondamento per un’altra.",
    "example": "Il film è basato su una storia vera.",
    "acceptedAnswers": [
     "basare su"

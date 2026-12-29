@@ -202,12 +202,16 @@
    "id": "m2-arte-cultura-scienze-011",
    "target": "essere nato/-a",
    "translations": [
-    "geboren werden"
+    "geboren sein"
    ],
    "tags": [
     "fakultativ"
    ],
-   "definition": "Venire al mondo.",
+   "acceptedTranslations": [
+    "geboren worden sein",
+    "geboren werden"
+   ],
+   "definition": "Essere venuto al mondo.",
    "example": "Leonardo è nato nel 1452."
   },
   {
@@ -298,6 +302,9 @@
    ],
    "tags": [
     "fakultativ"
+   ],
+   "acceptedTranslations": [
+    "aufheben"
    ],
    "definition": "Tenere in buono stato.",
    "example": "Mio nonno conserva tutte le foto di famiglia."
@@ -451,6 +458,10 @@
    ],
    "tags": [
     "fakultativ"
+   ],
+   "acceptedTranslations": [
+    "der Niederländer",
+    "die Niederländerin"
    ],
    "definition": "Persona dei Paesi Bassi.",
    "example": "Alla partita di calcio sono venuti molti olandesi.",
@@ -692,6 +703,9 @@
    ],
    "tags": [
     "fakultativ"
+   ],
+   "acceptedAnswers": [
+    "la scrittrice"
    ],
    "definition": "Persona che scrive libri.",
    "example": "Hai letto qualcosa di questo scrittore?",

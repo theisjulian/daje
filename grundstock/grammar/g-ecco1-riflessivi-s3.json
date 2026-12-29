@@ -91,7 +91,8 @@
      "id": "s4",
      "start": "(tu / riposarsi / il sabato?)",
      "acceptedAnswers": [
-      "Ti riposi il sabato"
+      "Ti riposi il sabato",
+      "Il sabato ti riposi"
      ],
      "modelAnswer": "Ti riposi il sabato?"
     }

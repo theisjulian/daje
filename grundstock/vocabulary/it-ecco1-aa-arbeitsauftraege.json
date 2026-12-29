@@ -83,6 +83,10 @@
    "translations": [
     "Frage (deine/n Mitschüler/in)."
    ],
+   "acceptedTranslations": [
+    "Frage deinen Mitschüler.",
+    "Frage deine Mitschülerin."
+   ],
    "definition": "Consegna: fai una domanda a chi ti siede vicino.",
    "acceptedAnswers": [
     "Chiedi.",
@@ -309,6 +313,9 @@
    "target": "Spiega perché.",
    "translations": [
     "Begründe."
+   ],
+   "acceptedTranslations": [
+    "Erkläre, warum."
    ],
    "definition": "Consegna: dai una ragione."
   },

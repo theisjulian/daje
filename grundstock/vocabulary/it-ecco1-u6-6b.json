@@ -74,6 +74,9 @@
    "translations": [
     "100 Gramm"
    ],
+   "acceptedTranslations": [
+    "hundert Gramm"
+   ],
    "definition": "Cento grammi.",
    "example": "Vorrei un etto di prosciutto.",
    "usage": "un etto – 100 Gramm; due etti – 200 Gramm; tre etti – 300 Gramm etc.",
@@ -367,8 +370,10 @@
    "id": "u6-6b-019",
    "target": "il formaggio",
    "translations": [
-    "der Käse",
-    "die Käsesorten"
+    "der Käse"
+   ],
+   "acceptedTranslations": [
+    "die Käsesorte"
    ],
    "definition": "Cibo fatto con il latte.",
    "example": "Il formaggio è buono con il pane.",
@@ -455,7 +460,8 @@
    "definition": "Domandare qualcosa a una persona.",
    "example": "Giorgia chiama Leo e gli chiede di venire.",
    "acceptedAnswers": [
-    "chiedere a"
+    "chiedere a",
+    "chiedere"
    ],
    "usage": "p.p. chiesto. Beachte die verschiedenen Verwendungen: Khalid chiede un po’ di pane a suo padre. – Khalid bittet seinen Vater um etwas Brot. / Anna chiede a Khalid: „Vieni stasera?“ – Anna fragt Khalid: „Kommst du heute Abend?“ / Anna chiede a Khalid di venire alla festa. – Anna bittet Khalid zum Fest zu kommen. Ein Infinitiv wird an chiedere mit der Präposition di angeschlossen."
   },
@@ -625,6 +631,11 @@
    "translations": [
     "Tausend Dank!"
    ],
+   "acceptedTranslations": [
+    "Vielen Dank!",
+    "Herzlichen Dank!",
+    "Danke vielmals!"
+   ],
    "definition": "Formula per esprimere grande riconoscenza.",
    "example": "Grazie mille per il regalo!"
   },
@@ -743,6 +754,9 @@
    "target": "Eccomi qua!",
    "translations": [
     "Hier bin ich!"
+   ],
+   "acceptedTranslations": [
+    "Da bin ich!"
    ],
    "definition": "Per dire che sei arrivato.",
    "example": "Eccomi qua, sono arrivato!"

@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Fai la frase negativa.",
    "promptHelp": "Verneine die Sätze.",
-   "explanation": "non va sempre prima del verbo.",
-   "explanationHelp": "non steht immer vor dem Verb.",
+   "explanation": "«Non» va sempre prima del verbo.",
+   "explanationHelp": "„non“ steht immer vor dem Verb.",
    "type": "sentence_completion",
    "items": [
     {

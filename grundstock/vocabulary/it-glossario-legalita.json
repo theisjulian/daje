@@ -67,7 +67,7 @@
    "translations": [
     "die organisierte Kriminalität"
    ],
-   "definition": "Gruppi criminali che agiscono in modo organizzato, come le mafie.",
+   "definition": "Gruppi come le mafie, che hanno capi e regole e commettono insieme molti reati.",
    "example": "Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie.",
    "grammar": {
     "partOfSpeech": "noun",
@@ -181,6 +181,11 @@
     "der Personenschutz",
     "die Begleitschutz-Beamten"
    ],
+   "acceptedTranslations": [
+    "die Eskorte",
+    "der Begleitschutz",
+    "die Leibwache"
+   ],
    "definition": "Gli agenti che proteggono una persona in pericolo.",
    "example": "Morirono anche sua moglie Francesca Morvillo e tre agenti della scorta.",
    "grammar": {
@@ -198,6 +203,12 @@
    "target": "i beni confiscati",
    "translations": [
     "beschlagnahmte Güter (Häuser, Land)"
+   ],
+   "acceptedTranslations": [
+    "die beschlagnahmten Güter",
+    "konfiszierte Güter",
+    "die konfiszierten Güter",
+    "beschlagnahmtes Vermögen"
    ],
    "definition": "Case e terreni che lo Stato ha tolto ai mafiosi.",
    "example": "La prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali.",
@@ -235,6 +246,10 @@
    "translations": [
     "die Rechtsstaatlichkeit",
     "die Achtung der Gesetze"
+   ],
+   "acceptedTranslations": [
+    "die Legalität",
+    "die Gesetzestreue"
    ],
    "definition": "Il rispetto delle leggi da parte di tutti.",
    "example": "Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.",

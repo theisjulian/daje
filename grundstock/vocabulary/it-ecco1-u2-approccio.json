@@ -32,6 +32,9 @@
    "translations": [
     "mein"
    ],
+   "acceptedTranslations": [
+    "meine"
+   ],
    "definition": "Aggettivo che indica che qualcosa appartiene a me.",
    "example": "Questo è il mio zaino.",
    "related": "F mon/ma"
@@ -60,6 +63,9 @@
    "target": "il nome",
    "translations": [
     "der Name"
+   ],
+   "acceptedTranslations": [
+    "der Vorname"
    ],
    "definition": "Parola con cui si chiama una persona o una cosa.",
    "example": "Il mio nome è Tina.",
@@ -498,6 +504,9 @@
    "translations": [
     "Was magst du?",
     "Was gefällt dir?"
+   ],
+   "acceptedAnswers": [
+    "Cosa ti piace?"
    ],
    "definition": "Domanda per sapere i tuoi gusti.",
    "example": "Che cosa ti piace? – Mi piace la musica."

@@ -208,6 +208,9 @@
    "translations": [
     "der Strand"
    ],
+   "acceptedTranslations": [
+    "das Strandbad"
+   ],
    "definition": "Una spiaggia con ombrelloni e bar.",
    "example": "D’estate andiamo spesso al lido con gli amici.",
    "grammar": {
@@ -224,7 +227,7 @@
    "id": "u1-approccio-012",
    "target": "il quarto",
    "translations": [
-    "das Viertel"
+    "das Viertel (Bruchteil)"
    ],
    "definition": "Una delle quattro parti uguali di una cosa.",
    "example": "Un quarto della classe va in palestra il pomeriggio.",
@@ -313,6 +316,9 @@
    "translations": [
     "die Art",
     "die Sorte"
+   ],
+   "acceptedTranslations": [
+    "die Spezies"
    ],
    "definition": "Un gruppo di animali o piante simili.",
    "example": "In questo parco vivono molte specie di uccelli.",

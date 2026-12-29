@@ -123,7 +123,7 @@
       "type": "open_answer",
       "prompt": "Analizza le forme: indica infinito, modo, tempo e persona. Il soggetto è indicato perché alcune forme sono uguali.\n1. io: «conservi»\n2. voi: «telefoniate»\n3. loro: «andassero»\n4. lui/lei: «telefoni»\n5. lui/lei: «tema»\n6. io: «vada»\n7. voi: «aveste»\n8. voi: «telefonaste»",
       "promptHelp": "Bestimme die Formen: Gib Infinitiv, Modus, Zeitform und Person an. Das Subjekt steht dabei, weil manche Formen gleich lauten.",
-      "modelAnswer": "1. conservare — congiuntivo — presente — io\n2. telefonare — congiuntivo — presente — voi\n3. andare — congiuntivo — imperfetto — loro\n4. telefonare — congiuntivo — presente — lui/lei\n5. temere — congiuntivo — presente — lui/lei\n6. andare — congiuntivo — presente — io\n7. avere — congiuntivo — imperfetto — voi\n8. telefonare — congiuntivo — imperfetto — voi",
+      "modelAnswer": "1. conservare — congiuntivo — presente — io\n2. telefonare — congiuntivo — presente — voi\n3. andare — congiuntivo — imperfetto — loro\n4. telefonare — congiuntivo — presente — lui/lei\n5. temere — congiuntivo — presente — lui/lei\n6. andare — congiuntivo — presente — io\n7. avere — congiuntivo — imperfetto (o indicativo — passato remoto) — voi\n8. telefonare — congiuntivo — imperfetto (o indicativo — passato remoto) — voi",
       "lines": 9
     }
   ]

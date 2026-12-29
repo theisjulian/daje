@@ -51,6 +51,9 @@
    "translations": [
     "3-jährige Schule der Sekundarstufe I"
    ],
+   "acceptedTranslations": [
+    "die Mittelschule"
+   ],
    "definition": "Ciclo di studi per ragazzi da undici a quattordici anni.",
    "example": "Alla scuola media studio tre lingue.",
    "grammar": {
@@ -114,6 +117,11 @@
    "target": "la terza media",
    "translations": [
     "dritte Klasse der Sek. I (entspricht 8. Schuljahr)"
+   ],
+   "acceptedTranslations": [
+    "die dritte Klasse der Mittelschule",
+    "die achte Klasse",
+    "die 8. Klasse"
    ],
    "definition": "Ultimo anno del ciclo di studi che va dagli 11 ai 14 anni.",
    "example": "In terza media faccio l’esame.",
@@ -345,6 +353,9 @@
     "der (Handwerks-)Beruf",
     "das Gewerbe"
    ],
+   "acceptedTranslations": [
+    "das Handwerk"
+   ],
    "definition": "Lavoro manuale o artigianale.",
    "example": "Il falegname fa un bel mestiere.",
    "contrast": "il mestiere (handwerklich) – la professione (erlernt)",
@@ -562,6 +573,9 @@
    "translations": [
     "(ganz und) gar nicht"
    ],
+   "acceptedTranslations": [
+    "überhaupt nicht"
+   ],
    "definition": "Per niente.",
    "example": "Non sono affatto stanco."
   },
@@ -595,6 +609,9 @@
    "translations": [
     "er/sie/es möchte",
     "hätte gern"
+   ],
+   "acceptedTranslations": [
+    "möchte"
    ],
    "definition": "Forma gentile di “vuole”.",
    "example": "Vorrebbe un caffè.",

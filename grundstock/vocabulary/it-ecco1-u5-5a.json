@@ -105,6 +105,9 @@
    "acceptedTranslations": [
     "der Angehörige"
    ],
+   "acceptedAnswers": [
+    "la parente"
+   ],
    "definition": "Persona della stessa famiglia.",
    "example": "Alla festa vengono tutti i parenti.",
    "usage": "pl. i parenti. Unterscheide: it. i parenti – die Verwandten; engl. parents – die Eltern",
@@ -397,6 +400,9 @@
    "translations": [
     "der/die Nachbar/-in"
    ],
+   "acceptedAnswers": [
+    "la vicina"
+   ],
    "definition": "Persona che abita nella casa accanto.",
    "example": "Il mio vicino ha un cane.",
    "family": "vicino a",
@@ -521,6 +527,9 @@
    "translations": [
     "Alles Gute zum Geburtstag!"
    ],
+   "acceptedTranslations": [
+    "Herzlichen Glückwunsch zum Geburtstag!"
+   ],
    "definition": "Augurio per il giorno in cui qualcuno festeggia gli anni.",
    "example": "Buon compleanno, Anna!"
   },
@@ -583,8 +592,13 @@
    "id": "u5-5a-037",
    "target": "uguale a qn/qs",
    "translations": [
-    "jdm/etw. ähnlich",
-    "gleich"
+    "gleich",
+    "identisch"
+   ],
+   "acceptedTranslations": [
+    "gleich wie",
+    "genau gleich",
+    "jdm/etw. gleich"
    ],
    "definition": "Identico, senza differenza.",
    "example": "Frank è uguale a Matthias. Sono come gemelli.",

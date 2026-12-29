@@ -70,7 +70,7 @@
     "der Schreibtisch"
    ],
    "definition": "Tavolo dove si studia o si lavora.",
-   "example": "Faccio i compiti sulla scrivania.",
+   "example": "Faccio i compiti alla scrivania.",
    "grammar": {
     "partOfSpeech": "noun",
     "article": "la",
@@ -101,6 +101,9 @@
    "target": "il poster",
    "translations": [
     "das Poster"
+   ],
+   "acceptedTranslations": [
+    "das Plakat"
    ],
    "definition": "Grande immagine da attaccare alla parete.",
    "example": "Nella camera c’è un poster di una cantante.",
@@ -155,6 +158,9 @@
    "acceptedTranslations": [
     "die Fotografie",
     "das Bild"
+   ],
+   "acceptedAnswers": [
+    "la fotografia"
    ],
    "definition": "Immagine scattata con la macchina o con il telefono.",
    "example": "Ho una foto della mia famiglia.",
@@ -801,6 +807,9 @@
    "translations": [
     "In Ordnung!",
     "Einverstanden!"
+   ],
+   "acceptedTranslations": [
+    "Okay!"
    ],
    "definition": "Risposta per accettare una proposta.",
    "example": "Ci vediamo alle cinque? – Va bene!"

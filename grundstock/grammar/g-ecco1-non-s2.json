@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Leggi il profilo. Scrivi il verbo nella forma giusta: con non se la frase non è vera, senza non se è vera.",
    "promptHelp": "Lies den Steckbrief. Schreibe das Verb in der richtigen Form: mit non, wenn die Aussage nicht stimmt, ohne non, wenn sie stimmt.",
-   "explanation": "non va prima del verbo: Marta non abita a Milano. Attenzione: Marta abita a Torino, ma è di Napoli.",
-   "explanationHelp": "non steht vor dem Verb: Marta non abita a Milano. Achtung: Marta wohnt in Turin, kommt aber aus Neapel.",
+   "explanation": "«Non» va prima del verbo: Marta non abita a Milano. Attenzione: Marta abita a Torino, ma è di Napoli.",
+   "explanationHelp": "„non“ steht vor dem Verb: Marta non abita a Milano. Achtung: Marta wohnt in Turin, kommt aber aus Neapel.",
    "type": "gap_fill",
    "text": "Profilo: Marta, 14 anni, è di Napoli, abita a Torino, parla italiano e inglese, non gioca a calcio, gioca a pallavolo.\nMarta (abitare) [[g1]] a Milano.\nLei (abitare) [[g2]] a Torino.\nMarta (essere) [[g3]] di Torino.\nLei (essere) [[g4]] di Napoli.\nMarta (parlare) [[g5]] italiano e inglese.\nLei (parlare) [[g6]] francese.\nMarta (giocare) [[g7]] a calcio.\nLei (giocare) [[g8]] a pallavolo.",
    "gaps": [

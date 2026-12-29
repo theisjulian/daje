@@ -171,6 +171,11 @@
    "translations": [
     "(er/sie/es) ist"
    ],
+   "acceptedTranslations": [
+    "er ist",
+    "sie ist",
+    "es ist"
+   ],
    "definition": "Forma del verbo “essere” per una persona o una cosa.",
    "example": "Roma è una città grande.",
    "contrast": "è – er, sie, es ist; e – und"
@@ -242,6 +247,9 @@
    "translations": [
     "Sehr schön!"
    ],
+   "acceptedTranslations": [
+    "Wunderschön!"
+   ],
    "definition": "Esclamazione quando una cosa piace molto.",
    "example": "Il mare è bellissimo!"
   },
@@ -287,6 +295,9 @@
    "translations": [
     "Auf geht’s!",
     "Nur Mut!"
+   ],
+   "acceptedTranslations": [
+    "Los!"
    ],
    "definition": "Esclamazione per incoraggiare qualcuno.",
    "example": "Forza, ragazzi, ce la fate!"

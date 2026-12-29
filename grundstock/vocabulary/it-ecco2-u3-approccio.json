@@ -94,6 +94,10 @@
     "shoppen",
     "bummeln"
    ],
+   "acceptedTranslations": [
+    "shoppen gehen",
+    "einkaufen gehen"
+   ],
    "definition": "Andare a comprare vestiti o altre cose per piacere.",
    "example": "Sabato facciamo shopping in centro."
   },
@@ -329,6 +333,9 @@
     "die Treppen",
     "die Stufen"
    ],
+   "acceptedAnswers": [
+    "la scala"
+   ],
    "definition": "Gradini che collegano i piani.",
    "example": "Faccio le scale a piedi.",
    "usage": "pl.",
@@ -442,7 +449,10 @@
     "einfach",
     "Einzel-"
    ],
-   "definition": "Per una sola persona.",
+   "acceptedTranslations": [
+    "einzeln"
+   ],
+   "definition": "Che vale una sola volta o per una sola persona.",
    "example": "Compro un biglietto singolo.",
    "related": "E single"
   },
@@ -474,6 +484,11 @@
    "target": "avere senso",
    "translations": [
     "Sinn haben"
+   ],
+   "acceptedTranslations": [
+    "Sinn ergeben",
+    "Sinn machen",
+    "sinnvoll sein"
    ],
    "definition": "Essere ragionevole.",
    "example": "La tua idea ha senso.",

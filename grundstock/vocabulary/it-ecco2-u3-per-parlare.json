@@ -179,6 +179,9 @@
    "translations": [
     "ein Ticket kaufen"
    ],
+   "acceptedTranslations": [
+    "eine Fahrkarte kaufen"
+   ],
    "definition": "Acquistare il documento per viaggiare.",
    "example": "Compro un biglietto per Napoli."
   },
@@ -186,7 +189,17 @@
    "id": "u3-per-parlare-016",
    "target": "arrivare puntualmente / puntuale / in ritardo",
    "translations": [
+    "pünktlich kommen / zu spät kommen"
+   ],
+   "acceptedTranslations": [
+    "pünktlich ankommen",
+    "sich verspäten",
     "pünktlich / zu spät kommen"
+   ],
+   "acceptedAnswers": [
+    "arrivare puntuale",
+    "arrivare puntualmente",
+    "arrivare in ritardo"
    ],
    "definition": "Giungere all’ora giusta o dopo.",
    "example": "Il treno arriva puntuale."
@@ -279,6 +292,9 @@
    "translations": [
     "der erste Gang"
    ],
+   "acceptedAnswers": [
+    "il primo"
+   ],
    "definition": "Pasta, riso o minestra.",
    "example": "Come primo piatto prendo le tagliatelle.",
    "grammar": {
@@ -296,6 +312,9 @@
    "target": "il secondo piatto",
    "translations": [
     "der zweite Gang"
+   ],
+   "acceptedAnswers": [
+    "il secondo"
    ],
    "definition": "Carne o pesce.",
    "example": "Come secondo piatto prendo il pesce.",
@@ -516,7 +535,8 @@
    "id": "u3-per-parlare-038",
    "target": "il coperto",
    "translations": [
-    "das Gedeck"
+    "das Gedeck",
+    "die Gebühr für das Gedeck"
    ],
    "definition": "Piccola somma che si paga al ristorante per il pane e il posto a tavola.",
    "example": "Il coperto costa due euro.",
@@ -598,6 +618,11 @@
    "target": "Vuoi assaggiare?",
    "translations": [
     "Magst du kosten?"
+   ],
+   "acceptedTranslations": [
+    "Möchtest du probieren?",
+    "Willst du probieren?",
+    "Willst du kosten?"
    ],
    "definition": "Domanda per offrire un po’ del proprio cibo.",
    "example": "Vuoi assaggiare il mio dolce?"

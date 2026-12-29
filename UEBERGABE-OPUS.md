@@ -2325,3 +2325,11 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
   gleich; ein Test vergleicht ihn für alle Themen.
 - **Start:** Grammatikkarten mit Zeichen und Pfeil, „Hörverstehen für dich“ als Liste. **Hörseite:** Weblink und Film mit warmer Fläche.
 - **Vokabelüben (Handy):** Arten als Kacheln in zwei Spalten. **Zahlen:** Startknopf neben „Zehn Aufgaben“, ohne Scrollen sichtbar.
+
+## Build 71–75 (29.12.2026): Lernjahr-Kacheln, fachliche Durchsicht, Umbrüche
+
+- **Kacheln:** `lernjahr.js` zeichnet je Lernjahr eine Linienzeichnung (Torino, Roma, Siena e Venezia, danach ein Buch) und je Lektion ein kleines Zeichen nach dem Titel.
+- **Wortlisten:** 361 zusätzliche richtige Antworten, rund 40 berichtigte Einträge. Eingeklammertes („(be)zahlen“) gilt mit und ohne Klammerteil (`grading.js`).
+- **Übungen:** alle 1723 gelesen; 90 Dateien mit weiteren richtigen Antworten oder klareren Erklärungen. Keine falsche Lösung gefunden. Die 24 mit „Noch nicht fachlich geprüft“ warten weiter auf die Lehrkraft.
+- **Umbrüche:** alle Übungen auf neun Breiten (320–1366 px) gemessen. `dajeZeilenhalt` (`uebung-ui.js`) hält „…“, „·“ und Satzzeichen am vorigen Wort – nur in der Anzeige. Kurzlisten sind ein Raster (vorher dritte Spalte außerhalb des Bildschirms). Im Merkkasten keine automatische Silbentrennung (trennte Italienisch nach deutschen Regeln).
+- Prüfungen: `darstellung50.e2e.cjs` (letzter Schritt), `grading.test.cjs`.

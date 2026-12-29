@@ -83,12 +83,14 @@
    "id": "u3-3a-005",
    "target": "recuperare",
    "translations": [
-    "retten",
+    "wiederbekommen",
     "sicherstellen"
    ],
    "acceptedTranslations": [
-    "wiederbekommen",
-    "bergen"
+    "retten",
+    "bergen",
+    "wiederherstellen",
+    "zurückbekommen"
    ],
    "definition": "Riuscire a riavere una cosa persa.",
    "example": "Sono riuscito a recuperare le foto dal vecchio telefono."
@@ -117,6 +119,9 @@
    "target": "intervenire",
    "translations": [
     "einschreiten"
+   ],
+   "acceptedTranslations": [
+    "eingreifen"
    ],
    "definition": "Entrare in azione per aiutare o fermare.",
    "example": "I pompieri sono intervenuti subito.",

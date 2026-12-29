@@ -92,7 +92,9 @@
      "id": "g6",
      "wrong": "sono venute prese",
      "acceptedAnswers": [
-      "sono state prese"
+      "sono state prese",
+      "vengono prese",
+      "sono prese"
      ]
     },
     {
@@ -106,7 +108,8 @@
      "id": "g8",
      "wrong": "Avendo arrivati",
      "acceptedAnswers": [
-      "Essendo arrivati"
+      "Essendo arrivati",
+      "Arrivati"
      ]
     },
     {

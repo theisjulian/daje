@@ -109,6 +109,9 @@
     "etw. suchen",
     "nachsehen"
    ],
+   "acceptedTranslations": [
+    "recherchieren"
+   ],
    "definition": "Cercare con attenzione informazioni.",
    "example": "Per la tesina devo ricercare molte informazioni.",
    "family": "cercare",
@@ -123,6 +126,11 @@
    "target": "il filmato",
    "translations": [
     "der Film (kurz)"
+   ],
+   "acceptedTranslations": [
+    "das Video",
+    "der Kurzfilm",
+    "der Clip"
    ],
    "definition": "Un breve video.",
    "example": "Ho girato un filmato con il cellulare.",
@@ -356,6 +364,11 @@
     "ja",
     "doch (in Verneinungen)"
    ],
+   "acceptedTranslations": [
+    "gar nicht",
+    "überhaupt nicht",
+    "doch nicht"
+   ],
    "definition": "Si usa con non per rafforzare la negazione.",
    "example": "Non sono mica stupido!",
    "usage": "Non è mica lontano. – Es ist ja nicht weit weg."
@@ -523,7 +536,7 @@
     "zu tun haben mit"
    ],
    "definition": "Avere un rapporto con.",
-   "example": "Questo problema non ha a che fare con te."
+   "example": "Questo problema non ha niente a che fare con te."
   },
   {
    "id": "u2-2a-037",
@@ -575,6 +588,10 @@
    "target": "fare fatica",
    "translations": [
     "Mühe haben"
+   ],
+   "acceptedTranslations": [
+    "sich schwertun",
+    "Schwierigkeiten haben"
    ],
    "definition": "Avere difficoltà a fare una cosa.",
    "example": "Faccio fatica ad alzarmi la mattina."

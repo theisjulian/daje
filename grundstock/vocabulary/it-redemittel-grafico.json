@@ -55,6 +55,10 @@
    "translations": [
     "Es handelt sich um ein Balken- / Torten- / Liniendiagramm."
    ],
+   "acceptedTranslations": [
+    "Es handelt sich um ein Balken- / Kreis- / Liniendiagramm.",
+    "Es handelt sich um ein Säulen- / Kreis- / Liniendiagramm."
+   ],
    "definition": "Per nominare il tipo di grafico.",
    "example": "Si tratta di un grafico a linee."
   },
@@ -82,6 +86,10 @@
    "translations": [
     "steigen / wachsen"
    ],
+   "acceptedTranslations": [
+    "zunehmen",
+    "ansteigen"
+   ],
    "definition": "Per dire che un valore va su.",
    "example": "Gli affitti sono aumentati del X %."
   },
@@ -90,6 +98,10 @@
    "target": "diminuire / calare",
    "translations": [
     "sinken / zurückgehen"
+   ],
+   "acceptedTranslations": [
+    "abnehmen",
+    "fallen"
    ],
    "definition": "Per dire che un valore va giù.",
    "example": "Il numero dei residenti è calato."

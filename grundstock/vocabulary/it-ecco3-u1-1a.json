@@ -44,7 +44,11 @@
    "id": "u1-1a-002",
    "target": "la contrada",
    "translations": [
-    "das Viertel"
+    "das Stadtviertel (in Siena)"
+   ],
+   "acceptedTranslations": [
+    "das Viertel",
+    "der Stadtteil"
    ],
    "definition": "Una zona di Siena con il suo nome e la sua bandiera.",
    "example": "Ogni contrada di Siena ha i suoi colori.",
@@ -333,7 +337,7 @@
    "example": "Mio zio è ricco, ha una casa al mare.",
    "antonyms": "povero/-a",
    "related": "E rich; F riche",
-   "usage": "pl. ricchi/-e"
+   "usage": "pl. ricchi, ricche"
   },
   {
    "id": "u1-1a-021",
@@ -732,7 +736,7 @@
    "translations": [
     "der Souvenir-Laden"
    ],
-   "definition": "Un negozio che vende ricordi per turisti.",
+   "definition": "Un posto dove i turisti comprano ricordi del viaggio.",
    "example": "Nel negozio di souvenir ho comprato una cartolina.",
    "grammar": {
     "partOfSpeech": "noun",

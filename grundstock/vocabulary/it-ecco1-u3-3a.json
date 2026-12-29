@@ -81,6 +81,13 @@
    "translations": [
     "Was bedeutet …?"
    ],
+   "acceptedTranslations": [
+    "Was heißt …?"
+   ],
+   "acceptedAnswers": [
+    "Che cosa significa …?",
+    "Cosa significa …?"
+   ],
    "definition": "Domanda per capire il senso di una parola.",
    "example": "Che significa «scuola» in tedesco?"
   },
@@ -102,6 +109,9 @@
    "target": "Scusi!",
    "translations": [
     "Entschuldigen Sie!"
+   ],
+   "acceptedTranslations": [
+    "Entschuldigung!"
    ],
    "definition": "Formula di cortesia per chiamare una persona adulta.",
    "example": "Scusi! Sono in ritardo."

@@ -671,6 +671,9 @@
    "translations": [
     "Norden"
    ],
+   "acceptedAnswers": [
+    "il nord"
+   ],
    "definition": "Punto cardinale in alto sulla carta.",
    "example": "Milano è a nord di Roma."
   },
@@ -679,6 +682,9 @@
    "target": "sud",
    "translations": [
     "Süden"
+   ],
+   "acceptedAnswers": [
+    "il sud"
    ],
    "definition": "Punto cardinale opposto al nord.",
    "example": "Napoli è a sud di Roma."
@@ -689,6 +695,9 @@
    "translations": [
     "Osten"
    ],
+   "acceptedAnswers": [
+    "l’est"
+   ],
    "definition": "Punto cardinale dove sorge il sole.",
    "example": "Venezia è a est di Milano."
   },
@@ -697,6 +706,9 @@
    "target": "ovest",
    "translations": [
     "Westen"
+   ],
+   "acceptedAnswers": [
+    "l’ovest"
    ],
    "definition": "Punto cardinale dove tramonta il sole.",
    "example": "Torino è a ovest di Milano."

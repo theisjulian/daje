@@ -172,4 +172,7 @@ console.log('Toleranz und Hinweise passed.');
     assert.match(get('it-ecco3-u1-1b.json', 'l’account').definition, /un’app/);
   }
   console.log('Bedeutungen mit „hier:“, „+“ und Wortteilen passed.');
+  // Build 72: Eingeklammertes darf mitgeschrieben oder weggelassen werden
+  for (const [soll, ist] of [['(be)zahlen', 'bezahlen'], ['(be)zahlen', 'zahlen'], ['die (Sonnen-)Brille', 'die Sonnenbrille'], ['die (Sonnen-)Brille', 'die Brille']])
+    assert.equal(G.compare({ target: 'x', translations: [soll] }, ist, true).status, 'correct', soll + ' ← ' + ist);
 }

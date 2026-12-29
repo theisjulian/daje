@@ -73,6 +73,11 @@
    "translations": [
     "Zuerst …"
    ],
+   "acceptedTranslations": [
+    "Zunächst …",
+    "Zuallererst …",
+    "Als Erstes …"
+   ],
    "definition": "Per cominciare il primo punto.",
    "example": "Prima di tutto vorrei presentare il materiale."
   },
@@ -109,6 +114,9 @@
    "translations": [
     "Meiner Meinung nach …"
    ],
+   "acceptedTranslations": [
+    "Meiner Ansicht nach …"
+   ],
    "definition": "Per esprimere la propria opinione.",
    "example": "A mio avviso il turismo può essere una risorsa."
   },
@@ -117,6 +125,9 @@
    "target": "Per concludere, …",
    "translations": [
     "Zum Schluss …"
+   ],
+   "acceptedTranslations": [
+    "Abschließend …"
    ],
    "definition": "Per chiudere la relazione.",
    "example": "Per concludere, penso che serva più equilibrio."

@@ -487,6 +487,10 @@
    "translations": [
     "verbessern"
    ],
+   "acceptedTranslations": [
+    "sich verbessern",
+    "besser werden"
+   ],
    "definition": "Rendere più bello o più efficace; fare progressi.",
    "example": "Voglio migliorare il mio italiano.",
    "family": "meglio"
@@ -496,6 +500,10 @@
    "target": "il posto di lavoro",
    "translations": [
     "der Arbeitsplatz"
+   ],
+   "acceptedTranslations": [
+    "die Arbeitsstelle",
+    "die Stelle"
    ],
    "definition": "L’impiego di una persona; anche il luogo dove lo svolge.",
    "example": "La nuova fabbrica ha creato cento posti di lavoro.",

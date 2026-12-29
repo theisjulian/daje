@@ -212,6 +212,9 @@
    "translations": [
     "die Vorbeugung"
    ],
+   "acceptedTranslations": [
+    "die Prävention"
+   ],
    "definition": "Quello che si fa prima per evitare un problema.",
    "example": "La prevenzione è importante per la salute.",
    "grammar": {
@@ -229,6 +232,10 @@
    "target": "prendere provvedimenti",
    "translations": [
     "Vorkehrungen treffen"
+   ],
+   "acceptedTranslations": [
+    "Maßnahmen ergreifen",
+    "Maßnahmen treffen"
    ],
    "definition": "Fare qualcosa per risolvere un problema.",
    "example": "Il comune deve prendere provvedimenti contro il traffico."
@@ -296,6 +303,10 @@
    "target": "la scossa",
    "translations": [
     "der Erdstoß"
+   ],
+   "acceptedTranslations": [
+    "der Stoß",
+    "das Beben"
    ],
    "definition": "Un movimento forte della terra.",
    "example": "Stanotte abbiamo sentito una scossa.",

@@ -448,6 +448,10 @@
    "acceptedTranslations": [
     "der Haartrockner"
    ],
+   "acceptedAnswers": [
+    "il phon",
+    "l’asciugacapelli"
+   ],
    "definition": "Apparecchio che asciuga i capelli con aria calda.",
    "example": "Uso il fon dopo la doccia.",
    "grammar": {
@@ -666,6 +670,10 @@
    "translations": [
     "der Fernseher"
    ],
+   "acceptedAnswers": [
+    "la televisione",
+    "la TV"
+   ],
    "definition": "Apparecchio con uno schermo per guardare i programmi.",
    "example": "Il televisore è in salotto.",
    "related": "E television",
@@ -849,6 +857,9 @@
    "target": "Così non va!",
    "translations": [
     "So läuft das nicht!"
+   ],
+   "acceptedTranslations": [
+    "So geht das nicht!"
    ],
    "definition": "Si dice quando una situazione non è accettabile.",
    "example": "Sei sempre in ritardo: così non va!"

@@ -113,8 +113,8 @@
    "id": "q4",
    "prompt": "Paola esce sempre tardi di casa. Perché? Metti in ordine.",
    "promptHelp": "Paola kommt immer spät aus dem Haus. Warum? Bringe die Teile in die richtige Reihenfolge.",
-   "explanation": "non va prima del pronome riflessivo: non si veste.",
-   "explanationHelp": "non steht vor dem Reflexivpronomen.",
+   "explanation": "«Non» va prima del pronome riflessivo: non si veste.",
+   "explanationHelp": "„non“ steht vor dem Reflexivpronomen.",
    "type": "ordering",
    "items": [
     {

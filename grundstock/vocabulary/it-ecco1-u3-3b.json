@@ -310,6 +310,10 @@
    "translations": [
     "jd ist an der Reihe/dran"
    ],
+   "acceptedTranslations": [
+    "an der Reihe sein",
+    "dran sein"
+   ],
    "definition": "Espressione che indica il turno di qualcuno.",
    "example": "Adesso tocca a me.",
    "acceptedAnswers": [

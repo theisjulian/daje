@@ -80,7 +80,9 @@
     "hinausgehen/-kommen"
    ],
    "acceptedTranslations": [
-    "ausgehen"
+    "ausgehen",
+    "herauskommen",
+    "rausgehen"
    ],
    "definition": "Andare fuori da un luogo.",
    "example": "Il ragazzo esce dal negozio.",
@@ -168,6 +170,9 @@
    "translations": [
     "der/die Verkäufer/-in"
    ],
+   "acceptedAnswers": [
+    "la commessa"
+   ],
    "definition": "Persona che lavora in un negozio.",
    "example": "Il commesso vende i vestiti.",
    "usage": "f. la commessa",
@@ -239,6 +244,9 @@
    "translations": [
     "der Kollege",
     "die Kollegin"
+   ],
+   "acceptedAnswers": [
+    "la collega"
    ],
    "definition": "Persona che lavora con te.",
    "example": "C’è tanto da fare, colleghi!",

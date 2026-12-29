@@ -104,7 +104,10 @@
     "tausend"
    ],
    "example": "Il paese ha mille abitanti.",
-   "usage": "1.000; pl. mila: duemila (2.000)"
+   "usage": "1.000; pl. mila: duemila (2.000)",
+   "acceptedTranslations": [
+    "eintausend"
+   ]
   },
   {
    "id": "aa-numeri-grandi-011",
@@ -112,7 +115,14 @@
    "translations": [
     "eintausendeins"
    ],
-   "usage": "1.001"
+   "usage": "1.001",
+   "acceptedTranslations": [
+    "tausendeins",
+    "tausendundeins"
+   ],
+   "acceptedAnswers": [
+    "mille e uno"
+   ]
   },
   {
    "id": "aa-numeri-grandi-012",
@@ -120,7 +130,12 @@
    "translations": [
     "eintausendeinhundert"
    ],
-   "usage": "1.100"
+   "usage": "1.100",
+   "acceptedTranslations": [
+    "tausendeinhundert",
+    "elfhundert",
+    "eintausendhundert"
+   ]
   },
   {
    "id": "aa-numeri-grandi-013",

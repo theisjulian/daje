@@ -140,6 +140,9 @@
    "tags": [
     "fakultativ"
    ],
+   "acceptedTranslations": [
+    "die Menge"
+   ],
    "definition": "Moltissime persone in un luogo.",
    "example": "La folla sta seguendo la partita nello stadio.",
    "grammar": {
@@ -172,6 +175,9 @@
    ],
    "tags": [
     "fakultativ"
+   ],
+   "acceptedAnswers": [
+    "la ciclista"
    ],
    "definition": "Persona che va in bicicletta.",
    "example": "Il ciclista sale la montagna.",
@@ -283,7 +289,7 @@
     "fakultativ"
    ],
    "definition": "Di quantità maggiore.",
-   "example": "Dov’è Anna? Non la vedo più.",
+   "example": "Oggi ho più tempo di ieri.",
    "related": "F plus",
    "usage": "avv."
   }

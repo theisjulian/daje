@@ -32,6 +32,9 @@
    "translations": [
     "der/die Erwachsene"
    ],
+   "acceptedAnswers": [
+    "l’adulta"
+   ],
    "definition": "Persona grande, non più ragazzo.",
    "example": "L’adulto accompagna il bambino.",
    "related": "E adult; F l’adulte",
@@ -508,6 +511,10 @@
    "translations": [
     "O Gott!"
    ],
+   "acceptedTranslations": [
+    "Oh Gott!",
+    "Oh mein Gott!"
+   ],
    "definition": "Esclamazione di paura o sorpresa.",
    "example": "Oddio, ho perso il telefono!"
   },
@@ -623,6 +630,9 @@
    "translations": [
     "links"
    ],
+   "acceptedTranslations": [
+    "nach links"
+   ],
    "definition": "Dalla parte opposta a destra.",
    "example": "Devi girare a sinistra.",
    "related": "L sinister",
@@ -652,6 +662,9 @@
    "target": "a destra",
    "translations": [
     "rechts"
+   ],
+   "acceptedTranslations": [
+    "nach rechts"
    ],
    "definition": "Dalla parte del braccio che di solito si usa per scrivere.",
    "example": "Gira a destra.",

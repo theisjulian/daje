@@ -68,6 +68,9 @@
     "Ich kann es nicht erwarten!",
     "Ich freue mich darauf!"
    ],
+   "acceptedTranslations": [
+    "Ich kann es kaum erwarten!"
+   ],
    "definition": "Espressione per dire che aspetti con impazienza.",
    "example": "Non vedo l’ora di andare in vacanza!"
   },
@@ -215,6 +218,9 @@
    "translations": [
     "sich sonnen"
    ],
+   "acceptedTranslations": [
+    "in der Sonne liegen"
+   ],
    "definition": "Stare al sole per abbronzarsi.",
    "example": "In spiaggia Anna prende il sole."
   },
@@ -252,6 +258,10 @@
    "translations": [
     "abreisen nach"
    ],
+   "acceptedTranslations": [
+    "abfahren nach",
+    "fahren nach"
+   ],
    "definition": "Andare via verso un luogo.",
    "example": "Giorgia parte per la Liguria."
   },
@@ -280,6 +290,9 @@
    "target": "l’albergo",
    "translations": [
     "das Hotel"
+   ],
+   "acceptedAnswers": [
+    "l’hotel"
    ],
    "definition": "Edificio dove si dorme viaggiando.",
    "example": "In vacanza prendiamo una camera in albergo.",
