@@ -2,6 +2,9 @@
 """Grammatikübungen aus Textdateien (werkzeuge/grammatik/<buch>/*.txt) in Pakete (kind „grammar“) unter
 grundstock/grammar/ umwandeln. Aufruf:  python3 werkzeuge/grammatik.py [datei.txt ...]   Danach: node werkzeuge/bundle_stock.cjs
 
+Legt nur neue Übungen an. Vorhandene immer direkt in grundstock/grammar/<id>.json ändern (einzige Quelle seit Build 59);
+Änderungen an den Textdateien wirken auf vorhandene Übungen nicht mehr.
+
 Format (eine Datei je Unità, mehrere Themen):
   #!buch series=Corso_daje volume=1 grade=8 cefr=A1 prefix=ecco1   (prefix nur für IDs; IDs nie ändern, sonst gehen Lernstände verloren)
   @thema <id> | <Unità 1> | <Abschnitt, z. B. 1A> | <Titel> | <Reihenfolge>
@@ -413,21 +416,20 @@ def packages(book, topics):
 
 
 if __name__ == '__main__':
+    # Seit Build 59 sind die Pakete unter grundstock/grammar/ die einzige Quelle: Die Durchsicht aller Übungen steht nur dort.
+    # Dieses Werkzeug legt deshalb nur Übungen an, die es noch nicht gibt; vorhandene ändert oder löscht es nie.
     files = [pathlib.Path(a) for a in sys.argv[1:]] or sorted((ROOT / 'werkzeuge' / 'grammatik').glob('*/*.txt'))
     OUT.mkdir(parents=True, exist_ok=True)
-    count, topics_n, written = 0, 0, set()
+    neu, da, topics_n = 0, 0, 0
     for f in files:
         book, topics = parse(f)
         topics_n += len(topics)
         for pid, p in packages(book, topics):
-            (OUT / f'{pid}.json').write_text(json.dumps(p, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-            written.add(pid + '.json')
-            count += 1
-    # Vollständiger Lauf: Pakete, die es in den Quellen nicht mehr gibt, entfernen (nur Grammatik aus diesem Werkzeug).
-    if not sys.argv[1:]:
-        for old in OUT.glob('g-*.json'):
-            # Importierte Pakete (werkzeuge/gpt_import.py: g-daje-202-*, g-daje-b1b2-*) stammen nicht aus diesen Quellen
-            if old.name not in written and not old.name.startswith('g-daje-'):
-                old.unlink()
-                print('entfernt', old.name)
-    print(f'{count} Grammatikübungen zu {topics_n} Themen geschrieben')
+            ziel = OUT / f'{pid}.json'
+            if ziel.exists():
+                da += 1
+                continue
+            ziel.write_text(json.dumps(p, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+            neu += 1
+            print('neu', ziel.name)
+    print(f'{neu} neue Grammatikübungen zu {topics_n} Themen angelegt, {da} vorhandene unverändert')

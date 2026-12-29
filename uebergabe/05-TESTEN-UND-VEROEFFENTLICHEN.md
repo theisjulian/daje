@@ -47,6 +47,8 @@ Passt die Playwright-Version nicht zum installierten Browser („Executable does
 | `offline.e2e.cjs` | Service Worker im echten Browser: Fassung wird vollständig abgelegt, Wiederaufruf lädt nur `index.html` und `versionen.json` übers Netz, ohne Netz gehen Start, Grammatik-Übung und Wortschatz, neue Veröffentlichung ersetzt die alte erst vollständig (nie gemischt), ohne `versionen.json` Netz zuerst wie bisher |
 | `uebergabe/validate-inventory.cjs` | `INHALTSINVENTAR.json` und `inhalte/` stimmen überein, alle Pakete gültig, YouTube-Bilder vorhanden |
 
+`grammatik.py` legt nur neue Übungen an; vorhandene direkt in `grundstock/grammar/` ändern.
+
 Zusätzlich vor jedem Commit mit Inhaltsänderungen die Generatoren laufen lassen und das Ergebnis mitcommitten (die Pipeline prüft das):
 
 ```sh

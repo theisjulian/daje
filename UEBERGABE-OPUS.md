@@ -71,6 +71,8 @@ Daten-/Speicherschlüssel: `ripassa-ui-language-v1`, `ripassa-doc-v1`, `ripassa-
 | Qualitätsprüfung | `grundstock/` | `python3 werkzeuge/qualitaet.py [--ipa]` | Befundliste (Exit 1 bei harten Fehlern) |
 | Tests | – | `cd portal && npm test; node tests/e2e.test.cjs` (Server: `python3 -m http.server 8765` in `portal/dist`) | – |
 
+**Grammatikübungen (seit Build 59):** einzige Quelle ist `grundstock/grammar/<id>.json`. `grammatik.py` legt nur noch neue Übungen an, die Textdateien unter `werkzeuge/grammatik/` sind für vorhandene Übungen überholt.
+
 Reihenfolge nach Inhaltsänderung: Generator → `bundle_stock.cjs` → Tests → Commit (generierte Dateien mit committen).
 
 ### Schwächen der Automatisierung (Prüfauftrag)
@@ -2285,3 +2287,4 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **Neu:** Regionen, Ferien, Karneval, Dialekte (Wikipedia, Istat), Institutionen/Staat und Kirche (Verfassung), Aussprache, Plurale, Einstiege und Lücken Kl. 9–13. Jedes Thema hat einen Merkkasten; Tabellen darin ohne Trennzeile `|---|`, erste Zeile fett.
 - **Nicht geprüft:** Die Jahre 1870, 1929 und 1984 in `g-daje12-istituzioni-m2` stützen sich auf Wikipedia und Suchauszüge, nicht auf den amtlichen Volltext. Neue Übungen mit fremden Quellen tragen „Noch nicht fachlich geprüft“, bis eine Lehrkraft sie freigibt.
 - **Einstieg** (`teacherNotes.warmup`) nur bei der ersten Übung eines Themas und so formuliert, dass er allein zu Hause funktioniert.
+- **Quelle der Übungen:** Die Durchsicht änderte die JSON-Dateien direkt. Der alte Generator hätte sie im Veröffentlichungslauf überschrieben (Lauf zu ecb4ffa brach deshalb ab). Vor dem Veröffentlichen immer auch `hoeren/alt.py`, `grammatik.py` und `rundgang.e2e.cjs` laufen lassen.
