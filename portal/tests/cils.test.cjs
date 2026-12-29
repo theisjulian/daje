@@ -52,7 +52,7 @@ function sample(t, level) {
       return { argomenti: Array.from({ length: c.argomenti }, (_, i) => ({ argomento: 'I social network ' + i, spunti: ['Quanto tempo passi sui social?'] })) };
   }
 }
-const make = (type, level, x, extra = {}) => C.build({ livello: level, tipo: type, esercizi: [x || sample(C.typeById(type), level)], ...extra }, { level, type, id, set: 's', media: { source: 'speech', transcript } });
+const make = (type, level, x, extra = {}) => C.build({ livello: level, tipo: type, esercizi: [x || sample(C.typeById(type), level)], ...extra }, { level, type, id, set: 's', media: { source: 'audio', url: 'https://example.org/aufnahme.mp3', transcript } });
 
 // Jeder Typ hat Kommandodatei; jedes Paket besteht die Prüfung; die erste Aufgabe trägt die Heft-Anweisung
 for (const t of C.TYPES) {
@@ -147,6 +147,8 @@ assert.deepEqual(yt.media, { type: 'youtube', videoId: 'dQw4w9WgXcQ', start: 42 
 assert.equal(yt.transcript, transcript);
 assert.ok(validatePackage(yt).ok);
 assert.throws(() => C.build({ esercizi: [{}] }, { level: 'A1', type: 'asc-scelta', id, media: { source: 'speech', transcript: 'kurz' } }), /Transkript/);
+// Hörübungen nur mit echter Aufnahme, nie mit Computerstimme
+assert.throws(() => C.build({ esercizi: [{}] }, { level: 'A1', type: 'asc-scelta', id, media: { source: 'speech', transcript } }), /echte Aufnahme/);
 assert.throws(() => C.build({ esercizi: [{}] }, { level: 'A1', type: 'asc-scelta', id, media: { source: 'youtube', url: 'https://example.org', transcript } }), /YouTube/);
 
 // Echter Ausgangstext: Quelle wird als externe Quelle mit ungeprüften Rechten gespeichert

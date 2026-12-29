@@ -359,7 +359,7 @@
     } else if (m.source === 'audio') {
       need(/^https:\/\/\S+$/.test(url), 'Bitte einen https-Link zur Audiodatei angeben.');
       media = { type: 'audio', url };
-    } else media = { type: 'speech', text: transcript };
+    } else need(false, 'Bitte eine echte Aufnahme angeben: YouTube-Video oder Audiodatei.'); // nie eine Computerstimme (Regel 29.12.2026)
     // Das Formular verlangt die eigene Aufnahme der Lehrkraft: Mitschrift ist eigenes Material (transcriptPublic).
     return { media, transcript, transcriptOrigin: 'own', transcriptPublic: true };
   }
@@ -618,9 +618,9 @@ if (typeof document !== 'undefined') {
       : '';
     const many = !t.media && !['scrittura', 'orale'].includes(t.part);
     if (t.media)
-      return `<p class="cils-hint">Für das Hörverstehen schreibt die KI <b>keine Hörtexte</b>. Du bringst deine Aufnahme mit (Video, Audio oder ein Transkript, das du vorlesen lässt); die KI erstellt nur die Aufgaben dazu.</p>
-        <div class="pills" role="radiogroup" aria-label="Aufnahme">${[['youtube', 'YouTube-Video'], ['audio', 'Audiodatei (Link)'], ['speech', 'Transkript vorlesen lassen']].map(([v, l]) => `<button type="button" class="pill" data-cils-source="${v}" aria-pressed="${f.source === v}">${l}</button>`).join('')}</div>
-        ${f.source === 'speech' ? '' : `<label class="field">${f.source === 'youtube' ? 'Link zum Video (Startzeit mit ?t=… möglich)' : 'https-Link zur Audiodatei (mp3, m4a)'}<input data-cils-f="url" value="${esc(f.url)}" placeholder="${f.source === 'youtube' ? 'https://www.youtube.com/watch?v=…' : 'https://…/aufnahme.mp3'}" inputmode="url"></label>`}
+      return `<p class="cils-hint">Für das Hörverstehen schreibt die KI <b>keine Hörtexte</b>. Du bringst deine Aufnahme mit (Video oder Audiodatei) und ihr Transkript; die KI erstellt nur die Aufgaben dazu.</p>
+        <div class="pills" role="radiogroup" aria-label="Aufnahme">${[['youtube', 'YouTube-Video'], ['audio', 'Audiodatei (Link)']].map(([v, l]) => `<button type="button" class="pill" data-cils-source="${v}" aria-pressed="${f.source === v}">${l}</button>`).join('')}</div>
+        ${`<label class="field">${f.source === 'youtube' ? 'Link zum Video (Startzeit mit ?t=… möglich)' : 'https-Link zur Audiodatei (mp3, m4a)'}<input data-cils-f="url" value="${esc(f.url)}" placeholder="${f.source === 'youtube' ? 'https://www.youtube.com/watch?v=…' : 'https://…/aufnahme.mp3'}" inputmode="url"></label>`}
         <label class="field">Transkript der Aufnahme<textarea data-cils-f="transcript" rows="6" placeholder="Den gesprochenen Text hier einfügen. Bei mehreren Kurztexten: Testo 1, Testo 2 … jeweils davor schreiben.">${esc(f.transcript)}</textarea></label>
         <ul class="cils-spec">${spec}</ul>`;
     return `${many ? `<div class="cils-row"><span>Übungen</span><div class="pills">${[1, 2, 3].map(n => `<button type="button" class="pill" data-cils-count="${n}" aria-pressed="${Number(f.count) === n}">${n}</button>`).join('')}</div></div>` : ''}

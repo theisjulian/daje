@@ -27,7 +27,6 @@ let portalFilters = { language: lernSprache(), level: 'all', media: 'all', hideW
   editorMessage = '',
   lastValidation = null;
 let editorState = { items: [] },
-  speechActive = false,
   portalAudience = 'learn',
   teacherLessonId = null;
 const portalLang = l => TheisContent.LANGUAGES[l] || l;
@@ -384,38 +383,7 @@ function lessonProgress() {
 }
 function stopListening() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  speechActive = false;
   document.querySelectorAll('audio,video').forEach(a => a.pause());
-}
-function playSpeech() {
-  if (!('speechSynthesis' in window)) {
-    return toast(
-      'Dieser Browser unterstützt die Sprachausgabe nicht. Das Transkript ist verfügbar.'
-    );
-  }
-  const x = currentLesson();
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(x.media.text);
-  u.lang = { it: 'it-IT', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' }[x.language];
-  u.rate = Number($('listen-speed').value);
-  u.voice = pickVoice(u.lang);
-  u.onstart = () => {
-    speechActive = true;
-    if ($('audio-status')) $('audio-status').textContent = 'Wird vorgelesen …';
-  };
-  u.onend = () => {
-    speechActive = false;
-    if ($('audio-status'))
-      $('audio-status').textContent = 'Zu Ende. Du kannst den Hörtext erneut abspielen.';
-  };
-  u.onerror = () => {
-    speechActive = false;
-    if ($('audio-status'))
-      $('audio-status').textContent =
-        'Sprachausgabe nicht verfügbar. Du kannst das Transkript öffnen.';
-  };
-  $('audio-status').textContent = 'Sprachausgabe wird gestartet …';
-  window.speechSynthesis.speak(u);
 }
 /* YouTube einbetten; from: Startsekunde (Belegstelle noch einmal hören, LP-9), dann mit Autoplay nach dem Tippen. */
 function loadYouTube(x, from) {
@@ -1034,11 +1002,6 @@ function portalClick(e) {
       .catch(() => dajeFrage({ titel: 'Einbett-Code', text: 'Zum Kopieren markieren:', eingabe: { wert: code, nurLesen: true, mehrzeilig: true, label: 'Einbett-Code' }, ok: 'Fertig', abbrechen: null }));
   }
   if (a === 'account') showTheisAccount();
-  if (a === 'play-speech') playSpeech();
-  if (a === 'stop-speech') {
-    stopListening();
-    if ($('audio-status')) $('audio-status').textContent = 'Gestoppt. Du kannst von vorn beginnen.';
-  }
   if (a === 'load-youtube') loadYouTube(currentLesson());
   if (a === 'retry-wrong') retryWrong();
   if (a === 'continue-fill') {
@@ -1171,7 +1134,7 @@ function showTeaching(id) {
     const parts = x.questions.reduce((n, q) => n + TheisContent.scoreAnswer(q, '').max, 0);
     const gaps = x.questions.every(q => ['gap_fill', 'gap_choice', 'note_fill', 'table_fill'].includes(q.type) || TheisContent.scoreAnswer(q, '').max <= 1);
     return parts > x.questions.length ? ' · ' + (gaps ? plural(parts, 'Lücke', 'Lücken') : plural(parts, 'Teil', 'Teile')) : '';
-  })()}</b><span>${formats.join(' · ')}</span></div></div>${/* Build 27 (D26-16): Beschreibung, die nur den Titel wiederholt, weglassen */ x.description && !String(x.description).includes(x.title) ? `<p>${esc(x.description)}</p>` : ''}${workingLessonNotice(x)}${x.media?.type === 'speech' ? '<div class="editor-banner">Demomaterial mit synthetischer Browserstimme. Keine redaktionell freigegebene authentische Prüfungsaufnahme.</div>' : ''}<h3>Drucken oder als PDF speichern</h3><p>In der Vorschau wählst du Design, Schrift und die Sprache der Arbeitsanweisungen.</p><div class="studio-actions teaching-print-actions"><button class="button primary" data-portal="print-questions">Arbeitsblatt</button><button class="button secondary" data-portal="print-solutions">Lösungsblatt</button><button class="button secondary" data-portal="print-key">Kurzer Schlüssel</button></div><h3>Vor dem Einsatz</h3><p>${
+  })()}</b><span>${formats.join(' · ')}</span></div></div>${/* Build 27 (D26-16): Beschreibung, die nur den Titel wiederholt, weglassen */ x.description && !String(x.description).includes(x.title) ? `<p>${esc(x.description)}</p>` : ''}${workingLessonNotice(x)}${x.media?.type === 'speech' ? '<div class="editor-banner">Zu dieser Übung fehlt eine echte Aufnahme.</div>' : ''}<h3>Drucken oder als PDF speichern</h3><p>In der Vorschau wählst du Design, Schrift und die Sprache der Arbeitsanweisungen.</p><div class="studio-actions teaching-print-actions"><button class="button primary" data-portal="print-questions">Arbeitsblatt</button><button class="button secondary" data-portal="print-solutions">Lösungsblatt</button><button class="button secondary" data-portal="print-key">Kurzer Schlüssel</button></div><h3>Vor dem Einsatz</h3><p>${
     x.kind === 'grammar'
       ? 'Passen Niveau und Länge zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Arbeitsblatt ausdrucken.'
       : 'Passen Niveau, Länge und Medium zu deiner Lerngruppe? Lösungen sind über die Lehrkräfte-Ansicht grundsätzlich zugänglich; für Prüfungen das Arbeitsblatt ausdrucken und das Medium im Unterricht abspielen.'

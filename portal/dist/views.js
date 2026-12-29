@@ -857,9 +857,9 @@ function playerHTML(x) {
   const art = x.coverImage
     ? `<div class="player-frame audio has-cover">${lessonCoverHTML(x)}</div>`
     : `<div class="player-frame audio">${waveHTML()}</div>`;
-  if (x.media.type === 'speech') {
-    return `${art}<div class="player-controls"><button class="button primary large" data-portal="play-speech">Anhören</button><button class="button secondary large" data-portal="stop-speech">Stoppen</button><label class="speed-control">Tempo<select id="listen-speed"><option value="0.8">Langsamer · 0,8×</option><option value="1" selected>Normal · 1×</option></select></label></div><p class="player-note" id="audio-status" role="status">Eigener Übungstext, vorgelesen von einer Computerstimme. Wie sie klingt, hängt von Browser und Gerät ab.</p>`;
-  }
+  // Hörübungen nur mit echten Aufnahmen: ältere eigene Übungen mit Vorlesetext bleiben erhalten, werden aber nicht mehr vorgelesen
+  if (x.media.type === 'speech')
+    return `<p class="player-note is-ohne-aufnahme" role="note">${isTeacher() ? 'Zu dieser Übung fehlt eine echte Aufnahme. Ergänze im Editor ein YouTube-Video oder eine Audiodatei.' : 'Zu dieser Übung gibt es noch keine Aufnahme.'}</p>`;
   return `${art}<div class="player-controls"><button class="button primary large audio-play-button" data-portal="play-audio">Aufnahme abspielen</button><label class="speed-control">Tempo<select id="listen-speed"><option value="0.8">Langsamer · 0,8×</option><option value="1" selected>Normal · 1×</option></select></label></div><audio id="listening-audio" controls preload="none" src="${esc(x.localMedia || x.media.url)}"></audio><p class="player-note" id="audio-status" role="status">${x.localMedia ? 'Originalaufnahme · VOA Learning English' : 'Audio wird vom angegebenen Anbieter geladen.'}</p>`;
 }
 

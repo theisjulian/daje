@@ -160,7 +160,7 @@ function edFriendlyErrors(x) {
       e.push('YouTube-Link fehlt oder ist nicht erkennbar.');
     if (x.kind === 'listening' && m.type === 'audio' && !/^https:\/\//.test(m.url || ''))
       e.push('Audio-Adresse muss mit https:// beginnen.');
-    if (x.kind === 'listening' && m.type === 'speech' && !(m.text || '').trim()) e.push('Text zum Vorlesen fehlt.');
+    if (x.kind === 'listening' && m.type === 'speech') e.push('Aufnahme fehlt: YouTube-Video oder Audiodatei angeben.');
     if (!x.questions.length) e.push('Mindestens eine Aufgabe anlegen.');
     x.questions.forEach((q, i) => {
       const n = 'Aufgabe ' + (i + 1) + ': ';
@@ -650,13 +650,14 @@ function editorFormHTML(item) {
           )
         : m.type === 'speech'
           ? edField(
-              'Text, den der Browser vorliest',
-              `<textarea data-ed="speech" rows="5" maxlength="4000">${esc(m.text || '')}</textarea>`
+              'Bisheriger Hörtext (ohne Aufnahme)',
+              `<textarea data-ed="speech" rows="5" maxlength="4000">${esc(m.text || '')}</textarea>`,
+              'Hörübungen brauchen eine echte Aufnahme. Wähle oben YouTube-Video oder Audiodatei.'
             )
           : `<p class="small muted">Dieses Medium (${esc(m.type)}) lässt sich im Bereich „Alles bearbeiten (JSON)“ ändern.</p>`;
   return `${head}${open ? rights : ''}
     <section class="ed-box"><h3>Medium</h3>
-      ${edField('Art', edSel('mediaType', ['youtube', 'audio', 'speech'].includes(m.type) ? m.type : m.type, [['youtube', 'YouTube-Video'], ['audio', 'Audiodatei (Link)'], ['speech', 'Text vorlesen lassen'], ...(['youtube', 'audio', 'speech'].includes(m.type) ? [] : [[m.type, m.type]])]))}
+      ${edField('Art', edSel('mediaType', ['youtube', 'audio', 'speech'].includes(m.type) ? m.type : m.type, [['youtube', 'YouTube-Video'], ['audio', 'Audiodatei (Link)'], ...(['youtube', 'audio'].includes(m.type) ? [] : [[m.type, m.type === 'speech' ? 'Keine Aufnahme' : m.type]])]))}
       ${mediaFields}
       <details><summary>Transkript (optional)</summary>${edField('', `<textarea data-ed="transcript" rows="6" maxlength="40000">${esc(x.transcript || '')}</textarea>`, 'Dient dir zum Prüfen der Aufgaben. Lernende sehen es nur, wenn du es unten freigibst.')}
         <label class="dlg-check"><input type="checkbox" data-ed="transcriptPublic" ${TheisContent.transcriptVisible({ ...x, transcript: 'x' }) ? 'checked' : ''}><span>Lernenden als Hilfe zeigen – nur bei eigenem Material, gemeinfreien Quellen oder offener Lizenz (fremde Videos: aus)</span></label></details>
@@ -1123,9 +1124,7 @@ document.addEventListener('change', e => {
     x.media =
       t.value === 'youtube'
         ? { type: 'youtube', videoId: '' }
-        : t.value === 'audio'
-          ? { type: 'audio', url: '' }
-          : { type: 'speech', text: '' };
+        : { type: 'audio', url: '' };
     edCommit();
     return renderStudio();
   } else if (t.dataset.edQ !== undefined) {
