@@ -19474,3 +19474,7 @@ html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip
 
 /* Build 59 · Ortsmarke einer Übung bleibt einzeilig */
 #main .lesson-head .lesson-chips > .chip-plain.chip-ort { display: inline-block; padding-block: 0; line-height: 26px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Build 59 · Körbe neben einem Merkkasten: volle Breite statt halber Spalte */
+@container korb (max-width: 599px) {
+  .lesson-page .cat-koerbe { align-items: stretch; }
+}

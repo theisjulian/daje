@@ -151,6 +151,7 @@ let fehler = 0;
           await warte(900);
           const zeilen = [...document.querySelectorAll('.gc-liste .gc')].every(g => new Set([...g.querySelectorAll('button')].map(b => Math.round(b.getBoundingClientRect().top))).size === 1);
           const bar = document.querySelector('#listening-form > .checkbar'), k = bar.querySelector('[type=submit]').getBoundingClientRect(), b = bar.getBoundingClientRect();
+          contentList('grammar').filter(x => x.grammar.topic === findTask('g-daje-202-004').grammar.topic).forEach(x => (delete x.grammar.rule, delete x.grammar.ruleHelp)); // ohne Merkkasten: volle Spalte
           openListening('g-daje-202-004');
           await warte(900);
           const xs = new Set([...document.querySelectorAll('.q .is-liste')][0].querySelectorAll('.gl')).size && new Set([...document.querySelector('.q .is-liste').querySelectorAll('.gl')].map(g => Math.round(g.getBoundingClientRect().left))).size;

@@ -1261,6 +1261,7 @@ async function step(name, fn) {
 
   await step('Darstellung B27 (D26-18): iPad quer 1180×820 – Übung mittig, Leisten-Knopf innerhalb der Spalte', async () => {
     const { ctx, page } = await open({ viewport: { width: 1180, height: 820 } });
+    await page.evaluate((id => { const t = contentList('grammar').find(x => x.id === id).grammar.topic; contentList('grammar').filter(x => x.grammar.topic === t).forEach(x => (delete x.grammar.rule, delete x.grammar.ruleHelp)); }), 'g-daje-202-020'); // einspaltig, ohne Merkkasten
     await oeffne(page, 'g-daje-202-020');
     const r = await page.evaluate(() => { const q = document.querySelector('#listening-form fieldset.q').getBoundingClientRect(); const b = document.querySelector('#listening-form > .checkbar [type=submit]').getBoundingClientRect(); return { l: q.left, r: innerWidth - q.right, w: q.width, br: b.right, qr: q.right }; });
     assert.ok(Math.abs(r.l - r.r) <= 24, 'nicht mittig ' + JSON.stringify(r));
@@ -1271,7 +1272,7 @@ async function step(name, fn) {
 
   await step('Darstellung B27 (D26-20): Fokus-Modus auf dem iPhone – Leiste unten angedockt, kein Loch unter der Karte', async () => {
     const { ctx, page } = await open({ app: 'hoch', viewport: { width: 393, height: 852 } });
-    await oeffne(page, 'g-daje-202-001');
+    await oeffne(page, 'g-daje-202-043');
     await page.evaluate(() => document.querySelector('#listening-form fieldset.q').scrollIntoView({ block: 'start' }));
     await page.waitForTimeout(200);
     const r = await page.evaluate(() => { const n = document.querySelector('#listening-form > .focus-nav'); return n ? { bot: n.getBoundingClientRect().bottom, vh: innerHeight } : null; });

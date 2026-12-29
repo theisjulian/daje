@@ -688,8 +688,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => nav('vokabeln'));
     await page.click('[data-ws="open"][data-vol="2"]');
     assert.equal(await page.$('.ws-rights-note'), null, 'Lernende sehen den Rechtehinweis nicht');
-    await page.evaluate(() => grGo('it11-ripasso-pronomi'));
-    assert.match(await page.$eval('.gr-norule', e => e.textContent), /Ohne Merkkasten/);
+    // Build 57: jedes Thema hat einen Merkkasten
+    assert.deepEqual(await page.evaluate(() => grTopics().filter(t => !t.rule).map(t => t.id)), [], 'Themen ohne Merkkasten');
     await page.evaluate(() => grGo('ecco2-messa-rilievo'));
     assert.equal(await page.$('.gr-norule'), null, 'Thema mit Merkkasten ohne Hinweis');
     await page.evaluate(() => nav('quellen'));
@@ -754,7 +754,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
         });
       let r = await m();
       assert.equal(r.hidden, false, 'Leiste sichtbar');
-      assert.equal(r.pos, '5 / 19');
+      assert.equal(r.pos, '5 / 11');
       assert.ok(Math.abs(r.barBottom - r.vh) <= 1, 'Leiste an der Tastaturkante: ' + r.barBottom + '/' + r.vh);
       assert.ok(r.rel > 0.15 && r.rel < 0.45, 'Lücke bei ' + r.rel.toFixed(2));
       assert.ok(r.wide <= vp.width, 'kein waagerechtes Scrollen');
@@ -772,7 +772,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       assert.equal((await m()).part, 'g7');
       await page.locator('#ll-bar [data-ll="prev"]').tap();
       await page.waitForTimeout(150);
-      assert.equal((await m()).pos, '6 / 19');
+      assert.equal((await m()).pos, '6 / 11');
       await page.locator('#ll-bar [data-ll="done"]').tap();
       await page.waitForTimeout(200);
       assert.deepEqual(await page.evaluate(() => [document.activeElement.tagName, document.getElementById('ll-bar').hidden]), ['BODY', true]);
@@ -792,18 +792,18 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => openListening('g-daje-b1b2-069', false));
     await page.waitForTimeout(200);
     const s = () => page.$eval('#listening-form .checkbar .cb-prog-s', e => e.textContent);
-    assert.equal(await s(), '0 / 19 ausgefüllt');
+    assert.equal(await s(), '0 / 11 ausgefüllt');
     assert.equal(await page.$eval('#listening-form .checkbar', e => e.classList.contains('is-early')), true);
     await page.evaluate(() => ['g1', 'g2'].forEach(k => { const el = document.querySelector(`[data-part="${k}"]`); el.value = 'x'; el.dispatchEvent(new Event('input', { bubbles: true })); }));
     await page.waitForTimeout(100);
-    assert.equal(await s(), '2 / 19 ausgefüllt');
+    assert.equal(await s(), '2 / 11 ausgefüllt');
     const box = await page.$eval('#listening-form .checkbar', e => { const r = e.getBoundingClientRect(); return [r.bottom, innerHeight]; });
     assert.ok(box[0] <= box[1], 'Leiste im Bild');
     await page.tap('#listening-form .cb-prog');
     await page.waitForTimeout(250);
     assert.equal(await page.evaluate(() => document.activeElement.dataset.part), 'g3');
-    // Build 13 (UI13-06): Die Korrigieren-Leiste zeigt nur den Stand; die Position („Lücke 3 von 19“) allein die Lücken-Leiste
-    assert.equal(await page.$eval('#listening-form .cb-prog-t', e => e.textContent), '2 von 19 ausgefüllt');
+    // Build 13 (UI13-06): Die Korrigieren-Leiste zeigt nur den Stand; die Position („Lücke 3 von 11“) allein die Lücken-Leiste
+    assert.equal(await page.$eval('#listening-form .cb-prog-t', e => e.textContent), '2 von 11 ausgefüllt');
     await page.setViewportSize({ width: 375, height: 667 });
     await page.evaluate(() => openListening('g-ecco2-avverbi-formazione-m2', false));
     await page.waitForTimeout(200);
@@ -917,6 +917,13 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
 
   await step('Körbe iPad quer: Korbspalte rechts neben den Wörtern, mitlaufend, Wort landet sichtbar, × legt zurück (S12-10, UI12-13, L5)', async () => {
     const { ctx, page } = await fresh({ viewport: { width: 1194, height: 834 }, touch: true });
+    // mit Merkkasten (schmale Spalte): Körbe über den Wörtern, beide so breit wie die Aufgabe
+    await page.evaluate(() => openListening('g-daje-202-006', false));
+    await page.waitForTimeout(300);
+    const schmal = await page.evaluate(() => { const b = e => document.querySelector(e).getBoundingClientRect(); return b('.cat-offen').width / b('.cat-koerbe').width; });
+    assert.ok(schmal > 0.95, 'Wörter nur ' + Math.round(schmal * 100) + ' % breit');
+    // ohne Merkkasten (breite Spalte): nebeneinander
+    await page.evaluate((id => { const t = contentList('grammar').find(x => x.id === id).grammar.topic; contentList('grammar').filter(x => x.grammar.topic === t).forEach(x => (delete x.grammar.rule, delete x.grammar.ruleHelp)); }), 'g-daje-202-006');
     await page.evaluate(() => openListening('g-daje-202-006', false));
     await page.waitForTimeout(300);
     const g = await page.evaluate(() => {
@@ -1051,7 +1058,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
       const gaps = keys.slice(1).map((k, i) => Math.round(k.getBoundingClientRect().left - keys[i].getBoundingClientRect().right));
       return { long: getComputedStyle(long).display !== 'none' && long.textContent, labels: keys.map(k => k.getAttribute('aria-label')), all, gaps, kw: Math.min(...keys.map(k => k.getBoundingClientRect().width)), wide: document.documentElement.scrollWidth };
     });
-    assert.equal(r.long, 'Lücke 3 von 19');
+    assert.equal(r.long, 'Lücke 3 von 11');
     assert.deepEqual(r.labels, ['a mit Gravis', 'e mit Gravis', 'e mit Akut', 'i mit Gravis', 'o mit Gravis', 'u mit Gravis']);
     r.all.forEach(h => assert.ok(h >= 44, 'Ziel ' + h + ' px hoch'));
     r.gaps.forEach(x => assert.ok(x <= 0.5, 'tote Lücke zwischen Akzenten: ' + x));
@@ -1485,7 +1492,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.match(await page.textContent('.skill-list.schreiben'), /Il Castello scaligero di Sirmione.*Sprachmittlung · selbst geprüft: 2 von \d+ Punkten abgehakt/);
     // Frei nur für echtes freies Schreiben; Themen richtig einsortiert
     const ph = await page.evaluate(() => ['g-daje-202-112', 'g-daje-b1b2-085', 'g-daje-b1b2-151', 'g-daje-b1b2-176', 'g-daje-202-156', 'g-daje-202-047', 'g-daje-b1b2-144'].map(id => findTask(id).questions.map(grQPhase).join('')));
-    assert.deepEqual(ph, ['AB', 'AAAAA', 'AA', 'A', 'A', 'F', 'F']); // Build 27 (F26-11): 112 q2 jetzt Einzelsätze mit Lücken = Üben (B)
+    assert.deepEqual(ph, ['AB', 'AA', 'AA', 'A', 'A', 'F', 'F']); // Build 27 (F26-11): 112 q2 jetzt Einzelsätze mit Lücken = Üben (B)
     assert.equal(await page.evaluate(() => grTopics().find(t => t.id === 'it11-riferimenti').unit), 'Lehrplan · Leseverstehen');
     assert.equal(await page.evaluate(() => findTask('g-daje-b1b2-143').grammar.topic), 'it11-ripasso-pronomi');
     await ctx.close();

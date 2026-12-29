@@ -138,6 +138,7 @@ if (process.env.CASES) CASES = JSON.parse(fs.readFileSync(process.env.CASES, 'ut
 const R7_AUSNAHMEN = {
   'm-kl12-loes': 'S.1 (65 %): danach folgt eine unteilbare Zuordnung mit 10 Paaren (Aufgabe 2), die nicht mehr passt',
   'm-5': 'S.2 (69 %): danach Aufgabe 4 – Lesetext mit Wortliste und erster Tabelle bleiben zusammen (Text nie ohne Aufgabe)',
+  'm-5-merk': 'S.3 (67 %): danach Aufgabe 5 – Merkkasten und Verbtabelle bleiben zusammen (Kasten nie ohne seine Aufgabe)',
   'd-leicht-m5': 'S.2 (68 %): Lesetext mit Überschrift; geteilt bliebe er mit weniger als 3 Zeilen bzw. ohne bessere Füllung',
   // Build 38 (Prüfmatrix runde36): Zwischenüberschrift „Ferragosto“ steht nicht mehr allein am Seitenfuß (P1-4); danach folgt
   // Aufgabe 7 mit Regelkasten (zusammen ~170 mm, Kasten nie ohne seine Aufgabe)
