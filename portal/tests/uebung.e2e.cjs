@@ -683,7 +683,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.doesNotMatch(await page.$eval('.draftbar', e => e.textContent), /Audio/);
     await page.evaluate(() => nav('vokabeln'));
     await page.click('[data-ws="open"][data-vol="2"]');
-    assert.match(await page.$eval('.ws-rights-note', e => e.textContent), /Rechte offen.*eingeführten Lehrwerk.*Anfrage beim Verlag läuft/);
+    assert.match(await page.$eval('.ws-rights-note', e => e.textContent), /Rechte offen.*eingeführten Lehrwerk.*eigene Formulierungen/);
     await page.evaluate(() => setPortalAudience('learn'));
     await page.evaluate(() => nav('vokabeln'));
     await page.click('[data-ws="open"][data-vol="2"]');

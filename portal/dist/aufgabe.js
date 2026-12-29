@@ -1932,8 +1932,7 @@ function klRundeShow() {
 /* U14-13 · Für Schulleitung und Datenschutz: Tatsachen aus dem Code, Offenes als „zu klären“ (keine Rechtsauskunft).
    Build 15 (L15-12 … L15-15): Aussagen genauer (Beamer-Ansicht statt „nie“, technischer Zugriff von Betreiber und Hoster,
    Löschung „vorgesehen“), ergänzt um Auslieferung über GitHub Pages, Supabase als Hoster, freiwillige Konten Lernender und
-   Rechte der Betroffenen. Ohne Konto erreichbar (Startseite Lehrkräfte, „Mit Klasse teilen“, Rechtliches) und druckbar.
-   Ausführlich: uebergabe/DATENSCHUTZ-SCHULE.md. */
+   Rechte der Betroffenen. Ohne Konto erreichbar (Startseite Lehrkräfte, „Mit Klasse teilen“, Rechtliches) und druckbar. */
 const KL_SCHULE = [
   ['Ohne Klassensitzung', 'Üben, Arbeitsblätter, Beamer und der Link ohne Anmeldung übertragen keine Lerndaten. Lernstand und Antworten bleiben auf dem Gerät.'],
   ['Auslieferung der App', 'Die Web-App kommt über GitHub Pages (GitHub). Wer daje oder den QR-Code öffnet, überträgt dabei technisch die IP-Adresse an diesen Hoster; sie kann in dessen Server-Protokollen stehen. Ohne Konto lädt daje höchstens alle 6 Stunden redaktionelle Korrekturen von Supabase, ohne Personenbezug im Inhalt (auch dabei wird die IP-Adresse übertragen). In der iOS-App liegen die Dateien auf dem Gerät.'],

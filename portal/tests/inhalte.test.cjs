@@ -29,7 +29,7 @@ for (const x of vocab) {
   ok(s.kind === 'external', x.id + ': Quelle muss external sein');
   ok(s.rights === 'needs_review', x.id + ': Rechte offen');
   ok(s.citation.includes('eingeführten Lehrwerk') && !/Ecco|Cornelsen/.test(s.citation) && /Wortauswahl, Reihenfolge, deutsche Entsprechungen/.test(s.citation), x.id + ': Lehrwerk neutral nennen (ohne Namen, Entscheidung der Inhaberin)');
-  ok(/Erklärungen und Beispielsätze: eigene Formulierungen/.test(s.citation) && /Anfrage beim Verlag läuft/.test(s.citation), x.id + ': eigener Anteil und Anfrage');
+  ok(/Erklärungen und Beispielsätze: eigene Formulierungen/.test(s.citation) && !/Anfrage/.test(s.citation), x.id + ': eigener Anteil, nichts über laufende Anfragen');
 }
 ok(!stock.some(x => x.sources.some(s => s.kind === 'own' && /^Wortschatz .* · daje$/.test(s.citation))), 'keine „Wortschatz … · daje“-Angabe mehr');
 // Quellenseite: kein „eigene Formulierungen“ für Wortauswahl, KI-Hinweis, Hörquellen
@@ -89,9 +89,7 @@ ok(['der Betrag', 'die Summe'].every(t => tr('it-ecco3-u1-approccio', 'la cifra'
 ok(!tr('it-ecco1-u5-5a', 'lavare').some(t => /spritzen/.test(t)), 'lavare ohne „nass spritzen“');
 ok(entry('it-ecco2-u2-2a', 'confrontare').example === 'Il giudice confronta i due testimoni.', 'confrontare: Beispiel');
 
-// Entwurf der Verlagsanfrage ohne persönliche Daten
-const brief = fs.readFileSync(path.join(root, 'uebergabe/VERLAG-ANFRAGE.md'), 'utf8');
-ok(brief.includes('[Name]') && brief.includes('[E-Mail]'), 'Platzhalter in der Anfrage');
-ok(!/@[a-z0-9-]+\.[a-z]/i.test(brief) && !/julian|theisapps/i.test(brief), 'keine persönlichen Daten in der Anfrage');
+// Briefe, Rechte- und Datenschutzunterlagen liegen nur im privaten Repository, nie hier (öffentlich)
+for (const f of ['VERLAG-ANFRAGE.md', 'DATENSCHUTZ-SCHULE.md']) ok(!fs.existsSync(path.join(root, 'uebergabe', f)), f + ' gehört nicht ins öffentliche Repository');
 
 console.log('inhalte.test: ' + n + ' Prüfungen bestanden');

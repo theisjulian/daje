@@ -8,8 +8,7 @@ import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SERIES = 'Corso daje'
 BOOK_CITATION = ('Wortauswahl, Reihenfolge, deutsche Entsprechungen und Verweise auf verwandte Wörter nach dem '
-                 'eingeführten Lehrwerk (Vokabelverzeichnis); Erklärungen und Beispielsätze: eigene Formulierungen (daje). '
-                 'Anfrage beim Verlag läuft.')
+                 'eingeführten Lehrwerk (Vokabelverzeichnis); Erklärungen und Beispielsätze: eigene Formulierungen (daje).')
 ANNO = {'1': 'Primo anno', '2': 'Secondo anno', '3': 'Terzo anno'}
 # Lektionstitel je Lernjahr (eigene Themenbezeichnungen)
 UNITS = {
