@@ -613,20 +613,20 @@ function portalProgressSummary() {
   });
   const row = ([x, s]) =>
     `<div><button class="quiet" data-lesson="${esc(x.id)}" lang="${esc(x.language)}">${esc(plainRich(x.title))}</button><span>${s.lastResult.total ? `${s.lastResult.correct} / ${s.lastResult.total}` : 'abgegeben' /* Build 24 (S23-14): offene Aufgaben ohne Bewertung, statt „0 / 0“ */}${s.lastResult.assisted ? ' · mit Transkript' : ''}</span></div>`;
-  const sec = (eyebrow, one, many, note, list) =>
-    `<section class="panel glass portal-spacing"><div class="eyebrow">${eyebrow}</div><h2>${plural(list.length, one, many)} geprüft.</h2>${note ? `<p class="small muted">${note}</p>` : ''}<div class="listening-results">${list
-      .sort((a, b) => String(b[1].lastResult.at).localeCompare(String(a[1].lastResult.at)))
-      .map(row)
-      .join('')}</div></section>`;
-  const out = [];
-  if (groups.grammar.length) out.push(sec('GRAMMATIK', 'Grammatikübung', 'Grammatikübungen', '', groups.grammar));
-  if (groups.cils.length) out.push(sec('PRÜFUNGSTRAINING', 'Prüfungsübung', 'Prüfungsübungen', '', groups.cils));
-  out.push(
-    groups.listening.length
-      ? sec('HÖRVERSTEHEN', 'Hörübung', 'Hörübungen', 'Ergebnisse zeigen erkannte Antworten dieser Aufgaben. Sie messen keine GER-Stufe. Ein geöffnetes Transkript wird als Hilfestellung vermerkt.', groups.listening)
-      : '<section class="panel glass portal-spacing"><div class="eyebrow">HÖRVERSTEHEN</div><p class="small muted">Deine erste Rückmeldung wartet nach einer Hörübung auf dich.</p></section>'
-  );
-  return out.join('');
+  // Build 60: die letzten fünf Ergebnisse, alles Weitere aufklappbar je Bereich
+  const neu = (a, b) => String(b[1].lastResult.at).localeCompare(String(a[1].lastResult.at));
+  const alle = Object.values(groups).flat().sort(neu);
+  if (!alle.length) return '';
+  const mehr = (list, one, many, note = '') =>
+    list.length ? `<details class="fs-mehr"><summary>${plural(list.length, one, many)}</summary>${note ? `<p class="small muted">${note}</p>` : ''}<div class="listening-results">${list.sort(neu).map(row).join('')}</div></details>` : '';
+  const rest = alle.length > 5;
+  return `<section class="panel glass portal-spacing fs-letzte"><h2>Zuletzt geprüft</h2><div class="listening-results">${alle.slice(0, 5).map(row).join('')}</div>${
+    rest
+      ? mehr(groups.grammar, 'Grammatikübung', 'Grammatikübungen') +
+        mehr(groups.cils, 'Prüfungsübung', 'Prüfungsübungen') +
+        mehr(groups.listening, 'Hörübung', 'Hörübungen', 'Ergebnisse zeigen erkannte Antworten dieser Aufgaben. Sie messen keine GER-Stufe. Ein geöffnetes Transkript wird als Hilfestellung vermerkt.')
+      : ''
+  }</section>`;
 }
 
 /* ---------- Geübt ist geübt: Übungen zählen als Lernaktivität (Build 8) ----------

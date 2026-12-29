@@ -42,7 +42,7 @@
   "origin": "own",
   "order": 23,
   "rule": "**tutto** + **articolo** + nome; tutto cambia come il nome:\n| | singolare | plurale |\n| maschile | tutto **il** giorno | tutti **i** giorni |\n| femminile | tutta **la** sera | tutte **le** sere |\n\n_Tutti i ragazzi sono al mare. · Mangio tutta la pizza. · Tutte le mattine vado a correre._\nDa solo: _Tutti sono qui._ (alle) · _Ho capito tutto._ (alles)",
-  "ruleHelp": "**tutto** + **Artikel** + Nomen, angepasst an das Nomen: tutto il giorno, tutta la sera, tutti i giorni, tutte le sere.\nAllein: _Tutti sono qui._ (alle) · _Ho capito tutto._ (alles)"
+  "ruleHelp": "**tutto** + **Artikel** + Nomen, angepasst an das Nomen:\n| | Singular | Plural |\n| männlich | tutto **il** giorno | tutti **i** giorni |\n| weiblich | tutta **la** sera | tutte **le** sere |\nAllein: _Tutti sono qui._ (alle) · _Ho capito tutto._ (alles)"
  },
  "questions": [
   {

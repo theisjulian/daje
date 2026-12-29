@@ -961,6 +961,18 @@ window.dajeQuellen = {
      "p": "Zusammenfassung"
     },
     {
+     "id": "kaliisa2024",
+     "a": "Kaliisa, R., Misiejuk, K., López-Pernas, S., Khalil, M., & Saqr, M.",
+     "j": "2024",
+     "t": "Have Learning Analytics Dashboards Lived Up to the Hype? A Systematic Review of Impact on Students’ Achievement, Motivation, Participation and Attitude",
+     "w": "Proceedings of the 14th Learning Analytics and Knowledge Conference (LAK ’24), 295–304",
+     "u": "https://doi.org/10.1145/3636555.3636884",
+     "b": "Übersicht über Studien zu Lernstandsanzeigen: Dass sie allein die Leistung verbessern, ist nicht belegt; die meisten Studien fanden keine oder kleine Effekte.",
+     "n": "„Mein Fortschritt“ bleibt deshalb kurz und führt zu einer passenden Übung, statt nur Zahlen zu zeigen.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
      "id": "lally2010",
      "a": "Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J.",
      "j": "2010",
@@ -1037,6 +1049,18 @@ window.dajeQuellen = {
   {
    "t": "Gestaltung und Zugänglichkeit",
    "q": [
+    {
+     "id": "alpizar2020",
+     "a": "Alpizar, D., Adesope, O. O., & Wong, R. M.",
+     "j": "2020",
+     "t": "A meta-analysis of signaling principle in multimedia learning environments",
+     "w": "Educational Technology Research and Development, 68(5), 2095–2119",
+     "u": "https://doi.org/10.1007/s11423-020-09748-7",
+     "b": "Hervorhebungen, die den Blick auf das Wichtige lenken, hingen mit besseren Lernergebnissen zusammen (29 Experimente, 2726 Personen, im Mittel d = 0,38). Untersucht wurden multimediale Lernmaterialien, nicht Grammatiktabellen.",
+     "n": "Angelehnt daran sind in den Merkkästen die Endungen fett und die Formen in Tabellen geordnet.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
     {
      "id": "apple-hig",
      "a": "Apple Inc.",

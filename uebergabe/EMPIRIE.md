@@ -412,7 +412,7 @@ Priorität: **M** = muss, **S** = soll, **K** = kann. Verweis = Abschnitt dieser
 
 ## 10 · Build 49: neue Abfrageformen, Anreize, Quellenverzeichnis (29.12.2026)
 
-**Maßgebliches Verzeichnis:** `uebergabe/quellen.json` (88 Quellen, je mit Befund, Nutzung, Belastbarkeit, Prüfstand). `python3 werkzeuge/quellen-bauen.py` erzeugt daraus `portal/dist/quellen.js`; angezeigt wird es unter Hilfe → Quellen. Nur eintragen, was gebaut ist und geprüft wurde. Unbestätigte Effektstärken stehen dort nicht.
+**Maßgebliches Verzeichnis:** `uebergabe/quellen.json` (90 Quellen, je mit Befund, Nutzung, Belastbarkeit, Prüfstand). `python3 werkzeuge/quellen-bauen.py` erzeugt daraus `portal/dist/quellen.js`; angezeigt wird es unter Hilfe → Quellen. Nur eintragen, was gebaut ist und geprüft wurde. Unbestätigte Effektstärken stehen dort nicht.
 
 | Form | Grundlage | Umsetzung | Grenze |
 |---|---|---|---|
@@ -424,3 +424,13 @@ Priorität: **M** = muss, **S** = soll, **K** = kann. Verweis = Abschnitt dieser
 **Geändert, weil widerlegt:** „Bedeutung raten“ bei neuen Wörtern (Butowska 2022: Raten schadet), „Fünf Minuten an vier Tagen schlagen eine Stunde“ (gilt nur bei gleicher Gesamtzeit), Bild vor der Antwort bei Italienisch → Deutsch (van den Broek 2021).
 
 **Anreize:** Etappen zu 10 *sicheren* Wörtern (nahes Ziel, Kompetenz sichtbar), Wochenziel 3/4/5 Tage mit Luft (Sharif & Shu 2017, Silverman & Barasch 2023), Wenn-dann-Plan (Gollwitzer & Sheeran 2006, Duckworth 2011), einmal angeboten, nur auf dem Gerät. **Nicht bauen:** Punkte, Abzeichen, Ranglisten, Serien, Zufallsbelohnungen, Verlustmeldungen.
+
+## 11 · Build 60–64: Aussehen und Bedienung (29.12.2026)
+
+| Änderung | Grundlage | Grenze |
+|---|---|---|
+| „Mein Fortschritt“ halb so lang, höchstens drei Themen mit „Üben“-Knopf, Rest eingeklappt | Kaliisa u. a. 2024: Anzeigen allein verbessern die Leistung nicht nachweislich | dass der Knopf hilft, ist eine Ableitung, kein Befund |
+| Formen im deutschen Merkkasten als Tabelle mit fetten Endungen (66 Merkkästen); am Handy Personen untereinander | Alpizar u. a. 2020 (Signaling, d = 0,38) | multimediale Materialien, nicht Grammatiktabellen |
+| Startseite und Themenseite: nächster Schritt oben; Hören als Liste; „Merkkasten ansehen“ im Ergebnis | Bedienung, keine Lernstudie | nicht mit Lernenden getestet |
+
+Nicht übernommen: Segmenting (Rey u. a. 2019) – betrifft Lernvideos und Animationen, nicht unsere Übungen.

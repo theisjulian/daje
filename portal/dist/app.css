@@ -19478,3 +19478,116 @@ html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip
 @container korb (max-width: 599px) {
   .lesson-page .cat-koerbe { align-items: stretch; }
 }
+
+/* ===== Build 60 · Mein Fortschritt: kurz, der nächste Schritt zuerst ===== */
+#main .progress-layout { align-items: stretch; margin-bottom: 0; }
+#main .progress-layout .today-panel { display: flex; flex-direction: column; }
+#main .progress-layout .today-panel .session-actions { justify-content: flex-start; flex-wrap: wrap; gap: 10px; margin: auto 0 0; padding-top: 18px; }
+#main .week-panel > p { margin-bottom: 0; }
+#main .week-panel .week-bars { margin-top: 14px; }
+#main .week-panel .bar-space { height: 72px; margin: 6px 0; }
+#main .week-panel .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--hairline); }
+#main .week-panel .stat-box { padding: 0 12px; background: none; border: 0; box-shadow: none; border-radius: 0; min-width: 0; }
+#main .week-panel .stat-box:first-child { padding-left: 0; }
+#main .week-panel .stat-box + .stat-box { border-left: 1px solid var(--hairline); }
+#main .week-panel .stat-box b { font-size: 24px; line-height: 1.15; }
+#main .week-panel .stat-box span { font-size: 12.5px; line-height: 1.3; color: var(--label-2); hyphens: manual; overflow-wrap: normal; }
+#main .progress-layout ~ :is(section, .panel) { margin-top: 18px; margin-bottom: 0; }
+#main .skills > h2, #main .fs-letzte > h2, #main .chapter-progress > h2, #main .ziel-panel > h2, #main .backup-panel h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.25; }
+/* ein Balken für alle geübten Themen */
+#main .sk-teile { display: flex; gap: 4px; margin: 0 0 16px; }
+#main .sk-teile > span { flex: 1 1 max-content; padding-top: 14px; position: relative; font-size: 13px; line-height: 1.3; color: var(--label-2); min-width: 0; }
+#main .sk-teile > span::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; border-radius: 4px; background: var(--c); }
+#main .sk-teile b { color: var(--label); font-variant-numeric: tabular-nums; }
+#main .sk-teile .sk-strong { --c: var(--green); }
+#main .sk-teile .sk-mid { --c: color-mix(in srgb, var(--blue) 55%, var(--glass-solid)); }
+#main .sk-teile .sk-weak { --c: var(--orange); }
+#main .skills .skill-list { gap: 0; }
+#main .skills .skill-list li { grid-template-columns: minmax(0, 1fr) minmax(80px, 180px) auto; padding: 12px 0; border-top: 1px solid var(--hairline); }
+#main .skills .skill-list b { font-size: 16px; line-height: 1.3; }
+#main .skills .skill-list small { font-size: 13.5px; line-height: 1.4; }
+#main .skills .skill-bar { height: 6px; }
+#main .skills .skill-list .skill-bar i { background: var(--blue); }
+#main .skills .skill-list.strong .skill-bar i { background: var(--green); }
+#main .skills .skill-list .button { min-height: 44px; padding: 0 18px; }
+#main .skills .sk-fuss { margin: 14px 0 0; }
+@media (max-width: 559px) {
+  #main .skills .skill-list li:not(.skill-list.schreiben li) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+  #main .skills .skill-list .skill-bar { grid-column: 1; grid-row: 2; }
+  #main .skills .skill-list:not(.schreiben) .button { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* aufklappbarer Rest: eine Zeile mit Pfeil, überall gleich */
+#main .fs-mehr { border-top: 1px solid var(--hairline); }
+#main .fs-mehr > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; font-weight: 600; color: var(--blue); list-style: none; }
+#main .fs-mehr > summary::-webkit-details-marker { display: none; }
+#main .fs-mehr > summary::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .18s; }
+#main .fs-mehr[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+#main .fs-mehr h3 { margin: 10px 0 4px; }
+#main .fs-letzte .listening-results > div { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding: 0; min-height: 46px; border-bottom: 0; border-top: 1px solid var(--hairline); }
+#main .fs-letzte .listening-results .quiet { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 6px 0; text-align: left; color: var(--label); font-size: 15.5px; line-height: 1.3; }
+#main .fs-letzte .listening-results span { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--label-2); }
+#main .cp-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; }
+#main .cp-legende span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--tr-sun); }
+#main .cp-legende .lg-hell::before { opacity: .45; }
+#main .ziel-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+#main .ziel-wahl .goal-picker { margin: 0; min-height: 52px; }
+#main .backup-panel { align-items: center; }
+#main .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#main .backup-actions .button { padding: 0 10px; }
+#main .backup-actions .quiet { min-height: 44px; }
+#main .today-panel .progress-track { margin: 0; align-self: stretch; width: 100%; max-width: none; flex: none; }
+
+/* ===== Build 61 · Startseite: Hauptaktion, dann der nächste Schritt in der Grammatik, dann alles Weitere ===== */
+@media (max-width: 599px) {
+  #main .plan { gap: 12px; padding: 16px; }
+  #main .plan-wahl { grid-template-columns: 1fr 1fr; }
+  #main .plan-wahl .chip { min-height: 48px; padding: 6px 10px; font-size: 14.5px; line-height: 1.25; border-radius: 14px; }
+}
+
+/* ===== Build 62 · Hören: eine Zeile je Übung, alle auf einen Blick ===== */
+#main .lcard.is-zeile { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 12px; min-width: 0; }
+#main .lcard.is-zeile .lcard-media { position: relative; grid-row: 1; width: 72px; height: 72px; aspect-ratio: 1; min-height: 0; border-radius: 16px; overflow: hidden; }
+#main .lcard.is-zeile .lcard-media > :not(.lcard-play):not(img) { opacity: 1; }
+#main .lcard.is-zeile .lcard-media :is(.lcard-chips, .lcard-kind) { display: none; }
+#main .lcard.is-zeile .lcard-play { inset: 0; margin: auto; width: 36px; height: 36px; font-size: 16px; }
+#main .lcard.is-zeile .lcard-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 0; min-width: 0; }
+#main .lcard.is-zeile h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: 17px; line-height: 1.28; min-width: 0; }
+#main .lcard.is-zeile h3 button { min-height: 0; padding: 0; text-align: left; font: inherit; }
+#main .lcard.is-zeile .lcard-meta { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: 13.5px; }
+#main .lcard.is-zeile .lcard-meta .flag { flex-basis: auto; }
+#main .lcard.is-zeile :is(.lcard-progress, .lcard-state) { grid-column: 1; margin: 0; }
+#main .lcard.is-zeile .lcard-foot { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; }
+#main .lcard.is-zeile .lcard-foot .button.primary { display: none; }
+#main .lcard.is-zeile .hcover > * { display: none; }
+#main .lcard.is-zeile .lcard-meta .flag { white-space: normal; overflow: visible; text-overflow: clip; max-width: none; }
+/* ganze Zeile antippbar; „Merken“ als Lesezeichen wie in der Übung */
+#main .lcard.is-zeile { position: relative; }
+#main .lcard.is-zeile h3 button::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+#main .lcard.is-zeile .lcard-foot { position: relative; z-index: 1; }
+#main .lcard.is-zeile .save-content { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; overflow: hidden; font-size: 0; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--label-2); }
+#main .lcard.is-zeile .save-content::before { content: ''; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--lz) center / contain no-repeat; mask: var(--lz) center / contain no-repeat; --lz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M6.5 4h11v16l-5.5-4-5.5 4z'/%3E%3C/svg%3E"); }
+#main .lcard.is-zeile .save-content.saved { color: var(--blue); }
+#main .lcard.is-zeile .save-content.saved::before { --lz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'%3E%3Cpath d='M6.5 4h11v16l-5.5-4-5.5 4z'/%3E%3C/svg%3E"); }
+
+/* ===== Build 63 · Themenseite: nächster Schritt oben, Formentabellen ruhig und gut lesbar ===== */
+#main .gr-page .gr-los { margin-top: 14px; justify-self: start; }
+@media (max-width: 599px) { #main .gr-page .gr-los { width: 100%; } }
+@media (max-width: 599px) {
+  #main .rule-card.is-page { padding-left: 16px; padding-right: 16px; }
+  .rule-card .rule-body .rule-table:not(.rt-long) { width: 100%; }
+  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) { font-size: 13.5px; letter-spacing: -0.015em; }
+  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) :is(td, th) { padding: 9px 6px 9px 0; }
+  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) td:first-child { white-space: normal; max-width: 66px; }
+  /* reicht es auf sehr schmalen Geräten nicht, bleibt die Personenspalte beim Wischen stehen */
+  .rule-card .rule-table.rt-eng:is(.rt-c4, .rt-c5) td:first-child { position: sticky; left: 0; background: var(--glass-solid); }
+}
+
+/* ===== Build 64 · Klassifizieren am Handy: fünf oder sechs kurze Körbe (io, tu, lui / lei …) zu dritt in einer Reihe ===== */
+@media (max-width: 499px) {
+  :root[data-skin] .lesson-page .cat-row.sind-kurz:not(.is-jetzt):not(.cat-koerbe .cat-row) > .cat-opts:has(> .cat-opt:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#main .result-banner .retry-row .rb-merk { justify-self: center; align-self: center; text-align: center; margin-inline: auto; }
+@media (max-width: 599px) {
+  .rule-card .rule-body .rule-table.rt-eng.rt-c5:not(.rt-long) { font-size: 13px; }
+  .rule-card .rule-body .rule-table.rt-eng.rt-c5:not(.rt-long) :is(td, th) { padding-right: 4px; }
+}

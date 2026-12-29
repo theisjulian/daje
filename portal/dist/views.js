@@ -120,7 +120,8 @@ function lessonCard(x) {
       : st.answered
         ? `${st.answered} von ${x.questions.length} beantwortet`
         : 'Noch nicht bearbeitet';
-  return `<article class="lcard">
+  // Build 62: Lernende sehen Hörübungen als ruhige Zeilen (alle auf einen Blick), Lehrkräfte weiter als Karten mit Material
+  return `<article class="lcard${teacher ? '' : ' is-zeile'}">
     <button class="lcard-media" data-lesson="${esc(x.id)}" data-cover tabindex="-1" aria-hidden="true">
       ${lessonCoverHTML(x)}
       <span class="lcard-chips">${einSprache() ? '' : `<span class="chip-solid">${esc(portalLang(x.language))}</span>`}${levelPill(x.level)}</span>
@@ -128,8 +129,8 @@ function lessonCard(x) {
       ${x.media?.type === 'link' ? '<span class="lcard-play is-extern" aria-hidden="true">↗</span>' : '<span class="lcard-play" aria-hidden="true"></span>'}
     </button>
     <div class="lcard-body">
-      <div class="lcard-meta"><span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? `<span class="flag flag-unchecked">${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft' : 'Noch nicht am Audio geprüft'}</span>` : ''}</div>
-      <h3 ${hasPhotoCover(x) ? '' : 'class="sr-only"'} lang="${esc(x.language)}"><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
+      <div class="lcard-meta">${teacher ? '' : levelPill(x.level)}<span>${plural(x.questions.length, 'Aufgabe', 'Aufgaben')}</span>${!teacher && x.media?.type === 'link' ? '<span class="sr-only">Weblink</span>' : ''}${working ? workingFlagsHTML(x) : !teacher && isUncheckedLesson(x) ? `<span class="flag flag-unchecked">${x.kind === 'grammar' ? 'Noch nicht fachlich geprüft' : 'Noch nicht am Audio geprüft'}</span>` : ''}</div>
+      <h3 ${!teacher || hasPhotoCover(x) ? '' : 'class="sr-only"'} lang="${esc(x.language)}"><button data-lesson="${esc(x.id)}">${esc(x.title)}</button></h3>
       ${teacher ? `<p>${esc(visibleText(x.description))}</p>` : '' /* Build 37 (D36-12): Lernende – Karte mit wenig Text, die Beschreibung steht in der Übung */}
       ${teacher || !(st.done || st.answered) ? '' : `<div class="lcard-progress" aria-hidden="true"><i style="width:${st.percent}%"></i></div>`}
       ${teacher || st.done || st.answered ? `<div class="lcard-state">${esc(state)}</div>` : ''}
@@ -640,15 +641,15 @@ function learnerHome(list, p) {
       }
     </section>
     ${weiterHTML(resume || main)}
+    ${!fresh && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${!fresh && lang === 'it' ? etappenHTML() + planHTML() : ''}
     ${fresh && lang === 'it' && !jgGewaehlt() ? jgWahlHTML() : ''}
     ${lang === 'it' && typeof abiNiveau === 'function' && !abiNiveau() && typeof klassenLernjahr === 'function' && klassenLernjahr() >= 5 ? niveauWahlHTML() : ''}
     ${searchField('Thema, Lektion oder Wort suchen')}
     ${abiturKarteHTML(lang)}
-    ${reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${sectionHead('', 'Was möchtest du üben?')}
     ${areaTiles(false)}
-    ${!reviewUp && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
+    ${fresh && (gram.length || gg) ? sectionHead('', 'Als Nächstes in der Grammatik', 'grammatik', 'Alle Themen') + gramGrid() : ''}
     ${more.length && !(lang === 'it' && lj >= 5) ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
@@ -1786,7 +1787,7 @@ function questionHTML(x, q, index, state) {
     field = (q.type === 'categorize' ? seededOrder(q.items, q.id) : q.items)
       .map(it => {
         const val = ownPart(parts, it.id) ? parts[it.id] : '';
-        return `<div class="cat-row${mark(val === it.category)}" data-cat-item="${esc(it.id)}"><span class="cat-text" lang="${x.language}">${rich(it.text)}</span><span class="cat-opts">${q.categories
+        return `<div class="cat-row${q.categories.length > 4 && q.categories.every(k => String(k.label).length <= 10) ? ' sind-kurz' : ''}${mark(val === it.category)}" data-cat-item="${esc(it.id)}"><span class="cat-text" lang="${x.language}">${rich(it.text)}</span><span class="cat-opts">${q.categories
           .map(c => `<label class="cat-opt"><input type="radio" name="${q.id}-${it.id}" value="${c.id}" data-listen-part="${q.id}" data-part="${it.id}" ${val === c.id ? 'checked' : ''}><span>${esc(c.label)}</span></label>`)
           .join('')}</span></div>`;
       })
@@ -1904,7 +1905,28 @@ function ruleLangPref() {
   } catch {}
   return 'it';
 }
+/* Build 63: Breite Formentabellen (io | tu | lui …, il | lo | l’ …) stehen am Handy untereinander, wie im Heft;
+   vorher war die Hälfte der Formen rechts abgeschnitten. Nur für die Anzeige, der gespeicherte Text bleibt gleich. */
+function ruleHoch(text) {
+  if (window.innerWidth >= 600) return text;
+  return String(text || '').replace(/(?:^[ \t]*\|.*(?:\n|$))+/gm, t => {
+    const rows = t.trim().split('\n').map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+    const n = rows[0].length;
+    const z = x => x.map(r => '| ' + r.join(' | ') + ' |').join('\n');
+    // Doppelspalten (100 | cento | 1.000 | mille; chi? | wer? | dove? | wo?) werden eine Liste
+    if (n === 4 && rows.every(r => /^[\d.]+$/.test(plainRich(r[0]).trim()) || /\?$/.test(plainRich(r[0]).trim())))
+      return z([...rows.map(r => r.slice(0, 2)), ...rows.map(r => r.slice(2)).filter(r => r[0])].sort((a, b) => (/^\d/.test(a[0]) ? Number(a[0].replace(/\./g, '')) - Number(b[0].replace(/\./g, '')) : 0))) + '\n';
+    if (n < 6 || n <= rows.length || rows.some(r => r.length !== n || r.every(c => /^:?-+:?$/.test(c)))) return t;
+    const hoch = rows[0].map((_, i) => rows.map(r => r[i]));
+    // mehr als fünf Spalten (Person + 5 Verben): in zwei Tabellen, jede mit der Personenspalte
+    const m = Math.ceil((hoch[0].length - 1) / 2);
+    const teile = hoch[0].length > 5 && hoch.flat().some(c => plainRich(c).trim().length > 6) ? [hoch.map(r => r.slice(0, m + 1)), hoch.map(r => [r[0], ...r.slice(m + 1)])] : [hoch];
+    return teile.map(z).join('\n\n') + '\n';
+  });
+}
 function ruleBodyHTML(rule, ruleHelp, lang) {
+  rule = ruleHoch(rule);
+  if (ruleHelp) ruleHelp = ruleHoch(ruleHelp);
   const de = ruleLangPref() === 'de';
   return ruleHelp
     ? `<div class="rule-langs" role="group" aria-label="Sprache des Merkkastens"><button type="button" class="chip" data-rule-lang="it" aria-pressed="${!de}">Italiano</button><button type="button" class="chip" data-rule-lang="de" aria-pressed="${de}">Deutsch</button></div><div class="rule-body" data-rule-body="it" lang="${lang}"${de ? ' hidden' : ''}>${ruleHTML(rule, lang)}</div><div class="rule-body" data-rule-body="de" lang="de"${de ? '' : ' hidden'}>${ruleHTML(ruleHelp, lang)}</div>`
@@ -2174,7 +2196,9 @@ function resultBanner(x, state) {
     return `<section class="result-banner" role="status"><div class="result-score is-abgegeben"><b aria-hidden="true">✓</b><span class="sr-only">abgegeben</span></div><div><h2>Gespeichert.</h2><p>Offene Aufgaben bewertet daje nicht automatisch. Vergleiche deine Antworten mit den möglichen Lösungen und den Prüfpunkten.</p>${leerHTML(x, state)}${(b => (b ? `<p class="retry-row">${b}</p>` : ''))(weiterKnopf(x, nx))}</div></section>`;
   const gram = x.kind === 'grammar';
   // Build 12 (S12-03): „Schau dir den Merkkasten an“ nur, wenn es zu dieser Übung einen Merkkasten gibt
-  const merk = gram ? (x.grammar && grammarRuleOf(x) ? 'Schau dir den Merkkasten noch einmal an. ' : '') : 'Hör noch einmal hin. ';
+  // Build 64: bei Grammatik statt des Satzes ein Knopf, der ihn gleich öffnet
+  const merk = gram ? '' : 'Hör noch einmal hin. ';
+  const merkKnopf = gram && r.correct < r.total / 2 && x.grammar && grammarRuleOf(x) ? '<button type="button" class="quiet rb-merk" data-rule-jump>Merkkasten ansehen</button>' : '';
   const perfect = r.correct === r.total;
   const open = solutionOpen(state);
   // Erstes Prüfen (Lernende): erst selbst verbessern, die Lösung liegt unter der Aufgabe (LP-5)
@@ -2190,7 +2214,7 @@ function resultBanner(x, state) {
   const falsch = perfect || x.questions.length < 2 ? [] : falscheAufgaben(x, state);
   const wo = falsch.length && falsch.length <= 6 ? `<p class="rb-falsch"><span>Noch nicht richtig: Aufgabe</span> <b>${falsch.map(i => i + 1).join(', ')}</b></p>` : '';
   // Eine Hauptaktion: bei Fehlern „Fehler wiederholen“, sonst „Nächste Übung“ (UI8-04)
-  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2>${r.assisted || text ? `<p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>` : ''}${wo}${leerHTML(x, state)}${!perfect || weiter ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${weiter}</p>` : ''}</div></section>`;
+  return `<section class="result-banner${perfect ? ' is-perfect' : ''}" role="status"><div class="result-score" style="--p:${Math.round((100 * r.correct) / r.total)}"><b>${r.correct}</b><span>von ${r.total}</span></div><div><h2>${ergebnisLob(r.correct, r.total)}</h2>${r.assisted || text ? `<p>${r.assisted ? 'Du hast das Transkript als Hilfe geöffnet. ' : ''}${text}</p>` : ''}${wo}${leerHTML(x, state)}${!perfect || weiter ? `<p class="retry-row">${!perfect ? '<button type="button" class="button primary" data-portal="retry-wrong">Fehler wiederholen</button>' : ''}${weiter}${merkKnopf}</p>` : ''}</div></section>`;
 }
 
 /* „Fehler wiederholen“: falsche Antworten (bei Lückentexten usw. nur die falschen Lücken) leeren,
@@ -2420,7 +2444,8 @@ function ruleHTML(text, lang) {
         // Spaltenname: Beim Stapeln steht er als kleines Etikett über jeder Zelle (data-label).
         const plain = c => plainRich(c).trim();
         const cols = Math.max(...rows.map(r => r.length));
-        const long = rows.some(r => r.some(c => plain(c).length > 24));
+        // Build 63: drei knappe Spalten (Schreibung | Aussprache | Beispiele) bleiben eine Tabelle
+        const long = rows.some(r => r.some(c => plain(c).length > (cols === 3 && rows.length > 5 && rows.every(z => z.map(plain).join('').length <= 48) ? 28 : 24)));
         const key = rows.every(r => plain(r[0]).length <= 18);
         const boldHead = !head && cols <= 4 && body.length > 2 && rows[0].every(c => /^\*\*[^*]+\*\*$/.test(c.trim()));
         // Build 10 (R10-10): Auch eine erste Zeile ohne Fettdruck ist Spaltenname, wenn sie nur aus kurzen Wörtern besteht
@@ -2431,7 +2456,8 @@ function ruleHTML(text, lang) {
           !head && !boldHead && cols <= 4 && body.length > 2 && rows[0].length === cols &&
           rows[0].every(c => !/[*_]/.test(c) && plain(c).length <= 20) && rows[0].some(c => HEADWORD.test(plain(c)));
         const labels = head || boldHead || wordHead ? rows[0].map(plain) : null;
-        const cls = ['rule-table', 'rt-c' + Math.min(cols, 5), long ? 'rt-long' : '', key ? 'rt-key' : '', cols === 2 && !key ? 'rt-pair' : '', labels ? 'rt-labelled' : ''].filter(Boolean).join(' ');
+        const breit = rows[0].map((_, i) => Math.max(...rows.map(r => plain(r[i] || '').length))).reduce((x, y) => x + y, 0) > 34; // Handy: enger setzen
+        const cls = ['rule-table', breit ? 'rt-eng' : '', 'rt-c' + Math.min(cols, 5), long ? 'rt-long' : '', key ? 'rt-key' : '', cols === 2 && !key ? 'rt-pair' : '', labels ? 'rt-labelled' : ''].filter(Boolean).join(' ');
         // Build 27 (F26-08): Kopfzellen für Bildschirmleser, ohne das Aussehen zu ändern (die Merkkasten-Gestaltung hängt
         // an <td>: Stapeln, Etiketten, Spalten). Ist die erste Zeile Spaltenname (fett, typische Namen oder leere Ecke
         // „| | io | tu |“), steht sie zusätzlich als unsichtbarer <thead> mit <th scope="col"> da; die sichtbare Zeile ist für

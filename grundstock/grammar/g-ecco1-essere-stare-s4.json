@@ -42,7 +42,7 @@
   "origin": "own",
   "order": 34,
   "rule": "**essere** è irregolare:\n| io | tu | lui / lei | noi | voi | loro |\n| sono | sei | è | siamo | siete | sono |\n\n**stare** serve per dire come va: _Come stai? – Sto bene / male._\n| io | tu | lui / lei | noi | voi | loro |\n| sto | stai | sta | stiamo | state | stanno |\n\n- _Sono di Torino._ (da dove?) · _Sono Luca._ (nome) · _È bello._ (com’è?)\n- _Come sta Anna? – Sta bene._ (come va?)",
-  "ruleHelp": "**essere** (sein) ist unregelmäßig. **stare** benutzt man für das Befinden: _Come stai? – Sto bene / male._\n- essere: Herkunft (_Sono di Torino._), Name (_Sono Luca._), Eigenschaft (_È bello._)\n- stare: Befinden (_Come sta Anna? – Sta bene._)"
+  "ruleHelp": "**essere** (sein) ist unregelmäßig. **stare** benutzt man für das Befinden: _Come stai? – Sto bene / male._\n- essere: Herkunft (_Sono di Torino._), Name (_Sono Luca._), Eigenschaft (_È bello._)\n| io | tu | lui / lei | noi | voi | loro |\n| sono | sei | è | siamo | siete | sono |\n- stare: Befinden (_Come sta Anna? – Sta bene._)\n| io | tu | lui / lei | noi | voi | loro |\n| sto | stai | sta | stiamo | state | stanno |"
  },
  "questions": [
   {

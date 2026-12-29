@@ -1355,6 +1355,36 @@
    "belastbarkeit": "mittel",
    "pruefstand": "Zusammenfassung",
    "geprueft_an": "https://pubmed.ncbi.nlm.nih.gov/27014156/"
+  },
+  {
+   "id": "kaliisa2024",
+   "gruppe": "Motivation und Wohlbefinden",
+   "autoren": "Kaliisa, R., Misiejuk, K., López-Pernas, S., Khalil, M., & Saqr, M.",
+   "jahr": 2024,
+   "titel": "Have Learning Analytics Dashboards Lived Up to the Hype? A Systematic Review of Impact on Students’ Achievement, Motivation, Participation and Attitude",
+   "quelle": "Proceedings of the 14th Learning Analytics and Knowledge Conference (LAK ’24), 295–304",
+   "doi": "10.1145/3636555.3636884",
+   "url": "https://doi.org/10.1145/3636555.3636884",
+   "befund": "Übersicht über Studien zu Lernstandsanzeigen: Dass sie allein die Leistung verbessern, ist nicht belegt; die meisten Studien fanden keine oder kleine Effekte.",
+   "nutzung": "„Mein Fortschritt“ bleibt deshalb kurz und führt zu einer passenden Übung, statt nur Zahlen zu zeigen.",
+   "belastbarkeit": "mittel",
+   "pruefstand": "Zusammenfassung",
+   "geprueft_an": "https://api.crossref.org/works/10.1145/3636555.3636884"
+  },
+  {
+   "id": "alpizar2020",
+   "gruppe": "Gestaltung und Zugänglichkeit",
+   "autoren": "Alpizar, D., Adesope, O. O., & Wong, R. M.",
+   "jahr": 2020,
+   "titel": "A meta-analysis of signaling principle in multimedia learning environments",
+   "quelle": "Educational Technology Research and Development, 68(5), 2095–2119",
+   "doi": "10.1007/s11423-020-09748-7",
+   "url": "https://doi.org/10.1007/s11423-020-09748-7",
+   "befund": "Hervorhebungen, die den Blick auf das Wichtige lenken, hingen mit besseren Lernergebnissen zusammen (29 Experimente, 2726 Personen, im Mittel d = 0,38). Untersucht wurden multimediale Lernmaterialien, nicht Grammatiktabellen.",
+   "nutzung": "Angelehnt daran sind in den Merkkästen die Endungen fett und die Formen in Tabellen geordnet.",
+   "belastbarkeit": "mittel",
+   "pruefstand": "Zusammenfassung",
+   "geprueft_an": "https://eric.ed.gov/?id=EJ1269127"
   }
  ]
 }

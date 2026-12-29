@@ -972,22 +972,24 @@ function schreibenHTML(list) {
 function skillsHTML() {
   const d = skillsData();
   const geschrieben = schreibenData();
-  const row = g => `<li><span><b lang="it">${esc(g.t.title)}</b><small>${g.t.band >= 5 ? 'Klasse ' + (g.t.band + 7) + ' · ' : ''}${g.n} von ${g.total} Übungen geprüft · ${g.pc}&nbsp;% richtig${g.pc >= 80 && !g.settled ? ' · in ein paar Tagen wiederholen' : ''}</small></span><div class="skill-bar" aria-hidden="true"><i style="width:${g.pc}%"></i></div><button class="button secondary" data-lesson="${esc(g.next.id)}">Üben</button></li>`;
+  const row = g => `<li><span><b lang="it">${esc(g.t.title)}</b><small>${g.t.band >= 5 ? 'Klasse ' + (g.t.band + 7) + ' · ' : ''}${g.n} von ${g.total} Übungen · ${g.pc}&nbsp;% richtig${g.pc >= 80 && !g.settled ? ' · in ein paar Tagen wiederholen' : ''}</small></span><div class="skill-bar" aria-hidden="true"><i style="width:${g.pc}%"></i></div><button class="button secondary" data-lesson="${esc(g.next.id)}">Üben</button></li>`;
   const empty = !d.gram.length && !d.lcount && !d.verbs.length && !geschrieben.length;
   // Build 27 (D26-13, „Stopp“): Leerzustand wie Merkliste/Verlauf – Titel, ein Satz, ein Knopf. Konto-Hinweis und
   // „keine Note“ erst, wenn es Ergebnisse gibt (Konto steht außerdem in den Einstellungen).
   if (empty)
     return `<section class="panel glass skills is-leer"><div class="eyebrow">STÄRKEN UND SCHWÄCHEN</div><h2>Dein Überblick wächst mit jeder Übung.</h2><p class="muted">Löse und prüfe eine Übung, dann siehst du hier, was sitzt.</p><button class="button primary" data-nav="grammatik">Erste Übung</button></section>`;
-  return `<section class="panel glass skills"><div class="eyebrow">STÄRKEN UND SCHWÄCHEN</div><h2>${empty ? 'Dein Überblick wächst mit jeder Übung.' : 'Das kannst du schon, hier lohnt sich Üben.'}</h2>
-    ${typeof ACC !== 'undefined' && ACC.user ? '<p class="small muted">Gespeichert in deinem Konto, auf allen Geräten gleich.</p>' : '<p class="small muted">Gespeichert auf diesem Gerät. Mit einem Konto (optional) auf allen Geräten: <button class="quiet" data-acc-open>Anmelden</button></p>'}
-    ${empty ? '<p class="muted">Löse ein paar Grammatik- oder Hörübungen und prüfe sie. Danach siehst du hier, was schon sitzt und was du wiederholen solltest.</p>' : ''}
-    ${d.weak.length ? `<h3>Noch üben</h3><ul class="skill-list weak">${d.weak.slice(0, 6).map(row).join('')}</ul>` : ''}
-    ${d.middle.length ? `<h3>Auf gutem Weg</h3><ul class="skill-list mid">${d.middle.slice(0, 6).map(row).join('')}</ul>` : ''}
-    ${d.strong.length ? `<h3>Sitzt schon</h3><ul class="skill-list strong">${d.strong.slice(0, 8).map(row).join('')}</ul>` : ''}
+  // Build 60: Überblick als ein Balken, darunter höchstens drei Themen, bei denen sich Üben lohnt; der Rest steht unter „Alle Themen“
+  const lohnt = [...d.weak, ...d.middle].slice(0, 3);
+  const teil = (n, k, t) => (n ? `<span class="sk-${k}" style="flex-grow:${n}"><b>${n}</b> ${t}</span>` : '');
+  const gruppe = (t, k, l) => (l.length ? `<h3>${t}</h3><ul class="skill-list ${k}">${l.map(row).join('')}</ul>` : '');
+  return `<section class="panel glass skills"><h2>Hier lohnt sich Üben</h2>
+    ${d.gram.length ? `<div class="sk-teile">${teil(d.strong.length, 'strong', 'sitzt schon')}${teil(d.middle.length, 'mid', 'auf gutem Weg')}${teil(d.weak.length, 'weak', 'noch üben')}</div>` : ''}
+    ${lohnt.length ? `<ul class="skill-list lohnt">${lohnt.map(row).join('')}</ul>` : d.gram.length ? '<p class="muted">Alle Themen, die du geübt hast, sitzen.</p>' : ''}
+    ${d.gram.length > lohnt.length ? `<details class="fs-mehr"><summary>${d.gram.length === 1 ? 'Dein Thema' : `Alle ${d.gram.length} Themen`}</summary>${gruppe('Noch üben', 'weak', d.weak)}${gruppe('Auf gutem Weg', 'mid', d.middle)}${gruppe('Sitzt schon', 'strong', d.strong)}</details>` : ''}
     ${schreibenHTML(geschrieben)}
     ${d.lcount ? `<h3>Hörverstehen</h3><p>${plural(d.lcount, 'Hörübung', 'Hörübungen')} geprüft · im Schnitt ${d.lpc}&nbsp;% richtig erkannt.</p>` : ''}
     ${d.verbs.length ? `<h3>Verben, die noch haken</h3><p lang="it">${d.verbs.map(esc).join(', ')}</p><button class="button secondary" data-nav="verben">Verben üben</button>` : ''}
-    <p class="small muted">Grundlage sind deine letzten Ergebnisse, keine Note.</p>
+    <p class="small muted sk-fuss">Grundlage sind deine letzten Ergebnisse, keine Note. ${typeof ACC !== 'undefined' && ACC.user ? 'Gespeichert in deinem Konto, auf allen Geräten gleich.' : 'Gespeichert auf diesem Gerät. Mit einem Konto (optional) auf allen Geräten: <button class="quiet" data-acc-open>Anmelden</button>'}</p>
   </section>`;
 }
 {
@@ -996,7 +998,10 @@ function skillsHTML() {
     const r = baseProgress.apply(this, arguments);
     const main = $('main');
     const anchor = main.querySelector('.progress-layout');
-    if (anchor) anchor.insertAdjacentHTML('beforebegin', skillsHTML());
+    if (anchor) {
+      const h = skillsHTML(); // ohne Ergebnis zuerst der Leerzustand, sonst Heute und Woche vor den Themen
+      anchor.insertAdjacentHTML(/is-leer/.test(h.slice(0, 60)) ? 'beforebegin' : 'afterend', h);
+    }
     else main.querySelector('.page, div')?.insertAdjacentHTML('beforeend', skillsHTML());
     // Build 37 (D36-11): Ganz ohne Ergebnis (keine Übung, kein Wort, kein Tag) keine Nullen-Übersicht – nur Leerzustand und
     // Tagesziel, auf jedem Gerät gleich. Wochenbalken, Kacheln und „Was ist als Nächstes dran?“ kommen mit dem ersten Ergebnis.
@@ -1010,7 +1015,8 @@ function skillsHTML() {
       anchor.classList.add('is-leer');
       anchor.querySelector('.week-panel')?.remove();
       main.querySelector('.stat-grid')?.remove();
-      main.querySelector('[data-action="due"]')?.closest('section.panel')?.remove();
+      main.querySelector('.chapter-progress')?.remove();
+      main.querySelector('.fs-letzte')?.remove();
     }
     return r;
   };

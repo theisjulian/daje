@@ -316,7 +316,7 @@ function grTopicPage() {
   const formen = /-formen$/.test(t.id) ? '<p class="gr-formen" role="note"><b>Formen-Training.</b> <span>Hier übst du Formen ohne Text. Gezielter geht das im Verbtrainer.</span> <button class="quiet" data-nav="verben">Zum Verbtrainer</button></p>' : '';
   $('main').innerHTML = `<div class="page gr-page">
     <button class="quiet back-link" data-gr-home>Grammatik</button>
-    <header class="page-head"><div class="gr-ez"><div class="eyebrow">${esc(grEyebrow(t, tw))}</div>${t.section ? `<span class="chip-plain" lang="it">${esc(t.section)}</span>` : ''}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${lpBezugHTML(t)}</header>
+    <header class="page-head"><div class="gr-ez"><div class="eyebrow">${esc(grEyebrow(t, tw))}</div>${t.section ? `<span class="chip-plain" lang="it">${esc(t.section)}</span>` : ''}</div><h1 lang="${esc(t.lang || 'it')}">${esc(t.title)}</h1>${grTopicEA(t) ? `<p class="gr-ea-zeile">${grEAchip()} <span>Prüfungsstoff nur auf erhöhtem Niveau.</span></p>` : ''}${lpBezugHTML(t)}${grLos(t, kern, teacher)}</header>
     ${twinSeg}
     ${t.rule ? `<section class="rule-card is-page"><div class="eyebrow">Merkkasten</div>${ruleBodyHTML(t.rule, t.ruleHelp, t.lang)}</section>` : '<p class="gr-norule" role="note"><b>Ohne Merkkasten.</b> <span>Hier wendest du an, was du schon kennst. Die Regeln stehen bei den einzelnen Grammatikthemen.</span></p>'}
     ${teacher ? '<p class="small muted gr-teach-hint">Übung antippen zum Ansehen. „Mit Klasse teilen“ und „Beamer-Ansicht“ stehen in der geöffneten Übung.</p>' : ''}
@@ -327,6 +327,14 @@ function grTopicPage() {
   </div>`;
 }
 
+/* Build 63: Der nächste Schritt steht oben auf der Themenseite – ohne am Merkkasten vorbeizuscrollen. */
+function grLos(t, kern, teacher) {
+  if (teacher || !kern.length) return '';
+  const n = kern.findIndex(x => !lessonStatus(x).done);
+  if (n < 0) return '';
+  const an = lessonStatus(kern[n]).answered;
+  return `<button class="button primary gr-los" data-lesson="${esc(kern[n].id)}">${an ? 'Übung fortsetzen' : n ? 'Nächste Übung' : 'Erste Übung starten'}</button>`;
+}
 function grammarPage() {
   if (GR_STATE.topic && GR_STATE.topic !== LP_ID) grTopicPage();
   else grOverview();
