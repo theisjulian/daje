@@ -516,7 +516,7 @@ function renderStudio() {
       <div class="ed-new-row"><span class="ed-new-label">Mit KI erstellen</span>
         <button class="button primary" data-gk-open aria-expanded="${gkOpen}">Grammatik</button>
         <button class="button primary" data-vk-open aria-expanded="${vkOpen}">Wortliste</button>
-        <button class="button primary" data-ki-open aria-expanded="${kiOpen}">Hörübung</button>
+        <button class="button primary" data-ki-open aria-expanded="${kiOpen}">Aufgaben zu einer Aufnahme</button>
       </div>
       <div class="ed-new-row"><span class="ed-new-label">Leer beginnen</span>
         <button class="button secondary" data-ed-new="grammar">Grammatikübung</button>
@@ -528,9 +528,9 @@ function renderStudio() {
     ${kiOpen ? kiPanelHTML() : ''}
     ${vkOpen ? vkPanelHTML() : ''}
     ${gkOpen ? gkPanelHTML() : ''}
-    <div class="ed-layout">
+    <div class="ed-layout${own.length || item ? '' : ' ist-leer'}">
       <nav class="ed-list" aria-label="Eigene Inhalte">
-        ${own.map(card).join('') || '<p class="hw-empty">Noch keine eigenen Übungen. Lege oben eine an oder öffne eine Hörübung im Katalog und wähle „Als eigene Übung bearbeiten“.</p>'}
+        ${own.map(card).join('') || '<p class="hw-empty ed-leer">Noch keine eigenen Übungen. Lege oben eine an oder öffne eine Hörübung im Katalog und wähle „Als eigene Übung bearbeiten“.</p>'}
         ${catalog.length ? `<details class="ed-catalog"><summary>Katalog-Arbeitsfassungen (${catalog.length})</summary>${catalog.map(card).join('')}</details>` : ''}
       </nav>
       <section class="ed-editor">${item ? editorFormHTML(item) : own.length ? '<div class="studio-empty"><h2>Wähle eine Übung aus der Liste</h2><p class="muted">oder lege eine neue an. Änderungen werden automatisch gespeichert.</p></div>' : ''}</section>
@@ -1285,7 +1285,7 @@ function kiPanelHTML() {
   const langs = Object.entries(TheisContent.LANGUAGES);
   const sel = (k, list) =>
     `<select data-ki="${k}">${list.map(([v, t]) => `<option value="${esc(v)}" ${String(f[k]) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
-  return `<section class="ed-ki" aria-label="Hörübung mit KI erstellen">
+  return `<section class="ed-ki" aria-label="Aufgaben zu einer echten Aufnahme erstellen">
     <div class="ki-step"><span class="ki-n">1</span><div>
       <h3>Medium und Transkript</h3>
       <div class="ed-grid">
@@ -1850,7 +1850,7 @@ document.addEventListener('click', e => {
       renderStudio();
     });
 });
-/* Direkt zum passenden KI-Formular (Startseite der Lehrkräfte: „Grammatik mit KI“, „Wortliste mit KI“, „Hörübung mit KI“). */
+/* Direkt zum passenden KI-Formular (Startseite der Lehrkräfte: „Grammatik mit KI“, „Wortliste mit KI“, „Aufgaben zu einer Aufnahme“). */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ed-ki]');
   if (!b) return;

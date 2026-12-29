@@ -462,7 +462,12 @@ let klTimer = null;
 async function klSessionsPage() {
   $('breadcrumb').textContent = 'Klassensitzungen';
   if (!sb || !ACC.user) {
-    $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Klassensitzungen</div><h1>Wer arbeitet woran?</h1><p>Mit einem daje-Konto startest du aus der Unterrichtsmappe Klassensitzungen und siehst hier den Stand deiner Klasse.</p></header><button class="button primary" data-acc-open>Anmelden</button></div>`;
+    $('main').innerHTML = `<div class="page"><header class="page-head"><div class="eyebrow">Klassensitzungen</div><h1>Wer arbeitet woran?</h1><p>Mit einem daje-Konto startest du aus der Unterrichtsmappe Klassensitzungen und siehst hier den Stand deiner Klasse.</p></header>
+      <section class="kl-so glass"><ol>
+        <li><b>Mappe füllen</b><span>Übungen in die Unterrichtsmappe legen</span></li>
+        <li><b>QR-Code zeigen</b><span>Lernende scannen und tragen ihren Namen ein</span></li>
+        <li><b>Stand sehen</b><span>Wer wie weit ist und was schwerfällt</span></li>
+      </ol><div class="kl-so-los"><button class="button primary" data-acc-open>Anmelden</button><p class="small muted">Neue Konten schaltet die Redaktion von Hand frei. Der Klassenlink aus der Mappe geht auch ohne Konto.</p></div></section></div>`;
     return;
   }
   $('main').innerHTML = '<div class="page"><p class="muted">Wird geladen …</p></div>';

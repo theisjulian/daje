@@ -532,14 +532,14 @@ const VB_KEY = 'daje-verben-v1';
 const VB_STATE = Object.assign({ band: 1, group: 'reg', tense: 'pres', verb: 'parlare', mode: 'table', quiz: null, checked: false, answers: [] }, (() => {
   try {
     const x = JSON.parse(localStorage.getItem(VB_KEY) || '{}');
-    return { band: [1, 2, 3].includes(x.band) ? x.band : 1, mode: x.mode || 'table' };
+    return { band: [1, 2, 3].includes(x.band) ? x.band : 1, mode: x.mode || 'table', selbst: x.selbst };
   } catch (e) {
     return {};
   }
 })());
 const vbSave = () => {
   try {
-    localStorage.setItem(VB_KEY, JSON.stringify({ band: VB_STATE.band, mode: VB_STATE.mode }));
+    localStorage.setItem(VB_KEY, JSON.stringify({ band: VB_STATE.band, mode: VB_STATE.mode, selbst: VB_STATE.selbst }));
   } catch (e) {}
 };
 const vbNorm = x => String(x).normalize('NFC').toLocaleLowerCase().replace(/[’‘ʼ′`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?,;]+$/, '');
@@ -781,12 +781,18 @@ function vbRound() {
   }
   return `<section class="vb-card glass vb-quiz">${bar}<div class="eyebrow">${label}</div><h2 lang="it">${c.verb.inf}</h2><p class="muted">${esc(c.verb.de)}</p><div class="vb-person">${vbPersons(c.tense)[c.p]}</div><form id="vb-qform" novalidate><input class="vb-in vb-big" id="vb-q" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it" value="${esc(q.answer || '')}" ${q.checked ? 'readonly' : ''} aria-label="Form">${q.checked ? '' : vbKeys()}<div class="vb-actions">${q.checked ? fb + next : fb + '<button class="button primary" type="submit">Prüfen</button>' + hint}</div></form></section>`;
 }
+/* Build 67: Läuft eine Runde (Verben, Zahlen), steht nur die Aufgabe da. „Auswahl ändern“ holt die Einstellungen zurück,
+   die Runde läuft dabei weiter, bis etwas anderes gewählt wird. */
+const rundenKopf = (titel, sub, attr) => `<header class="page-head runde-kopf"><div><h1>${titel}</h1><p>${sub}</p></div><button type="button" class="button secondary" ${attr}>Auswahl ändern</button></header>`;
+const vbLaeuft = () => VB_STATE.mode !== 'table' && !!VB_STATE.quiz && !VB_STATE.quiz.done && VB_STATE.quiz.mode === VB_STATE.mode && !VB_STATE.quiz.offen;
 function verbsPage() {
+  if (eigenesLernjahr(VB_STATE)) VB_STATE.quiz = null;
   VB_STATE.answers = VB_STATE.answers || [];
   if (VB_STATE.tense !== 'mix' && !vbTensesFor(VB_STATE.band).some(t => t[0] === VB_STATE.tense)) VB_STATE.tense = 'pres';
   if (VB_STATE.mode === 'table' && VB_STATE.tense === 'mix') VB_STATE.tense = 'pres';
   if (VB_STATE.mode === 'table' && !vbList().length) VB_STATE.group = 'all';
-  $('main').innerHTML = `<div class="page vb-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">VERBEN</div><h1 lang="it">Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
+  const laeuft = vbLaeuft();
+  $('main').innerHTML = laeuft ? `<div class="page vb-page is-runde">${rundenKopf(VB_MODES.find(x => x[0] === VB_STATE.mode)[1], `${VB_STATE.band}. Lernjahr`, 'data-vb="auswahl"')}${vbRound()}</div>` : `<div class="page vb-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">VERBEN</div><h1 lang="it">Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
   ${vbCtrl()}
   ${VB_STATE.mode === 'table' ? vbTable() : vbRound()}</div>`;
   // Build 52: Am Handy sind Verben und Zeiten je eine wischbare Reihe – die Wahl steht nach dem Aufbau im Blick
@@ -845,7 +851,7 @@ document.addEventListener('click', e => {
     VB_STATE.checked = false;
     verbsPage();
   };
-  if (a === 'band') { VB_STATE.band = Number(v); VB_STATE.quiz = null; vbSave(); return redraw(); }
+  if (a === 'band') { VB_STATE.band = Number(v); VB_STATE.selbst = Math.min(3, klassenLernjahr()); VB_STATE.quiz = null; vbSave(); return redraw(); }
   if (a === 'group') { VB_STATE.group = v; VB_STATE.quiz = null; return redraw(); }
   if (a === 'tense') { VB_STATE.tense = v; VB_STATE.quiz = null; return redraw(); }
   if (a === 'verb') { VB_STATE.verb = v; vbPickOpen = false; return redraw(); }
@@ -880,10 +886,11 @@ document.addEventListener('click', e => {
     return verbsPage();
   }
   const q = VB_STATE.quiz;
-  const toCard = () => document.querySelector('.vb-quiz')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const toCard = () => (vbLaeuft() ? window.scrollTo(0, 0) : document.querySelector('.vb-quiz')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   if (a === 'quiz-start') { vbQuizStart(); verbsPage(); return toCard(); }
   if (a === 'quiz-retry' && q?.missed?.length) { vbQuizStart(q.missed); verbsPage(); return toCard(); }
   if (!q) return;
+  if (a === 'auswahl') { q.offen = true; verbsPage(); return window.scrollTo(0, 0); }
   if (a === 'hint') { q.hint = true; return verbsPage(); }
   if (a === 'aux-pick') { q.aux = v; return verbsPage(); }
   if (a === 'pick') {

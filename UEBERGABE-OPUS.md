@@ -2299,3 +2299,18 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **Nicht geprüft:** Die Jahre 1870, 1929 und 1984 in `g-daje12-istituzioni-m2` stützen sich auf Wikipedia und Suchauszüge, nicht auf den amtlichen Volltext. Neue Übungen mit fremden Quellen tragen „Noch nicht fachlich geprüft“, bis eine Lehrkraft sie freigibt.
 - **Einstieg** (`teacherNotes.warmup`) nur bei der ersten Übung eines Themas und so formuliert, dass er allein zu Hause funktioniert.
 - **Quelle der Übungen:** Die Durchsicht änderte die JSON-Dateien direkt. Der alte Generator hätte sie im Veröffentlichungslauf überschrieben (Lauf zu ecb4ffa brach deshalb ab). Vor dem Veröffentlichen immer auch `hoeren/alt.py`, `grammatik.py` und `rundgang.e2e.cjs` laufen lassen.
+
+## Build 65–67 (29.12.2026): übrige Seiten auf Handy und iPad
+
+- **Eigenes Lernjahr:** Verben und „Neu würfeln“ beginnen im Lernjahr der gewählten Klasse (`eigenesLernjahr()` in `features.js`). Eine eigene
+  Wahl dort bleibt bestehen, bis die Klasse wechselt (Feld `selbst` in `daje-verben-v1` und `daje-wuerfel-v1`). Im Wortschatz trägt die Kachel
+  des eigenen Lernjahrs die Marke „Dein n. Lernjahr“.
+- **Verben:** am Handy Übungsarten kompakt in zwei Reihen; ab 760 px steht die Tabelle zweispaltig (Einzahl links, Mehrzahl rechts), auch nach
+  dem Prüfen. Achtung: Die Zeilenklasse `empty` erbt sonst `grid-column: 1 / -1` von den Leerhinweisen.
+- **Vokabelüben:** Übungsarten laufen auf dem iPad quer nicht mehr aus der Karte. Fortschritt: „Eine Runde üben“ startet direkt die Tagesrunde.
+- **Start:** Kachel „Merkliste · noch leer / n gemerkt“ statt nackter Null. **Hilfe:** Belege gut antippbar, Bildfolge in einer Zeile.
+- **Lehrkraft:** „Hörübung mit KI“ heißt „Aufgaben zu einer Aufnahme“ (die Aufnahme ist immer echt). „Klassensitzungen“ ohne Anmeldung zeigt drei
+  Schritte, „Eigene Übungen“ einen ordentlichen Leerzustand.
+- Test: `darstellung50.e2e.cjs`, Schritt „Verben: eigenes Lernjahr vorgewählt …“.
+- **Build 67 – laufende Runde (Verben, Zahlen):** nur Kopfzeile und Aufgabe (`rundenKopf()`, `.is-runde`). „Auswahl ändern“ blendet die
+  Einstellungen ein, die Runde läuft weiter (`quiz.offen`), bis etwas anderes gewählt wird.

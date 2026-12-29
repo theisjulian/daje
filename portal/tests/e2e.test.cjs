@@ -890,12 +890,14 @@ async function step(name, fn) {
     const right = await pp.evaluate(() => VB_STATE.quiz.items[0].forms[0]);
     await pp.click(`.vb-opt[data-v="${right}"]`);
     assert.match(await pp.textContent('.vb-fb'), /Richtig/);
+    await pp.click('[data-vb="auswahl"]'); // Build 67: laufende Runde zeigt nur die Aufgabe
     await pp.click('[data-vb="mode"][data-v="sent"]');
     await pp.click('[data-vb="quiz-start"]');
     const form = await pp.evaluate(() => VB_STATE.quiz.items[0].forms[0]);
     await pp.fill('#vb-q', form);
     await pp.click('#vb-qform button[type="submit"]');
     assert.match(await pp.textContent('.vb-fb'), /Richtig/);
+    if (await pp.$('[data-vb="auswahl"]')) await pp.click('[data-vb="auswahl"]');
     await pp.click('[data-vb="band"][data-v="1"]');
     assert.equal(await pp.$('[data-vb="tense"][data-v="cong"]'), null);
     assert.equal(await pp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

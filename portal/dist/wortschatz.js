@@ -83,9 +83,10 @@ let wsBook = { get: () => null, set() {} };
   // Lektionen mit Nummer ab 1 („0 · Primi passi“ ist der Einstieg, „Extra …“ und Wiederholung zählen nicht mit)
   const lektionen = c => new Set(c.secs.map(z => (z.unit || '').match(/^([1-9]\d*) ·/)?.[1]).filter(Boolean)).size;
   const ljBild = c => (c.img ? `<img class="lj-bild wc-img" src="${esc(c.img)}" alt="" loading="lazy">` : window.dajeLernjahrBild ? window.dajeLernjahrBild(c.volume) : '');
+  const dein = c => !isTeacher() && c.volume > 0 && Number(c.volume) === klassenLernjahr();
   function ljKachel(c) {
     const l = lektionen(c), p = prozent(c);
-    return `<button class="ws-cover lj ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}" data-vol="${c.volume}">${ljBild(c)}<span class="lj-kopf"><span class="lj-stufe">${esc(c.sub || 'Lehrwerk')}</span>${c.grade ? `<span class="lj-klasse">${'Klasse ' + c.grade}</span>` : ''}</span><span class="lj-text"><span class="lj-name"${c.label ? ' lang="it"' : ''}>${esc(c.label || c.series)}</span><span class="lj-meta">${l ? `<span>${plural(l, 'Lektion', 'Lektionen')}</span> · ` : ''}<span>${plural(c.n, 'Wort', 'Wörter')}</span></span>${isTeacher() ? '' : `<span class="lj-stand"><span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="lj-pz">${p ? `${p} % geübt` : 'Noch nicht begonnen'}</span></span>`}</span></button>`;
+    return `<button class="ws-cover lj ${c.img ? 'has-img' : ''}" data-ws="open" data-coll="${esc(c.id)}" data-vol="${c.volume}">${ljBild(c)}<span class="lj-kopf"><span class="lj-stufe${dein(c) ? ' lj-dein' : ''}">${dein(c) ? `Dein ${c.volume}. Lernjahr` : esc(c.sub || 'Lehrwerk')}</span>${c.grade ? `<span class="lj-klasse">${'Klasse ' + c.grade}</span>` : ''}</span><span class="lj-text"><span class="lj-name"${c.label ? ' lang="it"' : ''}>${esc(c.label || c.series)}</span><span class="lj-meta">${l ? `<span>${plural(l, 'Lektion', 'Lektionen')}</span> · ` : ''}<span>${plural(c.n, 'Wort', 'Wörter')}</span></span>${isTeacher() ? '' : `<span class="lj-stand"><span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span><span class="lj-pz">${p ? `${p} % geübt` : 'Noch nicht begonnen'}</span></span>`}</span></button>`;
   }
 
   function home() {
@@ -110,7 +111,7 @@ let wsBook = { get: () => null, set() {} };
     $('main').innerHTML = `<div class="page">
       <header class="page-head place-head"><h1>Wortschatz</h1><p>Wähle ein Lernjahr oder eine Liste. Dort suchst du dir Lektionen aus und übst.</p></header>
       ${lead}
-      ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste'])}${group('Hörverstehen', ['Automatisch'])}
+      ${group('Lernjahre', ['Lehrwerk'])}${group('Themenlisten', ['Themenliste', 'Automatisch'])}
       <section class="lookup-grid">
         <article class="lookup-card"><div><h3>Wörter nachschlagen</h3><p class="muted">In allen Listen suchen, auf Italienisch, Englisch oder Deutsch.</p></div><button class="button secondary" data-nav="wortschatz">Öffnen</button></article>
         <article class="lookup-card"><div><h3>Verben</h3><p class="muted">Formen aller Zeiten üben und überprüfen.</p></div><button class="button secondary" data-nav="verben">Öffnen</button></article>

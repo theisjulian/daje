@@ -100,6 +100,7 @@ async function step(name, fn) {
     await p.click('[data-vb="quiz-retry"]');
     assert.deepEqual(await p.evaluate(() => VB_STATE.quiz.items.map(c => c.verb.inf + c.p + c.tense).sort()), wrong);
     // Akzent-Hinweis im Satzmodus ändert nichts; Tabelle: nach dem Prüfen steht der Fokus auf „Nächstes Verb“
+    await p.click('[data-vb="auswahl"]'); // Build 67: laufende Runde zeigt nur die Aufgabe
     await p.click('[data-vb="mode"][data-v="table"]');
     await p.fill('[data-vb-in="5"]', 'x');
     await p.focus('[data-vb-in="5"]');

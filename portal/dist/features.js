@@ -65,6 +65,16 @@ function klassenLernjahr() {
   } catch {}
   return k ? Math.max(1, k - 7) : 0;
 }
+/* Build 65: Verben und „Neu würfeln“ beginnen im eigenen Lernjahr. Eine eigene Wahl dort gilt, solange die Klasse gleich bleibt
+   (z.selbst = Lernjahr, in dem sie getroffen wurde). */
+function eigenesLernjahr(z) {
+  const j = Math.min(3, klassenLernjahr());
+  if (!j || z.selbst === j || z.geprueft === j) return false;
+  z.geprueft = j;
+  if (z.band === j) return false;
+  z.band = j;
+  return true;
+}
 /* Build 14 (D14-06): Niveau in Klasse 12/13 – „gA“ (grundlegend), „eA“ (erhöht) oder „?“ (noch offen); nur auf diesem Gerät
    (neuer Schlüssel daje-niveau-v1). Ohne Wahl gilt nichts als übersprungen. */
 const NIVEAU_KEY = 'daje-niveau-v1';
@@ -614,7 +624,7 @@ function progressV2() {
      Ergebnisse, ganz unten Ziele und Sicherung. */
   const faellig = due.length === 1 ? '1 Wort wiederholen' : due.length > HEUTE_MAX ? `${Math.min(20, config.count || 10)} von ${due.length} wiederholen` : due.length + ' Wörter wiederholen';
   $('main').innerHTML = `<div class="page-title place-head"><h1>Mein Fortschritt</h1><p>${p.name === 'Mein Lernprofil' ? '' : esc(p.name) + ' · '}Was du geschafft hast und was sich als Nächstes lohnt.</p></div>
-    <div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div>${today.ids.length >= goal ? '<p class="small muted">Dein selbst gewähltes Tagesziel ist erreicht.</p>' : ''}<div class="session-actions">${due.length ? `<button class="button primary" data-action="due">${faellig}</button>` : '<button class="button primary" data-nav="lernen">Eine Runde üben</button>'}${hard.length ? `<button class="button secondary" data-action="difficult">${hard.length === 1 ? '1 Wort zum Festigen' : hard.length + ' Wörter zum Festigen'}</button>` : ''}${typeof schnellBereit === 'function' && schnellBereit() ? '<button class="button secondary" data-ws="schnell-alle">Schnell erkennen · 1 Minute</button>' : ''}</div></section>
+    <div class="progress-layout"><section class="today-panel glass"><div class="eyebrow">HEUTE</div><div class="today-count">${today.ids.length}<span> / ${goal}</span></div><h2>verschiedene Wörter geübt</h2><div class="progress-track" role="progressbar" aria-label="Heutiges Wortziel" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(today.ids.length, goal)}"><div class="progress-fill" style="width:${percent}%"></div></div>${today.ids.length >= goal ? '<p class="small muted">Dein selbst gewähltes Tagesziel ist erreicht.</p>' : ''}<div class="session-actions">${due.length ? `<button class="button primary" data-action="due">${faellig}</button>` : '<button class="button primary" data-extra="recommend">Eine Runde üben</button>'}${hard.length ? `<button class="button secondary" data-action="difficult">${hard.length === 1 ? '1 Wort zum Festigen' : hard.length + ' Wörter zum Festigen'}</button>` : ''}${typeof schnellBereit === 'function' && schnellBereit() ? '<button class="button secondary" data-ws="schnell-alle">Schnell erkennen · 1 Minute</button>' : ''}</div></section>
     <section class="week-panel glass"><h2>Deine letzten sieben Tage</h2><p class="small muted">Bearbeitete Karten und Eingaben, auch Wiederholungen.</p><div class="week-bars" aria-label="Übungsaktivität der letzten sieben Tage">${days.map(day => `<div class="day-bar"><b>${day.count}</b><div class="bar-space"><span style="height:${(day.count / max) * 100}%"></span></div><small>${day.label}</small></div>`).join('')}</div><div class="stat-grid"><div class="stat-box"><b>${wochenStand().n}<small> / ${wochenZiel()}</small></b><span>${wochenStand().n === 1 ? 'Tag in dieser Woche geübt' : 'Tage in dieser Woche geübt'}</span></div><div class="stat-box"><b>${items.length}</b><span>verschiedene Wörter geübt</span></div><div class="stat-box"><b>${due.length}</b><span>heute wiederholen</span></div></div></section></div>
     ${chapterProgressHTML()}${portalProgressSummary()}
     <section class="panel glass ziel-panel"><h2>Deine Ziele</h2><div class="ziel-wahl"><label class="goal-picker">Mein Tagesziel<select id="daily-goal">${[5, 10, 20].map(n => `<option value="${n}" ${goal === n ? 'selected' : ''}>${n} Wörter</option>`).join('')}</select></label>${wochenZielHTML()}</div></section>

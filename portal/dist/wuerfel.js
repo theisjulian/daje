@@ -19,7 +19,7 @@ const WF = Object.assign({ band: 1, upto: '', tense: 'pres', cur: null }, (() =>
 })());
 const wfSave = () => {
   try {
-    localStorage.setItem(WF_KEY, JSON.stringify(WF));
+    localStorage.setItem(WF_KEY, JSON.stringify({ ...WF, geprueft: undefined }));
   } catch (e) {}
 };
 const WF_N = 12; // Einheiten je Runde
@@ -366,6 +366,7 @@ function wfStart(drillId, level) {
   renderListening();
 }
 function wfPage() {
+  if (eigenesLernjahr(WF)) WF.upto = '';
   $('breadcrumb').textContent = 'Grammatik · Neu würfeln';
   const units = wfUnits(WF.band);
   if (WF.upto && !units.includes(WF.upto)) WF.upto = '';
@@ -379,8 +380,8 @@ function wfPage() {
   $('main').innerHTML = `<div class="page gr-page wf-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button>
     <header class="page-head"><div class="eyebrow">Grammatik</div><h1>Neu würfeln.</h1><p>Jede Runde zieht neue Wörter aus deinem Wortschatz. So übst du Artikel, Endungen und Verbformen, so oft du willst.</p></header>
     <div class="ws-seg gr-band" role="tablist" aria-label="Lernjahr">${[1, 2, 3].map(b => `<button role="tab" aria-selected="${WF.band === b}" data-wf-band="${b}">${b}. Lernjahr<small class="band-grade">Klasse ${b + 7}</small></button>`).join('')}</div>
-    <label class="field wf-upto">Wörter bis einschließlich<select data-wf-upto><option value="">alle Lektionen</option>${units.map(u => `<option value="${esc(u)}" ${u === WF.upto ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
-    <p class="small muted">${plural(nouns, 'Nomen', 'Nomen')} in der Auswahl.</p>
+    <div class="wf-wahl"><label class="field wf-upto">Wörter bis einschließlich<select data-wf-upto><option value="">alle Lektionen</option>${units.map(u => `<option value="${esc(u)}" ${u === WF.upto ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+    <p class="small muted">${plural(nouns, 'Nomen', 'Nomen')} in der Auswahl.</p></div>
     <div class="wf-grid">${WF_DRILLS.map(card).join('')}</div>
   </div>`;
 }
@@ -396,6 +397,7 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.wfBand) {
     WF.band = Number(b.dataset.wfBand);
+    WF.selbst = Math.min(3, klassenLernjahr());
     WF.upto = '';
     wfSave();
     return wfPage();

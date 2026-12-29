@@ -653,7 +653,7 @@ function learnerHome(list, p) {
     ${more.length && !(lang === 'it' && lj >= 5) ? sectionHead('', 'Hörverstehen für dich', 'hoeren', 'Alle ansehen') + `<div class="cards-grid rail">${more.map(lessonCard).join('')}</div>` : ''}
     <div class="stat-row" aria-label="Dein Lernstand">
       <button data-nav="fortschritt"><b>Mein Fortschritt</b><span>Stärken und Schwächen${typeof ACC !== 'undefined' && ACC.user ? ' · im Konto gespeichert' : ''}</span></button>
-      <button data-nav="sammlung"><b>${p.favorites.length}</b><span>in der Merkliste</span></button>
+      <button data-nav="sammlung"><b>Merkliste</b><span>${p.favorites.length ? `${p.favorites.length} gemerkt` : 'noch leer'}</span></button>
     </div>`;
 }
 
@@ -696,7 +696,7 @@ function teacherHome(list, p) {
       ${/* Build 12 (L8): ehrlich benennen – ohne vorhandene CILS-Aufgaben kein „Neu“, das nach fertigem Material klingt */ ''}<article class="tdc tdc-cils"><header><span class="tdc-ico">${icon('cils')}</span><div><h2>${cils ? 'CILS-Aufgaben' : 'CILS-Aufgaben selbst erstellen'}</h2><small>${cils ? 'A1 bis C2, für das Prüfungstraining' : 'Noch keine fertigen Aufgaben in daje'}</small></div>${cils ? '<button class="quiet" data-nav="cils">Erstellen</button>' : ''}</header>
         ${cils || '<p class="muted small">Für A1 bis C2 im Format der Prüfung: Aufgabentyp wählen, Auftrag an eine KI kopieren, Antwort einfügen. daje macht daraus eine Übung mit Lösungen und Druckfassung.</p><div class="tdc-act"><button class="button primary" data-nav="cils">CILS-Aufgabe erstellen</button></div>'}</article>
       <article class="tdc tdc-own"><header><span class="tdc-ico">${icon('ki')}</span><div><h2>Eigene Übungen</h2><small>${own ? plural(own, 'eigene Übung', 'eigene Übungen') : 'aus Text, Buchseite oder Video'}</small></div><button class="quiet" data-nav="redaktion">Alle</button></header>
-        <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Hörübung mit KI</button></div></article>
+        <div class="tdc-chips"><button class="chip" data-ed-ki="gk">Grammatik mit KI</button><button class="chip" data-ed-ki="vk">Wortliste mit KI</button><button class="chip" data-ed-ki="ki">Aufgaben zu einer Aufnahme</button></div></article>
       <article class="tdc tdc-material"><header><span class="tdc-ico">${icon('grammatik')}</span><div><h2>Material</h2><small>mit Lösungen und Druckfassung</small></div></header>
         <div class="tdc-body">${lernSwitch()}
 </div>

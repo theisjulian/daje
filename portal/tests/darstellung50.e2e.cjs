@@ -83,6 +83,47 @@ let fehler = 0;
         await ctx.close();
       }
     }],
+    ['Verben: eigenes Lernjahr vorgewählt, eigene Wahl bleibt; auf dem iPad Einzahl links, Mehrzahl rechts – auch nach dem Prüfen', async () => {
+      const { ctx, page } = await fresh(820, 1180);
+      const klasse = k => page.evaluate(k => localStorage.setItem('daje-jahrgang-v1', JSON.stringify({ klasse: k })), k);
+      const band = () => page.evaluate(() => { nav('start'); nav('verben'); return VB_STATE.band; });
+      await klasse(9);
+      assert.equal(await band(), 2);
+      await page.evaluate(() => document.querySelector('[data-vb="band"][data-v="1"]').click());
+      assert.equal(await band(), 1, 'eigene Wahl');
+      await klasse(10);
+      assert.equal(await band(), 3, 'neue Klasse');
+      await page.evaluate(() => { nav('wuerfeln'); });
+      assert.equal(await page.evaluate(() => WF.band), 3);
+      await page.evaluate(() => { VB_STATE.mode = 'table'; nav('verben'); });
+      const lage = () => page.evaluate(() => {
+        const r = [...document.querySelectorAll('.vb-table tr')].map(x => x.getBoundingClientRect());
+        return r.length === 6 && [0, 1, 2].every(i => Math.abs(r[i].left - r[0].left) < 2 && r[i + 3].left >= r[i].right && Math.abs(r[i].top - r[i + 3].top) < 2) && r[0].top < r[1].top && r[1].top < r[2].top;
+      });
+      assert.ok(await lage(), 'vorher');
+      await page.locator('[data-vb-in="0"]').fill('x');
+      await page.locator('#vb-form [type=submit]').click();
+      await page.waitForTimeout(400);
+      assert.ok(await lage(), 'nachher');
+      await ctx.close();
+    }],
+    ['Laufende Runde (Verben, Zahlen) am Handy: nur die Aufgabe, ganz im Bild; „Auswahl ändern“ behält die Runde', async () => {
+      const { ctx, page } = await fresh(390, 844);
+      for (const [start, wahl, art, leiste] of [['[data-vb="quiz-start"]', '[data-vb="auswahl"]', '[data-vb="mode"]', () => { VB_STATE.mode = 'choice'; nav('verben'); }], ['[data-nu="start"]', '[data-nu="auswahl"]', '[data-nu="mode"]', () => nav('zahlen')]]) {
+        await page.evaluate(leiste);
+        await page.locator(start).tap();
+        await page.waitForTimeout(500);
+        assert.equal(await page.locator(art).count(), 0, 'keine Filter');
+        const r = await page.evaluate(() => { const k = document.querySelector('.vb-quiz').getBoundingClientRect(); return [k.top > 60, k.bottom < innerHeight - 80, scrollY]; });
+        assert.deepEqual(r, [true, true, 0]);
+        await page.locator('.vb-opt').first().tap();
+        await page.locator('.vb-actions .button.primary').tap();
+        await page.locator(wahl).tap();
+        assert.ok(await page.locator(art).count() > 3, 'Filter wieder da');
+        assert.match(await page.textContent('.vb-quiz .eyebrow'), /2 \/ 10/);
+      }
+      await ctx.close();
+    }],
     ['Neu würfeln am Handy: Auswahl links, Wort und Bedeutung bündig in einer Spalte – vor und nach dem Korrigieren', async () => {
       const { ctx, page } = await fresh(320, 700);
       await page.evaluate(() => [...document.querySelectorAll('#main button')].find(b => b.textContent.trim() === 'Klasse 9')?.click());
