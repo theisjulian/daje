@@ -1435,7 +1435,7 @@ async function step(name, fn) {
     const r = await page.evaluate(() => {
       const breit = sel => { const e = document.querySelector(sel), pg = e.closest('.page') || document.getElementById('main'); return e.getBoundingClientRect().width / pg.getBoundingClientRect().width; };
       nav('verben');
-      const vb = { card: breit('#main .vb-card'), band: breit('#main .ws-seg.vb-band'), cols: getComputedStyle(document.querySelector('.vb-modes')).gridTemplateColumns.split(' ').length, hy: getComputedStyle(document.querySelector('.vb-mode-btn small')).hyphens };
+      const vb = { card: breit('#main .vb-card'), band: breit('#main .ws-seg.vb-band'), cols: (l => l.filter(b => Math.abs(b.getBoundingClientRect().top - l[0].getBoundingClientRect().top) < 2).length)([...document.querySelectorAll('.vb-modes > .vb-mode-btn')]), hy: getComputedStyle(document.querySelector('.vb-mode-btn small')).hyphens };
       nav('zahlen');
       document.querySelector('[data-nu="start"]')?.click();
       return { vb, nu: breit('#main .nu-card') };
