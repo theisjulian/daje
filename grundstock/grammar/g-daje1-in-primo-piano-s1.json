@@ -129,7 +129,7 @@
   {
    "id": "q3",
    "prompt": "Tu e i tuoi amici organizzate una gita. Chi fa che cosa? Scrivi un messaggio (5–6 frasi). Metti in evidenza il soggetto o l’oggetto almeno tre volte, per esempio: Telefono io! / La cartina la porta Leo.",
-   "promptHelp": "Du planst mit deinen Freunden einen Ausflug. Wer macht was? Schreibe eine Nachricht (5–6 Sätze). Hebe mindestens dreimal das Subjekt oder das Objekt hervor.",
+   "promptHelp": "Du planst mit deinen Freunden einen Ausflug. Wer macht was? Schreibe eine Nachricht (5–6 Sätze). Hebe mindestens dreimal das Subjekt oder das Objekt hervor, zum Beispiel: Telefono io! / La cartina la porta Leo.",
    "type": "open_answer",
    "modelAnswer": "Ciao a tutti! Sabato andiamo al lago. I biglietti li compro io domani. I panini li prepara Nina. Le bibite le portate voi, Leo e Tom, va bene? Il pallone lo porto io. Viene anche mia sorella!",
    "lines": 6

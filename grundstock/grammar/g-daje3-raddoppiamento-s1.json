@@ -171,7 +171,7 @@
    "prompt": "Lena, una tua amica tedesca, è a Roma. Sente «vado accasa» e pensa che sia un errore. Scrivile un messaggio (5–7 frasi) e spiegale che cos’è, quando succede e dove si sente.",
    "promptHelp": "Deine deutsche Freundin Lena ist in Rom. Sie hört „vado accasa“ und hält das für einen Fehler. Schreibe ihr eine Nachricht (5–7 Sätze) und erkläre ihr, was das ist, wann es passiert und wo man es hört.",
    "type": "open_answer",
-   "modelAnswer": "Cara Lena, non è un errore! In italiano, dopo parole corte come «a», «è», «ho» o «più», la consonante iniziale della parola seguente si pronuncia più lunga. Succede anche dopo le parole con l’accento sull’ultima vocale, per esempio «città». Questo fenomeno si chiama raddoppiamento fonosintattico. Si sente in Toscana, a Roma e al Sud, mentre al Nord di solito non si sente. Quando scrivi, però, devi scrivere «a casa». La doppia si scrive solo in parole come «davvero» e «soprattutto».",
+   "modelAnswer": "Cara Lena,\nnon è un errore! In italiano, dopo parole corte come «a», «è», «ho» o «più», la consonante iniziale della parola seguente si pronuncia più lunga. Succede anche dopo le parole con l’accento sull’ultima vocale, per esempio «città». Questo fenomeno si chiama raddoppiamento fonosintattico. Si sente in Toscana, a Roma e al Sud, mentre al Nord di solito non si sente. Quando scrivi, però, devi scrivere «a casa». La doppia si scrive solo in parole come «davvero» e «soprattutto».",
    "lines": 7
   }
  ]

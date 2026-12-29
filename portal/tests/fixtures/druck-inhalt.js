@@ -57,7 +57,21 @@ const UEBERSETZT = [
   'g-it13-kolloquium-m4 q1: Turismo sì, ma come? Sfide e soluzioni',
   'g-it13-lessico-s4 q1: nominali',
   'g-it13-scrittura-s2 q3: scoprire',
-  'g-it13-sprachmittlung-s3 q1: Comitato verde'
+  'g-it13-sprachmittlung-s3 q1: Comitato verde',
+  'g-daje-b1b2-154 q1: dove c’è scritto',
+  'g-daje1-in-primo-piano-s1 q1: il soggetto (io',
+  'g-daje12-istituzioni-s1 q2: Da noi comanda',
+  'g-daje2-regioni-s1 q2: dov’è',
+  'g-daje2-regioni-s1 q2: qual è il capoluogo',
+  'g-daje2-regioni-s1 q2: quanti abitanti',
+  'g-daje2-regioni-s1 q2: quanti comuni ha',
+  'g-daje2-vacanze-s1 q2: posto libero',
+  'g-daje2-vacanze-s1 q2: Dagli del Lei.',
+  'g-ecco2-preposizioni-ripasso-m1 q1: semplice (di',
+  'g-it11-formen-m1 q1: il congiuntivo imperfetto',
+  'g-it11-formen-m1 q1: il condizionale presente',
+  'g-it11-ripasso-pronomi-m1 q1: i pronomi',
+  'g-it11-ripasso-pronomi-m1 q1: semplici'
 ];
 const inhaltN = t => String(t ?? '').normalize('NFC').replace(/⅓/g, '1/3').replace(/₂/g, '2').toLocaleLowerCase().replace(/[^\p{L}\p{N}✓✗☺☹→+=%€]+/gu, '');
 /* Stücke der Daten einer Aufgabe: Körper (steht in jeder Sprache gleich da) */

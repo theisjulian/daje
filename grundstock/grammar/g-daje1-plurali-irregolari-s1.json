@@ -121,7 +121,7 @@
   {
    "id": "q2",
    "prompt": "Sei in vacanza con la tua famiglia. Scrivi un messaggio (5–6 frasi) a un’amica italiana: che cosa c’è? Che cosa fate? Usa al plurale almeno cinque di questi nomi: il lago, il parco, l’amico, l’uovo, la città, la bici, la foto, il programma.",
-   "promptHelp": "Du bist mit deiner Familie im Urlaub. Schreibe einer italienischen Freundin eine Nachricht (5–6 Sätze): Was gibt es dort? Was macht ihr? Verwende mindestens fünf dieser Nomen im Plural.",
+   "promptHelp": "Du bist mit deiner Familie im Urlaub. Schreibe einer italienischen Freundin eine Nachricht (5–6 Sätze): Was gibt es dort? Was macht ihr? Verwende mindestens fünf dieser Nomen im Plural: il lago, il parco, l’amico, l’uovo, la città, la bici, la foto, il programma.",
    "type": "open_answer",
    "modelAnswer": "Ciao Sara! Siamo in vacanza in Baviera. Qui ci sono molti laghi e due parchi grandi. La mattina mangiamo le uova con il pane e poi prendiamo le bici. Ho già due nuovi amici: si chiamano Leo e Max. Oggi ho fatto cento foto! Domani visitiamo due piccole città.",
    "lines": 6

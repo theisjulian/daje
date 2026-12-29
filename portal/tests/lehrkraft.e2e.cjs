@@ -469,7 +469,7 @@ async function step(name, fn) {
     await q.evaluate(() => nav('grammatik'));
     const g = await q.textContent('#main');
     assert.ok(!/geübt|Fang mit/.test(g), 'Lernenden-Texte');
-    assert.match(g, /Wähle Lernjahr und Thema/);
+    assert.match(g, /Primo anno\s*\d+ Themen/);
     await q.evaluate(() => { grGo('ecco1-passato-prossimo-essere'); });
     await q.evaluate(() => { grGo('ecco3-congiuntivo-passato-ripasso'); });
     await q.evaluate(() => nav('start'));
