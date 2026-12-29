@@ -19575,9 +19575,9 @@ html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip
 @media (max-width: 599px) {
   #main .rule-card.is-page { padding-left: 16px; padding-right: 16px; }
   .rule-card .rule-body .rule-table:not(.rt-long) { width: 100%; }
-  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) { font-size: 13.5px; letter-spacing: -0.015em; }
+  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) { font-size: calc(var(--fs-sm) * 0.92); letter-spacing: -0.015em; }
   .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) :is(td, th) { padding: 9px 6px 9px 0; }
-  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) td:first-child { white-space: normal; max-width: 66px; }
+  .rule-card .rule-body .rule-table.rt-eng:is(.rt-c4, .rt-c5):not(.rt-long) td:first-child { white-space: normal; min-width: 46px; max-width: 66px; }
   /* reicht es auf sehr schmalen Geräten nicht, bleibt die Personenspalte beim Wischen stehen */
   .rule-card .rule-table.rt-eng:is(.rt-c4, .rt-c5) td:first-child { position: sticky; left: 0; background: var(--glass-solid); }
 }
@@ -19588,6 +19588,6 @@ html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip
 }
 #main .result-banner .retry-row .rb-merk { justify-self: center; align-self: center; text-align: center; margin-inline: auto; }
 @media (max-width: 599px) {
-  .rule-card .rule-body .rule-table.rt-eng.rt-c5:not(.rt-long) { font-size: 13px; }
+  .rule-card .rule-body .rule-table.rt-eng.rt-c5:not(.rt-long) { font-size: calc(var(--fs-sm) * 0.89); }
   .rule-card .rule-body .rule-table.rt-eng.rt-c5:not(.rt-long) :is(td, th) { padding-right: 4px; }
 }

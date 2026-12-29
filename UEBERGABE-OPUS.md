@@ -2279,6 +2279,16 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **53–54:** Hören, Rückfragen, Vertretungsstunde und Unterrichtsmappe am Handy; Prüfliste mit eigenem Pfeil.
 - Durchsicht aller Hauptseiten auf vier Breiten: `portal/tests/darstellung50.e2e.cjs`.
 
+## Build 60–64 (29.12.2026): Aussehen und Bedienung
+
+- **Mein Fortschritt** (`features.js` progressV2, `konto.js` skillsHTML, `portal.js` portalProgressSummary): halb so lang, „Hier lohnt sich Üben“ mit höchstens drei Themen, Rest eingeklappt.
+- **Start** (`views.js` learnerHome): Grammatikvorschläge direkt unter der Hauptkarte, danach Etappen und Planfrage.
+- **Hören** (`lessonCard`, `.lcard.is-zeile`): Lernende sehen Zeilen, Lehrkräfte weiter Karten mit Material.
+- **Merkkästen**: 66 deutsche Fassungen haben jetzt dieselben Formentabellen wie die italienischen (`ruleHelp` in 568 Paketen). `ruleHoch()` stellt breite Tabellen unter 600 px hochkant (nur Anzeige); `.rt-eng` setzt vier- und fünfspaltige enger.
+- **Themenseite** (`grLos`): „Erste Übung starten / Übung fortsetzen / Nächste Übung“ im Kopf.
+- **Ergebnis**: „Merkkasten ansehen“ unter der Hälfte der Punkte; kurze Körbe (io, tu …) zu dritt.
+- Quellen: Kaliisa 2024, Alpizar 2020 (90 Einträge), EMPIRIE.md Abschnitt 11.
+
 ## Build 55–59 (29.12.2026): Lehrplan-Ansicht, Durchsicht aller Übungen
 
 - **Lehrplan:** `portal/dist/lehrplan-data.js` hält je Klasse Etappen, Punkte und zugehörige Themen; `lehrplan.js` zeigt sie. Zuordnung ist eigene Arbeit nach dem LehrplanPLUS, keine amtliche Freigabe: In der App steht deshalb „orientiert sich“. Punkte ohne Übung bleiben sichtbar. Zwillingsthemen von Kl. 12 und 13 zählt `lpEinmal` nur einmal.

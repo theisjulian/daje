@@ -253,7 +253,8 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     const today = await p.evaluate(() => Number([...document.querySelectorAll('.week-bars .day-bar b')].at(-1).textContent));
     assert.ok(today >= 3, 'heute im Wochenbalken: ' + today);
     const t = await p.textContent('main');
-    assert.match(t, /GRAMMATIK\s*\d+ Grammatikübung(en)? geprüft\./);
+    assert.match(t, /Zuletzt geprüft/); // Build 60: die letzten Ergebnisse statt eines Zählsatzes
+    assert.ok(await p.locator('.fs-letzte .listening-results > div').count() >= 3);
     assert.doesNotMatch(t, /1 Hörübungen/);
     await p.evaluate(() => nav('start'));
     assert.match(await p.textContent('.today-ex'), /^heute \d+ Übung(en)?$/);
@@ -388,7 +389,7 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
         for (const src of [x.grammar.rule, x.grammar.ruleHelp].filter(Boolean)) {
           if (!/^\s*\|/m.test(src) || seen.has(src)) continue;
           seen.add(src);
-          body.innerHTML = ruleHTML(src, 'it');
+          body.innerHTML = ruleHTML(ruleHoch(src), 'it'); // Build 63: wie in der App, am Handy hochkant
           const cw = body.getBoundingClientRect().width;
           for (const t of body.querySelectorAll('table')) {
             tables++;
