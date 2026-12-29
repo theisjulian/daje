@@ -19852,4 +19852,4 @@ html.is-beamer .gc-reihe .gc.is-set .gc-w:has(> .gc-o) { display: none; }
 /* Kurzlisten mit langen Antworten: zwei Spalten nur, wenn Text und Feld nebeneinander passen */
 @media screen { html:not(.is-beamer) .lesson-page .q .gap-text.is-liste.gl-weit:has(.gl:nth-child(6)):not(:has(.gl-lang)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); } }
 /* Kurze Zeilen: Feld neben dem Text, solange beides passt; sonst das Feld darunter, der Text bleibt in einer Zeile */
-.lesson-page .gap-text.is-liste .gl:not(.gl-lang) > .gl-t { flex-basis: auto; min-width: min(6ch, 100%); }
+.lesson-page .gap-text.is-liste.gl-weit:not(:has(.gl-e)) .gl:not(.gl-lang) > .gl-t { flex-basis: auto; min-width: min(9ch, 100%); }
