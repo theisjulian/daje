@@ -789,6 +789,11 @@ function verbsPage() {
   $('main').innerHTML = `<div class="page vb-page"><button class="quiet back-link" data-nav="grammatik">Grammatik</button><header class="page-head"><div class="eyebrow">VERBEN</div><h1 lang="it">Verbi.</h1><p>Wähle dein Lernjahr, dann eine Übungsart. Zeiten und Verben kommen Schritt für Schritt dazu.</p></header>
   ${vbCtrl()}
   ${VB_STATE.mode === 'table' ? vbTable() : vbRound()}</div>`;
+  // Build 52: Am Handy sind Verben und Zeiten je eine wischbare Reihe – die Wahl steht nach dem Aufbau im Blick
+  for (const r of document.querySelectorAll('.vb-ctrl .vb-chips')) {
+    const on = r.querySelector('.on');
+    if (on && r.scrollWidth > r.clientWidth) r.scrollLeft = Math.max(0, on.offsetLeft - r.offsetLeft - 40);
+  }
   if (!autoFocusOK()) return;
   if (!VB_STATE.checked && VB_STATE.mode === 'table') document.querySelector('[data-vb-in="0"]')?.focus({ preventScroll: true });
   const q = VB_STATE.quiz;

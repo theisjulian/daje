@@ -2267,3 +2267,12 @@ Anfang im Auftrag wird nur gekürzt, wenn der Rest neu ist (D47-04). Musterlösu
 (D47-08). Schlüssel mit mindestens 6 mm bis zu den Punkten (D47-11). „(parte 1/2)“ nicht im CILS-Heft (D47-17). 3.1/3.2 hängend
 (D47-18). Titel in Mappen nicht doppelt (D47-19). Word: Schrift der Gestaltung statt Georgia (D47-05), „Inhalt · im Abitur 40 %“ (D47-20).
 Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
+
+## Build 48–54 (29.12.2026): Handy und Tablet, neue Abfrageformen, Quellen
+
+- **48–49:** Lernjahre als Kacheln (`lernjahr.js`), Vokabelüben neu gestaltet, Abfrageformen in `kreativ.js`, Etappen, Wochenziel und Wenn-dann-Plan in `anreiz.js`. Quellenverzeichnis: Daten in `uebergabe/quellen.json`, `werkzeuge/quellen-bauen.py` erzeugt `portal/dist/quellen.js`. Quellen nie direkt in der erzeugten Datei ändern.
+- **50:** Kurzlisten ab 700 px zweispaltig, nur wenn die längste Zeile passt (`--gc-b`).
+- **51:** Zuordnen: Sind alle Karten verteilt, stehen Paare in einer Zeile. Kein Fokusrahmen nach Fingertipp (`html.per-touch`), Tab-Taste schaltet ihn wieder ein.
+- **52:** Artikel- und Plurallisten am Handy mit Wort und Bedeutung in einer Spalte (`gcZeilen` in `views.js`); Verbfilter je eine wischbare Reihe.
+- **53–54:** Hören, Rückfragen, Vertretungsstunde und Unterrichtsmappe am Handy; Prüfliste mit eigenem Pfeil.
+- Durchsicht aller Hauptseiten auf vier Breiten: `portal/tests/darstellung50.e2e.cjs`.

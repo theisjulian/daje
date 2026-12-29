@@ -19236,3 +19236,92 @@ html.is-beamer .l-tasks > .bm-titel { white-space: nowrap; overflow: hidden; tex
   .wf-upto + .small.muted { margin: -12px 0 -4px; }
   .page.is-wenige > .catalog-count, #main .page > .catalog-count { margin-bottom: 4px; }
 }
+
+/* ===== Build 51 · Aufgaben und Ergebnis am Handy ===== */
+/* Fokusrahmen nur bei Tastaturbedienung: nach einem Fingertipp setzt daje den Fokus selbst weiter (Ergebnis, „Weiter“),
+   dort störte der kräftige Rahmen. Tab oder Pfeiltasten schalten ihn wieder ein (anreiz.js: html.per-touch). */
+html.per-touch :is(button, .button, a, summary, .result-banner, .erg, h1, h2, h3, section, article, [tabindex='-1']):focus-visible { outline: none; }
+/* Antwortfelder deutlich als Feld */
+:root[data-skin='daje'] #main .lesson-page .q :is(.sc-input, input[data-listen-answer]:not([type=radio]):not([type=checkbox]), textarea[data-listen-answer]):not(.is-correct):not(.is-wrong):not(:focus) { background: color-mix(in srgb, var(--blue) 5%, var(--glass-solid)); border-color: color-mix(in srgb, var(--blue) 26%, transparent); }
+/* Zuordnen: belegtes Feld ohne zweiten Rahmen, Zeile nach dem Korrigieren getönt; sind alle Karten verteilt, stehen Paare in einer Zeile */
+html:not(.is-beamer)[data-skin] .lesson-page .mt-slot:has(> .ix-chip) { border-color: transparent; background: none; padding: 0; }
+html:not(.is-beamer)[data-skin] .lesson-page .mt-slot > .ix-chip { width: 100%; margin: 0; background: color-mix(in srgb, var(--blue) 7%, var(--glass-solid)); border-color: color-mix(in srgb, var(--blue) 26%, transparent); box-shadow: none; }
+html:not(.is-beamer)[data-skin] .lesson-page .mt-row.is-correct { border-color: var(--green); background: color-mix(in srgb, var(--green) 13%, var(--glass-solid)); }
+html:not(.is-beamer)[data-skin] .lesson-page .mt-row.is-wrong { border-color: var(--red); background: color-mix(in srgb, var(--red) 9%, var(--glass-solid)); }
+html:not(.is-beamer)[data-skin] .lesson-page :is(.mt-row, .sc-row):is(.is-correct, .is-wrong) :is(.ix-chip, .sc-input) { background: var(--glass-solid) !important; border-color: transparent !important; }
+html:not(.is-beamer) .lesson-page .mt.is-seite:has(> .mt-pool:empty) { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: 'rows' 'pool'; }
+html:not(.is-beamer) .lesson-page .mt.is-seite > .mt-pool:empty { position: static; min-height: 36px; padding: 4px; box-shadow: none; background: none; border: 0; }
+@media (max-width: 699px) {
+  html:not(.is-beamer) .lesson-page .mt.is-seite:has(> .mt-pool:empty) .mt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(min-content, 1.15fr); align-items: center; gap: 10px; padding: 6px 6px 6px 14px; }
+  html:not(.is-beamer)[data-skin] .lesson-page .mt.is-seite .mt-slot > .ix-chip { padding-inline: 12px; }
+}
+html:not(.is-beamer) .lesson-page .mt:has(.mt-row:is(.is-correct, .is-wrong)) > .mt-pool:empty { display: none; }
+html:not(.is-beamer)[data-skin] .lesson-page .mt.is-streifen .mt-slot > .ix-chip { padding-block: 8px; }
+
+/* ===== Build 52 · Verben, Würfeln, Fortschritt ===== */
+.gl-de { white-space: nowrap; font-size: 0.86em; color: var(--label-2, var(--muted)); }
+@media (max-width: 560px) {
+  #main .vb-ctrl > .vb-row:not(.vb-pick) > .vb-chips {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -18px; padding: 3px 28px 5px 18px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 34px), transparent);
+  }
+  #main .vb-ctrl > .vb-row > .vb-chips::-webkit-scrollbar { display: none; }
+  #main .vb-ctrl > .vb-row > .vb-chips > .vb-chip { flex: none; }
+  #main .vb-page { row-gap: 18px; }
+}
+.gcz-t::before { content: ' '; }
+@media (max-width: 560px) {
+  html:not(.is-beamer) .gap-text:has(> .gcz) > br { display: none; }
+  html:not(.is-beamer) .gap-text > .gcz { display: flex; align-items: center; gap: 12px; padding: 5px 0; line-height: 1.3; }
+  html:not(.is-beamer) .gap-text > .gcz + .gcz, html:not(.is-beamer) .gap-text > br + .gcz { border-top: 1px solid var(--hairline); }
+  .gap-text > .gcz > :first-child { flex: none; }
+  .gap-text > .gcz > .gcz-t { flex: 1; min-width: 0; }
+  .gap-text > .gcz > .gcz-t::before { content: none; }
+  #main .next-panel .session-actions > .button, #main .progress-layout .session-actions > .button { flex: 1 1 100%; white-space: nowrap; }
+}
+@media (max-width: 350px) {
+  .lesson-page .mt.is-seite.mt--kurz { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 8px; }
+  .lesson-page .mt.is-seite > .mt-pool { padding: 6px 0 6px 2px; }
+  .lesson-page .mt.is-seite > .mt-pool .ix-chip { padding-inline: 8px; }
+}
+@media (max-width: 560px) {
+  html:not(.is-beamer) .gap-text > .gcz:has(.is-set.is-wrong, .is-set.is-correct) > :first-child { min-width: 48px; }
+}
+@media (max-width: 560px) {
+  html:not(.is-beamer) .gcz .gl-de { display: block; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+  html:not(.is-beamer) .gap-text > .gcz > .gc { margin-inline: 0; }
+}
+@media (max-width: 350px) { html:not(.is-beamer) .gap-text > .gcz { gap: 8px; } }
+@media (max-width: 350px) { html:not(.is-beamer) .gcz .gl-de { font-size: 0.8em; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; } }
+
+/* ===== Build 53 · Hören ===== */
+@media (max-width: 699px) {
+  #main .page > .catalog-count { margin: -14px 0 -10px; }
+  .lesson-page .lesson-head p { -webkit-line-clamp: 5; line-clamp: 5; text-wrap: pretty; }
+}
+
+/* ===== Build 54 · Lehrkraftbereich ===== */
+@media (min-width: 381px) { dialog.daje-frage .df-acts:not(.is-single) { grid-template-columns: minmax(86px, 1fr) minmax(min-content, auto); } dialog.daje-frage .df-acts .df-yes { padding-inline: 20px; } }
+#main details.pruef-offen { padding: 0; border-radius: 16px; overflow: hidden; }
+#main details.pruef-offen > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+#main details.pruef-offen > summary::-webkit-details-marker { display: none; }
+#main details.pruef-offen > summary::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--orange, #d9730d); }
+#main details.pruef-offen > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--label-3, currentColor); border-bottom: 2px solid var(--label-3, currentColor); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+#main details.pruef-offen[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+#main details.pruef-offen > :not(summary) { margin-inline: 16px; }
+#main details.pruef-offen > :last-child { margin-bottom: 14px; }
+/* Unterrichtsmappe und Vertretungsstunde am Handy: Lernjahr und Lektion in zwei bündigen Spalten statt einzeln untereinander */
+@media (max-width: 560px) {
+  dialog .chip-row:is(:has(> [data-wsq='band']), :has(> [data-vt='band']), :has(> [data-vt='upto'])) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  dialog .chip-row:is(:has(> [data-wsq='band']), :has(> [data-vt='band']), :has(> [data-vt='upto'])) > .chip { width: 100%; min-width: 0; margin: 0; padding: 6px 4px; font-size: 13.5px; letter-spacing: -0.01em; line-height: 1.2; white-space: normal; text-wrap: balance; text-align: center; justify-content: center; }
+  dialog .chip-row > .chip { white-space: normal; }
+}
+#main .pruef-offen .po-counts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0; }
+#main .pruef-offen .po-counts > span { font-size: 14px; }
+#main :is(.po-g, .ed-catalog) > summary { list-style: none; display: flex !important; flex-flow: row nowrap; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+#main :is(.po-g, .ed-catalog) > summary::-webkit-details-marker { display: none; }
+#main :is(.po-g, .ed-catalog) > summary::before { content: ''; display: block; position: static; margin: 0 4px 0 0; flex: none; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: 0.55; transform: rotate(-45deg); transition: transform 0.2s; }
+#main :is(.po-g, .ed-catalog)[open] > summary::before { transform: rotate(45deg); }
+#main .po-g + .po-g { border-top: 1px solid var(--hairline); }
+@media (max-width: 699px) { .lesson-page .checkbar .ex-wz > span:last-child { letter-spacing: -0.02em; } #main .checkbar .ex-wz[data-ex-blatt='regel'] { padding-inline: 7px; } }
+@media (max-width: 699px) { :root[data-skin]:not([data-skin='daje']) #main .result-banner:not(.is-klein) .retry-row { display: grid; justify-items: stretch; width: 100%; } :root[data-skin]:not([data-skin='daje']) #main .result-banner:not(.is-klein) .retry-row > .button { width: 100%; max-width: none; } }

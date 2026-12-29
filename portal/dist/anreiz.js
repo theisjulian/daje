@@ -117,3 +117,6 @@ document.addEventListener('change', e => {
   persistProfiles();
   toast('Wochenziel gespeichert.');
 });
+/* ---- Bedienart (Build 51): Fokusrahmen nur, wenn jemand mit der Tastatur unterwegs ist ---- */
+addEventListener('pointerdown', e => document.documentElement.classList.toggle('per-touch', e.pointerType === 'touch'), true);
+addEventListener('keydown', e => /^(Tab|Arrow|Escape|F6)/.test(e.key) && document.documentElement.classList.remove('per-touch'), true);

@@ -59,6 +59,89 @@ let fehler = 0;
       assert.deepEqual(page.fehler, []);
       await ctx.close();
     }]),
+    ['Zuordnen am Handy: alle Karten verteilt → Paare in einer Zeile, nach dem Korrigieren getönt, kein Text ragt aus der Karte', async () => {
+      for (const w of [320, 390]) {
+        const { ctx, page } = await fresh(w, 844);
+        await page.evaluate(() => { openListening('g-daje-202-020'); setFocusMode(false); });
+        await page.waitForTimeout(700);
+        for (let i = 0; i < 8; i++) {
+          await page.evaluate(() => document.querySelector('.mt-pool .ix-chip').click());
+          await page.evaluate(() => [...document.querySelectorAll('.mt-slot')].find(x => !x.querySelector('.ix-chip')).click());
+        }
+        const paare = () => page.evaluate(() => [...document.querySelectorAll('.mt-row')].map(r => {
+          const l = r.querySelector('.mt-left').getBoundingClientRect(), c = r.querySelector('.ix-chip').getBoundingClientRect(), t = r.querySelector('.ix-chip-t').getBoundingClientRect();
+          return c.left >= l.right - 1 && Math.abs(c.top + c.height / 2 - l.top - l.height / 2) < 6 && t.right <= c.right - 4;
+        }));
+        assert.ok((await paare()).every(Boolean), w + ' vorher');
+        await page.locator('#listening-form [type=submit]').tap();
+        await page.waitForTimeout(900);
+        assert.ok((await paare()).every(Boolean), w + ' nachher');
+        const f = await page.evaluate(() => [getComputedStyle(document.querySelector('.mt-row.is-wrong')).backgroundColor !== getComputedStyle(document.querySelector('.mt-row.is-correct')).backgroundColor, getComputedStyle(document.querySelector('.result-banner')).outlineStyle]);
+        assert.deepEqual(f, [true, 'none']);
+        await page.keyboard.press('Tab');
+        assert.equal(await page.evaluate(() => document.documentElement.classList.contains('per-touch')), false);
+        await ctx.close();
+      }
+    }],
+    ['Neu würfeln am Handy: Auswahl links, Wort und Bedeutung bündig in einer Spalte – vor und nach dem Korrigieren', async () => {
+      const { ctx, page } = await fresh(320, 700);
+      await page.evaluate(() => [...document.querySelectorAll('#main button')].find(b => b.textContent.trim() === 'Klasse 9')?.click());
+      await page.waitForTimeout(600);
+      const spalte = () => page.evaluate(() => {
+        const z = [...document.querySelectorAll('.gap-text > .gcz')];
+        const l = z.map(e => Math.round(e.querySelector('.gcz-t').getBoundingClientRect().left));
+        return { zeilen: z.length, spanne: Math.max(...l) - Math.min(...l), raus: z.some(e => e.scrollWidth > e.clientWidth + 1) };
+      });
+      for (let i = 0; i < 6; i++) {
+        await page.evaluate(() => nav('wuerfeln'));
+        await page.waitForTimeout(250);
+        await page.evaluate(() => document.querySelector('.wf-levels .button').click());
+        await page.waitForTimeout(450);
+        assert.deepEqual(await spalte(), { zeilen: 12, spanne: 0, raus: false });
+      }
+      await page.evaluate(() => {
+        document.querySelectorAll('#listening-form .gc').forEach(g => g.querySelector('button').click());
+        document.querySelector('#listening-form [type=submit]').click();
+      });
+      await page.waitForTimeout(1100);
+      const n = await spalte();
+      assert.ok(n.zeilen === 12 && n.spanne <= 14 && !n.raus, JSON.stringify(n));
+      await ctx.close();
+    }],
+    ['Verben am Handy: Filter je eine Reihe, gewählte Zeit im Blick, Aufgabe ohne langes Scrollen', async () => {
+      const { ctx, page } = await fresh(390, 844);
+      const r = await page.evaluate(async () => {
+        nav('verben');
+        await new Promise(r => setTimeout(r, 400));
+        document.querySelector('[data-vb="band"][data-v="3"]').click();
+        await new Promise(r => setTimeout(r, 200));
+        [...document.querySelectorAll('[data-vb="tense"]')].at(-1).click();
+        await new Promise(r => setTimeout(r, 300));
+        const on = document.querySelector('[data-vb="tense"].on').getBoundingClientRect();
+        return { reihen: [...document.querySelectorAll('.vb-ctrl > .vb-row:not(.vb-pick) > .vb-chips')].map(c => new Set([...c.children].map(b => Math.round(b.getBoundingClientRect().top))).size), sichtbar: on.left >= 0 && on.right <= innerWidth };
+      });
+      assert.deepEqual(r, { reihen: [1, 1], sichtbar: true });
+      await ctx.close();
+    }],
+    ['Lehrkraft am Handy: Rückfrage einzeilig, Vertretungsstunde in zwei Spalten, Prüfliste mit eigenem Pfeil', async () => {
+      const { ctx, page } = await fresh(390, 844);
+      const klick = t => page.evaluate(t => [...document.querySelectorAll('button')].filter(e => e.getClientRects().length).find(e => e.textContent.trim().startsWith(t)).click(), t);
+      await klick('Lehrkräfte');
+      await page.waitForTimeout(400);
+      const ja = await page.$eval('dialog[open] [data-frage=ok]', b => { const r = document.createRange(); r.selectNodeContents(b); return r.getClientRects().length; });
+      assert.equal(ja, 1, 'Knopf der Rückfrage bricht um');
+      await page.click('dialog[open] [data-frage=ok]');
+      await page.waitForTimeout(500);
+      await klick('Vertretungsstunde');
+      await page.waitForTimeout(500);
+      const sp = await page.evaluate(() => ['band', 'upto'].map(k => new Set([...document.querySelectorAll(`dialog[open] [data-vt="${k}"]`)].map(b => Math.round(b.getBoundingClientRect().left))).size));
+      assert.deepEqual(sp, [2, 2]);
+      await page.evaluate(() => { document.querySelector('dialog[open]').close(); nav('grammatik'); });
+      await page.waitForTimeout(500);
+      const l = await page.evaluate(() => { const d = document.querySelector('.pruef-offen'); d.open = true; const s = d.querySelector('.po-g > summary'); return [getComputedStyle(s).display, s.getBoundingClientRect().height < 50]; });
+      assert.deepEqual(l, ['flex', true]);
+      await ctx.close();
+    }],
     ['iPad: Auswahl-Lücken ohne Umbruch, Rechenliste zweispaltig, Korrigieren rechts, neue Zeiten mit Punkt', async () => {
       for (const [w, h] of [[820, 1180], [1180, 820]]) {
         const { ctx, page } = await fresh(w, h);

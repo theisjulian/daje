@@ -1004,6 +1004,16 @@ function gcListe(text) {
   const lines = String(text).split('\n').filter(l => l.trim());
   return lines.length >= 4 && lines.every(l => (l.match(GAP_MARK) || []).length === 1 && plainRich(l.replace(GAP_MARK, '')).trim().length <= 32);
 }
+/* Build 52: Zeilen „il / la / lo nome (die Bedeutung)“ als <span class="gcz"> – am Handy steht die Auswahl links, das Wort mit
+   seiner Bedeutung rechts daneben in einer Spalte (CSS). Umbrüche bleiben im HTML, überall sonst sieht es aus wie vorher. */
+const gcZeilen = html => {
+  const zeilen = html.split(/<br>|\n/);
+  if (zeilen.length < 4 || !html.includes('class="gl-de"')) return html;
+  const flach = l => l.replace(/<span class="nw">([^<]*)<\/span>/g, '$1').replace(/<span class="gl-de">([^<]*)<\/span>/g, '$1');
+  const teile = zeilen.map(l => /^\s*<span class="(gc|gap-paar)[\s"]/.test(l) && flach(l).match(/^(.*<\/span>)\s*([^<>(]+)(\([^<>]*\))?\s*$/));
+  if (!teile.every(Boolean)) return html;
+  return teile.map(([, wahl, wort, de]) => `<span class="gcz">${wahl}<span class="gcz-t">${wort}${de ? `<span class="gl-de" lang="de">${de}</span>` : ''}</span></span>`).join('<br>');
+};
 /* Build 50: Breite der längsten Zeile samt Auswahl (in ch) – zweispaltig nur, wenn sie ohne Umbruch in die Spalte passt */
 function gcBreite(q) {
   const wahl = Math.max(0, ...(q.gaps || []).map(g => (g.options || []).reduce((n, o) => n + String(o).length + 3.5, 0)));
@@ -1024,7 +1034,7 @@ function gapHTML(text, fn, kleb = false) {
   return html.replace(/((?:[^\s<>&;\uE001]*(?:’|&#39;)|[«„“(])?)\uE000(\d+)\uE001([.,;:!?…)»”]*)/g, (m, vor, k, nach) => {
     const h = fn(parts[k - 1], ++n);
     return kleb && (vor || nach) ? `<span class="gap-kleb">${vor}${h}${nach ? '\u2060' + nach : ''}</span>` : vor + h + nach;
-  });
+  }).replace(kleb ? /\((?:der|die|das) (?:[^()<>]|\([^()<>]*\)){1,30}\)/g : /(?!)/g, m => `<span class="gl-de">${m}</span>`); // Build 52: deutsche Bedeutung ruhig und als Einheit
 }
 const sameAnswer = (list, v) => list.some(a => TheisContent.sameText(a, v));
 
@@ -1736,11 +1746,11 @@ function questionHTML(x, q, index, state) {
       '</div>';
   } else if (q.type === 'gap_choice')
     // Build 37 (D36-15): kurze Zeilen mit je einer Lücke („il / la / lo parco“) als Liste – ab 700 px zweispaltig (CSS .gc-liste)
-    field = `<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}" ${gcListe(q.text) ? `style="--gc-b: ${gcBreite(q)}ch"` : ''} lang="${x.language}">${gapHTML(q.text, (id, n) => {
+    field = `<p class="gap-text${gcListe(q.text) ? ' gc-liste' : ''}" ${gcListe(q.text) ? `style="--gc-b: ${gcBreite(q)}ch"` : ''} lang="${x.language}">${gcZeilen(gapHTML(q.text, (id, n) => {
       const g = q.gaps.find(v => v.id === id);
       const val = ownPart(parts, id) ? parts[id] : '';
       return mitNr(n, val === g.answer, ixChoiceGap(q, id, n, val, val === g.answer, state.checked));
-    }, true)}</p>`;
+    }, true))}</p>`;
   else if (q.type === 'note_fill') {
     const qAns = q.gaps.flatMap(g => g.acceptedAnswers);
     const html = gapHTML(q.text, (id, n) => {
