@@ -1,7 +1,7 @@
 'use strict';
 /* Quellenverzeichnis (Hilfe → Quellen). Nicht von Hand ändern: uebergabe/quellen.json bearbeiten, dann python3 werkzeuge/quellen-bauen.py */
 window.dajeQuellen = {
- "stand": "29.12.2026",
+ "stand": "30.12.2026",
  "gruppen": [
   {
    "t": "Lehrplan und Rahmen",
@@ -252,6 +252,18 @@ window.dajeQuellen = {
      "p": "Zusammenfassung"
     },
     {
+     "id": "mazza2016",
+     "a": "Mazza, S., Gerbier, E., Gustin, M.-P., Kasikci, Z., Koenig, O., Toppino, T. C., & Magnin, M.",
+     "j": "2016",
+     "t": "Relearn Faster and Retain Longer",
+     "w": "Psychological Science, 27(10), 1321–1330",
+     "u": "https://doi.org/10.1177/0956797616659930",
+     "b": "Vokabeln abends lernen und am nächsten Morgen wiederholen: Das brauchte halb so viel Übung und hielt länger, auch nach sechs Monaten (40 Personen).",
+     "n": "Der Tipp zum Verteilen nennt Abend und Morgen, und der eigene Plan bietet diesen Rhythmus an.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
      "id": "pashler2008",
      "a": "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R.",
      "j": "2008",
@@ -413,6 +425,18 @@ window.dajeQuellen = {
      "p": "Zusammenfassung"
     },
     {
+     "id": "leung2019",
+     "a": "Leung, K. C.",
+     "j": "2019",
+     "t": "An updated meta-analysis on the effect of peer tutoring on tutors’ achievement",
+     "w": "School Psychology International, 40(2), 200–214",
+     "u": "https://doi.org/10.1177/0143034318808832",
+     "b": "Auch wer andere abfragt und ihnen erklärt, lernt dabei (16 Studien, mittlerer Effekt 0,43). Vokabeln standen nicht im Mittelpunkt.",
+     "n": "„Frag mich ab“: Eine Person hält das Gerät und fragt, die andere antwortet laut.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
      "id": "nation2013",
      "a": "Nation, I. S. P.",
      "j": "2013",
@@ -423,6 +447,18 @@ window.dajeQuellen = {
      "n": "Neben der Übersetzung zeigt daje Artikel, Beispielsatz, Verwendung und Aussprache.",
      "s": "mittel",
      "p": "Bibliografie"
+    },
+    {
+     "id": "ou2018",
+     "a": "Ou, K.-L., Tarng, W., & Chen, Y.-R.",
+     "j": "2018",
+     "t": "Vocabulary Learning through Picture-Viewing and Picture-Drawing on Tablets",
+     "w": "International Journal of Distance Education Technologies, 16(3), 64–80",
+     "u": "https://doi.org/10.4018/ijdet.2018070104",
+     "b": "52 Grundschulkinder lernten Englisch am Tablet. Wer die Bilder selbst zeichnete, war motivierter und behielt mehr als mit fertigen Bildern.",
+     "n": "Bei „Zeichnen“ malt man selbst, daje zeigt kein fertiges Bild.",
+     "s": "schwach",
+     "p": "Zusammenfassung"
     },
     {
      "id": "schmitt2008",
@@ -481,6 +517,18 @@ window.dajeQuellen = {
      "u": "https://doi.org/10.3916/c50-2017-05",
      "b": "Wer Französisch-Vokabeln tippte oder von Hand schrieb, konnte Rechtschreibung und Akzente besser als mit Ankreuzen (282 Lernende).",
      "n": "Antworten werden getippt, mit Tasten für Akzente.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
+     "id": "wammes2016",
+     "a": "Wammes, J. D., Meade, M. E., & Fernandes, M. A.",
+     "j": "2016",
+     "t": "The drawing effect: Evidence for reliable and robust memory benefits in free recall",
+     "w": "Quarterly Journal of Experimental Psychology, 69(9), 1752–1776",
+     "u": "https://doi.org/10.1080/17470218.2015.1094494",
+     "b": "In sieben Experimenten wurden gezeichnete Wörter besser erinnert als abgeschriebene. Es ging um Wörter der eigenen Sprache.",
+     "n": "„Zeichnen“: erst eine schnelle Skizze, danach das Wort zur eigenen Zeichnung schreiben. Weil es nicht um Fremdsprachen ging, steht „Experimentell“ dabei.",
      "s": "mittel",
      "p": "Zusammenfassung"
     },
@@ -901,6 +949,18 @@ window.dajeQuellen = {
      "p": "Bibliografie"
     },
     {
+     "id": "finn2025",
+     "a": "Finn, B., Miele, D. B., & Wigfield, A.",
+     "j": "2025",
+     "t": "Investigating the Remembered Success Effect With Elementary and Middle School Students",
+     "w": "Journal of Educational Psychology",
+     "u": "https://eric.ed.gov/?id=EJ1507009",
+     "b": "570 Kinder der 3. und 6. Klasse wählten schwierige Matheaufgaben lieber noch einmal, wenn am Anfang oder Ende etwas Leichteres dabei war.",
+     "n": "Eine Wortschatzrunde endet mit dem Wort, das am sichersten sitzt.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
      "id": "gollwitzer2006",
      "a": "Gollwitzer, P. M., & Sheeran, P.",
      "j": "2006",
@@ -911,6 +971,18 @@ window.dajeQuellen = {
      "n": "Auf der Startseite kann man sich einen Wenn-dann-Plan aussuchen: eine feste Gelegenheit und einen Plan B.",
      "s": "stark",
      "p": "Bibliografie"
+    },
+    {
+     "id": "gurel2020",
+     "a": "Gürel, Ç., Brummelman, E., Sedikides, C., & Overbeek, G.",
+     "j": "2020",
+     "t": "Better than my past self: Temporal comparison raises children’s pride without triggering superiority goals",
+     "w": "Journal of Experimental Psychology: General, 149(8), 1554–1566",
+     "u": "https://doi.org/10.1037/xge0000733",
+     "b": "583 Kinder und Jugendliche waren stolz, wenn sie sich mit ihrem früheren Können verglichen, und wollten dabei nicht besser sein als andere.",
+     "n": "Das Ergebnis zeigt Wörter, die zuletzt noch nicht saßen und jetzt gewusst wurden. Vergleiche mit anderen gibt es nicht.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
     },
     {
      "id": "hanus2015",
@@ -961,6 +1033,18 @@ window.dajeQuellen = {
      "p": "Zusammenfassung"
     },
     {
+     "id": "hwang2024",
+     "a": "Hwang, H.-B., Coss, M. D., Loewen, S., & Tagarelli, K. M.",
+     "j": "2024",
+     "t": "Acceptance and engagement patterns of mobile-assisted language learning among non-conventional adult L2 learners: A survival analysis",
+     "w": "Studies in Second Language Acquisition, 46(4), 969–995",
+     "u": "https://doi.org/10.1017/s0272263124000354",
+     "b": "Bei 3670 Erwachsenen mit einer Sprachlern-App gehörten Pausen zum Dranbleiben. Wer die App gern annahm, pausierte öfter, kam aber schneller zurück.",
+     "n": "Nach einer Pause begrüßt daje ohne Vorwurf und schlägt eine kurze Runde vor.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
      "id": "kaliisa2024",
      "a": "Kaliisa, R., Misiejuk, K., López-Pernas, S., Khalil, M., & Saqr, M.",
      "j": "2024",
@@ -982,6 +1066,18 @@ window.dajeQuellen = {
      "b": "Eine Gewohnheit braucht Zeit, im Versuch zwischen 18 und 254 Tagen. Ein ausgelassener Tag schadete kaum (96 Erwachsene).",
      "n": "Das Wochenziel lässt freie Tage zu; ein ausgelassener Tag löst keine Meldung aus.",
      "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
+     "id": "li2024",
+     "a": "Li, L., Hew, K. F., & Du, J.",
+     "j": "2024",
+     "t": "Gamification enhances student intrinsic motivation, perceptions of autonomy and relatedness, but minimal impact on competency: a meta-analysis and systematic review",
+     "w": "Educational Technology Research and Development, 72(2), 765–796",
+     "u": "https://doi.org/10.1007/s11423-023-10337-7",
+     "b": "Spielelemente erhöhten die Lust am Lernen im Schnitt nur wenig (g = 0,26; 35 Vergleiche). Am schwächsten wirkten sie auf das Gefühl, etwas zu können.",
+     "n": "daje verzichtet auf Punkte und Ranglisten und zeigt lieber, was man schon kann.",
+     "s": "stark",
      "p": "Zusammenfassung"
     },
     {
@@ -1074,6 +1170,18 @@ window.dajeQuellen = {
      "p": "Volltext"
     },
     {
+     "id": "chernev2015",
+     "a": "Chernev, A., Böckenholt, U., & Goodman, J.",
+     "j": "2015",
+     "t": "Choice overload: A conceptual review and meta-analysis",
+     "w": "Journal of Consumer Psychology, 25(2), 333–358",
+     "u": "https://doi.org/10.1016/j.jcps.2014.08.002",
+     "b": "Viele Möglichkeiten überfordern vor allem dann, wenn die Wahl schwierig ist und man nicht weiß, was man will (99 Beobachtungen, Kaufentscheidungen).",
+     "n": "Beim Üben steht eine Empfehlung groß oben, die anderen Übungsarten ruhig darunter.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
      "id": "kuster2018",
      "a": "Kuster, S. M., van Weerdenburg, M., Gompel, M., & Bosman, A. M. T.",
      "j": "2018",
@@ -1095,6 +1203,30 @@ window.dajeQuellen = {
      "b": "Dunkle Schrift auf hellem Grund war für Jüngere und Ältere besser lesbar als umgekehrt.",
      "n": "Hell und Dunkel sind wählbar.",
      "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
+     "id": "sonderegger2010",
+     "a": "Sonderegger, A., & Sauer, J.",
+     "j": "2010",
+     "t": "The influence of design aesthetics in usability testing: Effects on user performance and perceived usability",
+     "w": "Applied Ergonomics, 41(3), 403–410",
+     "u": "https://doi.org/10.1016/j.apergo.2009.09.002",
+     "b": "60 Jugendliche (14 bis 17 Jahre) lösten Aufgaben auf einem schönen Gerät schneller als auf einem unschönen mit denselben Funktionen und fanden es leichter zu bedienen.",
+     "n": "Aussehen gilt in daje als Teil der Bedienung, nicht als Beiwerk.",
+     "s": "mittel",
+     "p": "Zusammenfassung"
+    },
+    {
+     "id": "sundararajan2020",
+     "a": "Sundararajan, N., & Adesope, O.",
+     "j": "2020",
+     "t": "Keep It Coherent: A Meta-Analysis of the Seductive Details Effect",
+     "w": "Educational Psychology Review, 32(3), 707–734",
+     "u": "https://doi.org/10.1007/s10648-020-09522-4",
+     "b": "Interessantes, das nicht zur Sache gehört, kann das Lernen stören.",
+     "n": "Zeichnungen schmücken Kacheln und Überschriften, nie die Aufgabe selbst.",
+     "s": "stark",
      "p": "Zusammenfassung"
     },
     {

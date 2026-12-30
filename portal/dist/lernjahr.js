@@ -1,7 +1,10 @@
 /*
  * daje · Bilder der Lernjahre (Build 71): je Lernjahr ein Wahrzeichen als feine Linienzeichnung, selbst gezeichnet.
  *   1 Primo anno: Turin, Mole Antonelliana vor den Alpen · 2 Secondo anno: Rom, Kolosseum mit Schirmpinie ·
- *   3 Terzo anno: Siena (Torre del Mangia) und Venedig (Gondel) · ab Klasse 11: aufgeschlagenes Buch.
+ *   3 Terzo anno: Siena (Torre del Mangia) und Venedig (Gondel) ·
+ *   4 Quarto anno: Mailand, Dom und Straßenbahn (LehrplanPLUS 11: Leben in einer größeren Stadt, Made in Italy, Arbeitswelt) ·
+ *   5/6 Quinto e sesto anno: Florenz, Kuppel und Glockenturm (LehrplanPLUS 12/13: Bau- und Kunstgeschichte, Rinascimento, Tre Corone).
+ *   Sonst: aufgeschlagenes Buch.
  * Nur Weiß mit Deckkraft; die Farbe kommt aus dem CSS (--lj-…), daher in jedem Design und im Dunkelmodus stimmig.
  * Reiner Schmuck (aria-hidden), kein Text darin. Der Ort steht als Wort in der Kachel (window.dajeLernjahrOrt).
  */
@@ -94,6 +97,76 @@
     );
   }
 
+  function milano() {
+    const x = 160; // Mittelachse des Doms
+    // Fiale: Strebepfeiler mit spitzem Aufsatz und kleiner Figur
+    const fiale = (c, y, h = 20, w = 2.6) => l(`M${r(c - w)} ${y}L${c} ${y - h}L${r(c + w)} ${y}`, 1.5) + l(`M${c} ${y - h}v-3.500`, 1.3);
+    const pf = [-66, -42, -19, 19, 42, 66], hoehe = [120, 104, 88, 88, 104, 120];
+    const spitz = (c, y, b, h) => `M${r(c - b / 2)} ${y}V${r(y - h * 0.55)}Q${r(c - b / 2)} ${r(y - h * 0.85)} ${c} ${y - h}Q${r(c + b / 2)} ${r(y - h * 0.85)} ${r(c + b / 2)} ${r(y - h * 0.55)}V${y}`;
+    return (
+      // Häuserzeile im Hintergrund
+      s('M-160 160H-132V144H-104V160H-86V136H-58V152H-40V128H-14V146H6V134H30V150H50V138H78V150H92') +
+      s('M-122 152v0M-72 146v0M-28 138v0M18 144v0M64 146v0', 2.4, 0.4) +
+      // Vierungsturm mit der Madonnina
+      f(`M${x - 13} 82L${x - 8} 56H${x + 8}L${x + 13} 82`, 1.8, 0.14) + l(`M${x - 8} 56L${x} 16L${x + 8} 56M${x} 56V16`, 1.6) + l(`M${x} 16V9M${x - 2.5} 12.500L${x} 9L${x + 2.5} 12.500`, 1.4) +
+      fiale(x - 9.5, 58, 13, 2) + fiale(x + 9.5, 58, 13, 2) +
+      // Giebelwand, zur Mitte ansteigend
+      f(`M${x - 70} 196V128L${x - 42} 110L${x} 80L${x + 42} 110L${x + 70} 128V196Z`, 2, 0.13) +
+      // Maßwerkband unter der Traufe
+      l(`M${x - 66} 135L${x - 42} 119L${x} 89L${x + 42} 119L${x + 66} 135`, 1.2) +
+      // Strebepfeiler mit Fialen
+      pf.map((d, i) => l(`M${x + d - 2.6} 196V${hoehe[i]}M${x + d + 2.6} 196V${hoehe[i]}`, 1.5) + fiale(x + d, hoehe[i], 24)).join('') +
+      fiale(x - 30.5, 102, 15, 2) + fiale(x + 30.5, 102, 15, 2) + fiale(x - 54, 118, 13, 2) + fiale(x + 54, 118, 13, 2) +
+      // Fenster und Portale
+      l(spitz(x, 146, 17, 40), 1.6) + l(`M${x} 146V112M${x - 8.5} 126H${x + 8.5}`, 1.2) +
+      [-30.5, 30.5].map(d => l(spitz(x + d, 152, 10, 27), 1.4) + l(`M${x + d} 152V128`, 1.1)).join('') +
+      [-54, 54].map(d => l(spitz(x + d, 156, 8, 20), 1.4)).join('') +
+      l(spitz(x, 196, 19, 36), 1.8) + l(spitz(x, 196, 11, 25), 1.3) +
+      [-30.5, 30.5].map(d => l(spitz(x + d, 196, 12, 26), 1.5)).join('') + [-54, 54].map(d => l(spitz(x + d, 196, 10, 22), 1.5)).join('') +
+      // Straßenbahn mit Oberleitung
+      l('M-160 134H78', 1) +
+      l('M33 153L44 134M44 134h-7', 1.4) +
+      f('M-2 190V165Q-2 156 7 156H63Q72 156 72 165V190Z', 2, 0.24) +
+      l('M6 156L10 152.500H60L64 156', 1.5) +
+      [3, 17, 31, 45, 58].map((c, i) => l(`M${c} 163.500h${i === 0 || i === 4 ? 9 : 10}v11h${i === 0 || i === 4 ? -9 : -10}z`, 1.4)).join('') +
+      l('M-2 180H72', 1.4) + `<circle cx="13" cy="191.500" r="4.200" stroke-width="1.5"/><circle cx="57" cy="191.500" r="4.200" stroke-width="1.5"/>` +
+      l('M-160 196H262', 2)
+    );
+  }
+
+  function firenze() {
+    const x = 172, t = 78; // Achse der Kuppel, Achse des Glockenturms
+    const zypresse = (c, y, h) => f(`M${c} ${y}C${c - 7} ${y - h * 0.25} ${c - 4} ${y - h * 0.8} ${c} ${y - h}C${c + 4} ${y - h * 0.8} ${c + 7} ${y - h * 0.25} ${c} ${y}Z`, 1.6, 0.2) + l(`M${c} ${y}v6`, 1.5);
+    const zwilling = (c, y, b, h) => l(bogen(c - b / 2, y, b, h), 1.4) + l(`M${c} ${y}V${r(y - h + b / 2)}`, 1.1);
+    return (
+      // Hügel der Toskana
+      s('M-160 158C-128 132 -96 134 -62 148C-34 126 4 122 40 146') +
+      s('M-120 142C-96 124 -66 122 -40 134', 1.4, 0.3) +
+      zypresse(22, 190, 36) + zypresse(36, 190, 27) + zypresse(8, 190, 24) +
+      // Glockenturm
+      f(`M${t - 13} 196V66H${t + 13}V196`, 2, 0.14) + f(`M${t - 16} 66V60H${t + 16}V66Z`, 1.8, 0.24) +
+      l(`M${t - 13} 100H${t + 13}M${t - 13} 128H${t + 13}M${t - 13} 154H${t + 13}M${t - 13} 174H${t + 13}`, 1.4) +
+      zwilling(t, 96, 13, 24) + zwilling(t - 5.5, 124, 6, 16) + zwilling(t + 5.5, 124, 6, 16) + zwilling(t - 5.5, 150, 6, 15) + zwilling(t + 5.5, 150, 6, 15) +
+      l(`M${t - 8} 161h5v6h-5zM${t + 3} 161h5v6h-5z`, 1.2) +
+      // Langhaus
+      f(`M${t + 13} 196V152L${t + 24} 146H${x - 44}V196`, 1.8, 0.1) + [102, 116].map(c => l(bogen(c - 3.5, 176, 7, 16), 1.3)).join('') +
+      // Chor mit Halbkuppeln
+      f(`M${x - 48} 196V166H${x + 48}V196`, 1.9, 0.12) +
+      f(`M${x - 48} 166C${x - 46} 152 ${x - 36} 147 ${x - 26} 147V166Z`, 1.7, 0.16) + f(`M${x + 48} 166C${x + 46} 152 ${x + 36} 147 ${x + 26} 147V166Z`, 1.7, 0.16) +
+      [-38, -20, 0, 20, 38].map(d => l(bogen(x + d - 4, 190, 8, 17), 1.3)).join('') +
+      // Tambour mit Rundfenstern
+      f(`M${x - 40} 147V122H${x + 40}V147Z`, 1.8, 0.1) + l(`M${x - 17} 147V122M${x + 17} 147V122`, 1.4) + l(`M${x - 43} 122H${x + 43}`) +
+      [-28.5, 0, 28.5].map((d, i) => `<ellipse cx="${x + d}" cy="134.500" rx="${i === 1 ? 6.5 : 5}" ry="6.500" stroke-width="1.4"/>`).join('') +
+      // Kuppel mit Rippen
+      f(`M${x - 40} 122C${x - 40} 86 ${x - 24} 60 ${x - 7} 48H${x + 7}C${x + 24} 60 ${x + 40} 86 ${x + 40} 122Z`, 2, 0.22) +
+      l(`M${x - 17} 122C${x - 17} 90 ${x - 11} 64 ${x - 3} 48M${x + 17} 122C${x + 17} 90 ${x + 11} 64 ${x + 3} 48`, 1.6) +
+      // Laterne, Kugel, Kreuz
+      f(`M${x - 6} 48V34H${x + 6}V48Z`, 1.7, 0.16) + l(`M${x} 48V37M${x - 9} 48H${x + 9}M${x - 7.5} 34H${x + 7.5}M${x - 6} 34L${x} 21L${x + 6} 34`, 1.5) +
+      `<circle cx="${x}" cy="17.500" r="3" fill="#fff" fill-opacity=".5" stroke-width="1.3"/>` + l(`M${x} 14.500V6M${x - 2.8} 9.500H${x + 2.8}`, 1.3) +
+      l('M-160 196H262', 2)
+    );
+  }
+
   function libro() {
     return (
       f('M130 180C108 162 74 160 44 168V72C74 64 108 66 130 84C152 66 186 64 216 72V168C186 160 152 162 130 180Z', 2, 0.12) +
@@ -103,8 +176,8 @@
     );
   }
 
-  const BILD = { 1: torino, 2: roma, 3: sienaVenezia };
-  const ORT = { 1: 'Torino', 2: 'Roma', 3: 'Siena e Venezia' };
+  const BILD = { 1: torino, 2: roma, 3: sienaVenezia, 4: milano, 5: firenze, 6: firenze };
+  const ORT = { 1: 'Torino', 2: 'Roma', 3: 'Siena e Venezia', 4: 'Milano', 5: 'Firenze', 6: 'Firenze' };
   window.dajeLernjahrOrt = vol => ORT[vol] || '';
   /* Zeichen je Lektion (24 × 24, Linie), nach Stichwort im Titel; ohne Treffer ein Wortkärtchen */
   const LEKTION = [

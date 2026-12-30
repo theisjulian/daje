@@ -118,7 +118,7 @@ function lpKopf(year, themen, plan) {
   const fertig = st.filter(s => s.n && s.d >= s.n).length;
   const p = themen.length ? Math.round((100 * fertig) / themen.length) : 0;
   const name = year === 5 ? 'Quinto e sesto anno' : ANNO_NAMES[year];
-  return `<header class="ws-cover lj lj-hero gr-hero" data-vol="${Math.min(4, year)}">${window.dajeLernjahrBild ? dajeLernjahrBild(year) : ''}<div class="lj-text"><h2 class="lj-name" lang="it">${name}</h2><p class="lj-meta">${plan ? `<span>LehrplanPLUS</span> · <span>Italienisch ${LEHRPLAN[year].klasse}</span>` : `<span>${plural(themen.length, 'Thema', 'Themen')}</span>`}</p>${isTeacher() ? '' : `<div class="lj-stand${p ? '' : ' is-null'}">${p ? `<span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="lj-pz">${fertig ? `${fertig} von ${themen.length} geschafft` : 'Noch nicht begonnen'}</span></div>`}</div></header>`;
+  return `<header class="ws-cover lj lj-hero gr-hero" data-vol="${year}">${window.dajeLernjahrBild ? dajeLernjahrBild(year) : ''}<div class="lj-text"><h2 class="lj-name" lang="it">${name}</h2><p class="lj-meta">${plan ? `<span>LehrplanPLUS</span> ${LEHRPLAN[year].klasse}` : `<span>${plural(themen.length, 'Thema', 'Themen')}</span>`}</p>${isTeacher() ? '' : `<div class="lj-stand${p ? '' : ' is-null'}">${p ? `<span class="lj-bar" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}<span class="lj-pz">${fertig ? `${fertig} von ${themen.length} geschafft` : 'Noch nicht begonnen'}</span></div>`}</div></header>`;
 }
 /* Grammatikpunkte des Lehrplans und wie viele davon eigene Übungen haben (nur gezählt, nichts behauptet) */
 function lpDeckung(year) {

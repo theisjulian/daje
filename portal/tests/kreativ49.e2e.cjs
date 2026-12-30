@@ -129,8 +129,75 @@ let fehler = 0;
       assert.deepEqual(r, { verraten: false, ton: true, offen: true, gut: [1, 2], falsch: [1, 0, 1] });
       await ctx.close();
       const ohne = await fresh({ stimme: false });
-      assert.deepEqual(await ohne.page.evaluate(() => krArten(L2).map(a => a[0])), ['satz', 'buchstaben']);
+      assert.deepEqual(await ohne.page.evaluate(() => krArten(L2).map(a => a[0])), ['abfragen', 'satz', 'buchstaben']);
       await ohne.ctx.close();
+    }],
+    ['Zeichnen: Skizze bleibt beim Neuladen, danach zur Zeichnung schreiben, Stufe bleibt', async () => {
+      const { ctx, page } = await fresh();
+      const n = await page.evaluate(() => { start(krWoerter('zeichnen', allTrainingWords()).slice(0, 3), 'zeichnen'); return session.phase.join(''); });
+      assert.equal(n, '111444');
+      const mal = async () => {
+        const f = await page.locator('#kr-malen').boundingBox();
+        await page.mouse.move(f.x + 40, f.y + 40);
+        await page.mouse.down();
+        await page.mouse.move(f.x + 120, f.y + 90, { steps: 4 });
+        await page.mouse.up();
+      };
+      await mal();
+      await mal();
+      await page.click('[data-kr="zurueck"]');
+      assert.equal(await page.locator('#kr-malen path').count(), 1);
+      await page.reload();
+      await page.waitForFunction(() => typeof session !== 'undefined' && !!session);
+      assert.equal(await page.locator('#kr-malen path').count(), 1);
+      const r = await page.evaluate(() => {
+        const id = session.words[0].id, next = () => document.querySelector('[data-action="next"]').click();
+        while (session.phase[session.index] === 1) next();
+        const bilder = [];
+        while (session.index < session.words.length) {
+          const w = session.words[session.index];
+          bilder.push([w.id === id, !!document.querySelector('.kr-bild path')]);
+          if (document.querySelector('.session').textContent.includes(w.target)) bilder.push('verraten');
+          document.querySelector('#answer').value = w.target;
+          document.querySelector('#answer-form').requestSubmit();
+          next();
+        }
+        return { passt: bilder.every(b => Array.isArray(b) && b[0] === b[1]), erg: document.querySelector('.erg').dataset.erg, stufe: records[id].step };
+      });
+      assert.deepEqual(r, { passt: true, erg: '3/3', stufe: 0 });
+      assert.deepEqual(page.fehler, []);
+      await ctx.close();
+    }],
+    ['Frag mich ab: Lösung steht für die fragende Person da, zählt wie Karten (höchstens Stufe 2), Fehler kommt wieder', async () => {
+      const { ctx, page } = await fresh();
+      const r = await page.evaluate(() => {
+        const w = L2.filter(krGlatt).slice(0, 2);
+        w.forEach(x => (records[x.id] = { step: 2, due: nowDate(), lastDay: '2026-01-01' }));
+        start(w, 'abfragen');
+        const a = session.words[0], da = document.querySelector('.kr-loesung').textContent.includes(a.target);
+        document.querySelector('[data-rate="yes"]').click();
+        const b = session.words[1];
+        document.querySelector('[data-rate="no"]').click();
+        return { da, a: records[a.id].step, b: records[b.id].step, n: session.words.length };
+      });
+      assert.deepEqual(r, { da: true, a: 2, b: 0, n: 3 });
+      await ctx.close();
+    }],
+    ['Runde endet mit dem sichersten Wort; Ergebnis nennt, was zuletzt noch nicht saß', async () => {
+      const { ctx, page } = await fresh();
+      const r = await page.evaluate(() => {
+        const w = L2.filter(krGlatt).slice(0, 6), alt = '2026-01-01';
+        w.forEach((x, i) => (records[x.id] = { step: i === 2 ? 4 : i === 4 ? 0 : 1, difficult: i === 4, due: nowDate(), lastDay: alt }));
+        start(w, 'write');
+        const ende = session.words[5].id === w[2].id;
+        while (session.index < session.words.length) { tippe(session.words[session.index].target); weiter(); }
+        const text = document.querySelector('.erg-selbst')?.textContent;
+        w.forEach((x, i) => (records[x.id] = { step: i === 2 ? 4 : 1, due: nowDate(), lastDay: alt }));
+        start(w, 'mix');
+        return { ende, text: /^1 Wort, das zuletzt/.test(text), mix: session.words[5].id === w[2].id };
+      });
+      assert.deepEqual(r, { ende: true, text: true, mix: true });
+      await ctx.close();
     }],
     ['Was weißt du noch: großzügig gewertet, Stufen bleiben, danach kurz üben', async () => {
       const { ctx, page } = await fresh();
@@ -165,6 +232,10 @@ let fehler = 0;
           start(lang(x => krWoerter('buchstaben', [x]).length), 'buchstaben');
           for (let i = 0; i < 5; i++) { pruefe('buchstaben ' + session.words[session.index].target); weiter(); }
           pruefe('buchstaben 2');
+          start(lang(x => krWoerter('zeichnen', [x]).length), 'zeichnen');
+          for (let i = 0; i < 5; i++) { pruefe('zeichnen ' + session.words[session.index].target); weiter(); }
+          pruefe('zeichnen 2');
+          start(lang(krGlatt), 'abfragen'); pruefe('abfragen');
           start(lang(x => krWoerter('hoeren', [x]).length), 'hoeren'); pruefe('hoeren');
           tippe('x'); pruefe('hoeren Bedeutung');
           return schlecht;

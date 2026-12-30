@@ -119,11 +119,11 @@ const WORD_TIPS = [
     num: '02',
     title: 'Morgen wieder. Nicht alles heute.',
     lead: 'Verteilte Runden halten länger als eine lange.',
-    steps: ['Heute lernen', 'Morgen und in ein paar Tagen wiederholen', 'Gekonnte Wörter seltener, schwere früher'],
+    steps: ['Abends lernen, am nächsten Morgen kurz wiederholen', 'Nach ein paar Tagen noch einmal', 'Gekonnte Wörter seltener, schwere früher'],
     teach: 'Vokabeltests auf mehrere kurze Termine statt einen Termin legen.',
     visual: 'spacing',
     level: 'strong',
-    sources: ['dunlosky', 'spacing'],
+    sources: ['dunlosky', 'spacing', 'sleep'],
     action: 'Meinen Fortschritt ansehen',
     nav: 'fortschritt'
   },

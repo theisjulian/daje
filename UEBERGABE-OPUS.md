@@ -2333,3 +2333,12 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **Übungen:** alle 1723 gelesen; 90 Dateien mit weiteren richtigen Antworten oder klareren Erklärungen. Keine falsche Lösung gefunden. Die 24 mit „Noch nicht fachlich geprüft“ warten weiter auf die Lehrkraft.
 - **Umbrüche:** alle Übungen auf neun Breiten (320–1366 px) gemessen. `dajeZeilenhalt` (`uebung-ui.js`) hält „…“, „·“ und Satzzeichen am vorigen Wort – nur in der Anzeige. Kurzlisten sind ein Raster (vorher dritte Spalte außerhalb des Bildschirms). Im Merkkasten keine automatische Silbentrennung (trennte Italienisch nach deutschen Regeln).
 - Prüfungen: `darstellung50.e2e.cjs` (letzter Schritt), `grading.test.cjs`.
+
+## Build 76–78 (30.12.2026): Kacheln Lernjahr 4–6, Empirie, Vokabelbereich, Prüfpakete
+
+- **Kacheln:** `lernjahr.js` zeichnet Jahr 4 (Milano: Dom, Straßenbahn; LehrplanPLUS 11) und 5/6 (Firenze: Kuppel, Glockenturm; LehrplanPLUS 12/13). Eigene Farben über `data-vol` 4 (Ocker) und 5 (Olive); `lpKopf` begrenzt `data-vol` nicht mehr auf 4.
+- **Neue Abfrageformen** (`kreativ.js`): `abfragen` („Frag mich ab“, bewertet wie Karten über `data-rate`), `zeichnen` (Durchgang 1 malen, 4 schreiben; Striche in `s.bild`, nur in sessionStorage der Runde). `krPhasen(kind)` fasst die Formen in Durchgängen zusammen.
+- **Runde:** `gutesEnde()` setzt das sicherste Wort ans Ende; `s.vorher` merkt Wörter, die beim letzten Mal schwierig waren (`.erg-selbst` im Ergebnis).
+- **Karten:** Klammerzusatz klein (`.wort-zusatz`), geübtes Wort im Beispielsatz fett, lange Auswahlantworten einspaltig.
+- **Prüfpakete:** `werkzeuge/pruefpakete.py schreiben ORDNER` packt alle ungeprüften Grammatikübungen für einen eigenen Chat, `einlesen … --uebernehmen` übernimmt das Ergebnis. Viele Tests verlangen noch `reviewStatus: unchecked` für einzelne Übungen: beim Einlesen auf „unchecked oder checked“ stellen.
+- **Belege:** `EMPIRIE.md` Abschnitt 12, 101 Quellen im Verzeichnis (`quellen.json`).

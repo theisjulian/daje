@@ -311,7 +311,7 @@ function areaTiles(teacher) {
    sonst das Neueste aus Grammatik/Hörübung (Verlauf im Lernprofil) und Wortschatz/Verben/Zahlen (daje-weiter-v1,
    je Lernprofil: nur Auswahl und Übungsart, keine Bewertungen). */
 const WEITER_KEY = 'daje-weiter-v1';
-const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder', mix: 'Gemischt', satz: 'Im Satz', buchstaben: 'Buchstaben verschwinden', hoeren: 'Hören und schreiben' };
+const WEITER_MODES = { cards: 'Karten', write: 'Schreiben', match: 'Zuordnen', definition: 'Erklärungen', photo: 'Bilder', mix: 'Gemischt', satz: 'Im Satz', buchstaben: 'Buchstaben verschwinden', hoeren: 'Hören und schreiben', zeichnen: 'Zeichnen', abfragen: 'Frag mich ab' };
 function weiterAlle() {
   try {
     const x = JSON.parse(localStorage.getItem(WEITER_KEY) || '{}');
@@ -610,7 +610,10 @@ function learnerHome(list, p) {
     return i >= 0 ? `Kern ${i + 1} von ${k.length}` : GRAMMAR_LEVELS[x.grammar.difficulty] || '';
   };
   const gramCard = x => `<button class="next-card is-gram${x === review ? ' is-review' : ''}" data-lesson="${esc(x.id)}"><span class="ico" aria-hidden="true">${icon('grammatik')}</span><span class="eyebrow">${x === begun ? 'Angefangen' : x === review ? 'Wiederholen' : 'Grammatik'} · ${esc(x === review ? GRAMMAR_LEVELS[x.grammar.difficulty] || '' : kernStand(x))}</span><b lang="${x.language}">${esc(x.grammar.topicTitle)}</b><small${x === review ? '' : ` lang="${x.language}"`}>${x === review && typeof reviewGrund === 'function' ? esc(reviewGrund(x)) : esc(x.title)}</small></button>`;
-  const line = fresh
+  // Build 77: nach einer Pause ohne Vorwurf zurück (Hwang u. a. 2024: Pausen gehören dazu)
+  const tage = [...activeDays()].sort(),
+    pause = !fresh && tage.length && tage[tage.length - 1] <= afterDays(-7);
+  const line = pause ? 'Eine kurze Runde reicht für den Anfang.' : fresh
     ? 'Grammatik, Wortschatz, Verben und Hörverstehen. In deinem Tempo.'
     : doneToday >= goal
       ? 'Tagesziel geschafft. Bravo!'
@@ -622,7 +625,7 @@ function learnerHome(list, p) {
   return `<section class="today${fresh ? ' is-fresh' : ''}">
       <div class="today-copy">
         <div class="eyebrow">Mein Lernbereich</div>
-        <h1>${fresh ? 'Sprachen lernen,<br><em>Schritt für Schritt.</em>' : 'Weiter geht’s.'}</h1>
+        <h1>${fresh ? 'Sprachen lernen,<br><em>Schritt für Schritt.</em>' : pause ? 'Schön, dass du wieder da bist.' : 'Weiter geht’s.'}</h1>
         ${line ? `<p>${line}</p>` : ''}
         ${lernSwitch()}
       </div>

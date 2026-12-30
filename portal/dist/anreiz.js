@@ -59,7 +59,7 @@ function wochenZielHTML() {
 }
 /* ---- Wenn-dann-Plan ---- */
 const PLAN_KEY = 'daje-plan-v1';
-const PLAN_WANN = ['Nach dem Mittagessen', 'Nach den Hausaufgaben', 'Im Bus oder in der Bahn', 'Abends vor dem Schlafen'];
+const PLAN_WANN = ['Nach dem Mittagessen', 'Nach den Hausaufgaben', 'Im Bus oder in der Bahn', 'Abends vor dem Schlafen', 'Abends, und morgens noch einmal'];
 const PLAN_SONST = [
   ['weniger', 'Dann nur 5 Wörter'],
   ['morgen', 'Dann am nächsten Tag']

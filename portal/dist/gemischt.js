@@ -105,7 +105,8 @@ function mixPlan(sel, pool, opts = {}) {
   L[1].forEach(w => push(w, 'cards'));
   // Build 49: ab Stufe 2 jedes zweite Wort im Beispielsatz (wechselnder Zusammenhang, zählt wie Schreiben)
   let imSatz = false;
-  L[2].forEach(w => {
+  // Build 77: das sicherste Wort steht am Ende der Runde (app.js gutesEnde)
+  gutesEnde(L[2]).forEach(w => {
     const geht = config.direction !== 'it-de' && (records[w.id]?.step || 0) >= 2 && krSatz(w);
     push(w, geht && (imSatz = !imSatz) ? 'satz' : 'write');
   });
@@ -151,13 +152,15 @@ function mixChoiceHTML(s, w) {
     lang = w.language || config.language;
   const opt = (o, i) =>
     `<button type="button" class="vb-opt ${s.checked ? (o.id === w.id ? 'ok' : o.id === c.pick ? 'wrong' : '') : ''}" data-mix-pick="${esc(o.id)}" ${s.checked ? 'disabled' : ''} aria-keyshortcuts="${i + 1}">${esc(promptDe(o))}</button>`;
+  // Lange deutsche Wörter („die Herausforderung“) brauchen die ganze Breite
+  const lang1 = c.opts.some(o => wordChunk(promptDe(o)) > 12);
   // Falsch gewählt: auch zeigen, was die gewählte Bedeutung auf Italienisch heißt (Unterschied bemerken), dazu der Beispielsatz
   const picked = s.checked && !s.correct && c.pick ? c.opts.find(o => o.id === c.pick) : null;
   const feedback = s.checked
     ? `<div class="feedback ${s.correct ? 'good' : 'bad'}" role="status"><p class="fb-head">${esc(s.feedback)}</p>${s.correct ? '' : `<p class="fb-sol"><b>${esc(w.translations.join(' / '))}</b></p>`}${picked ? `<p class="fb-yours"><span>Gewählt:</span> <s>${esc(picked.translations[0])}</s> = <span lang="${lang}">${esc(picked.target)}</span></p>` : ''}${typeof exampleHTML === 'function' ? exampleHTML(w, lang) : ''}${typeof againHTML === 'function' ? againHTML(s) : ''}</div>`
     : '';
   return {
-    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image && s.checked ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display ${wortLang(w.target)}" style="${wortMass(w.target)}" lang="${lang}">${wordHTML(w.target)}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
+    content: `<div class="flashcard mix-choice"><div class="eyebrow">${portalLang(lang)}</div>${w.image && s.checked ? `<img class="card-image" src="${esc(w.image)}" alt="">` : ''}<div class="word-display ${wortLang(w.target)}" style="${wortMass(w.target)}" lang="${lang}">${wordHTML(w.target)}</div>${s.checked ? speakHTML(w) : ''}<p class="small muted mix-ask" id="mix-ask">Was bedeutet das?</p><div class="vb-opts${lang1 ? ' is-einspaltig' : ''}" role="group" aria-labelledby="mix-ask">${(s.checked ? c.opts.filter(o => o.id === w.id || o.id === c.pick) : c.opts).map(opt).join('')}</div>${feedback}</div>`,
     actions: s.checked ? '<button class="button primary large" data-action="next">Weiter</button>' : '<button class="quiet" data-action="reveal">Weiß ich nicht</button>'
   };
 }

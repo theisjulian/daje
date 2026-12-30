@@ -82,7 +82,9 @@ const modeNames = {
   mix: 'Gemischt',
   satz: 'Im Satz',
   buchstaben: 'Buchstaben verschwinden',
-  hoeren: 'Hören und schreiben'
+  hoeren: 'Hören und schreiben',
+  zeichnen: 'Zeichnen',
+  abfragen: 'Frag mich ab'
 };
 const chapterName = () =>
   config.chapter === '1' ? 'La città' : GROUPS.find(g => g[0] === config.chapter)?.[2] || 'La città';
@@ -580,16 +582,28 @@ function start(custom, mode, meta) {
     second: 0,
     ...info
   };
+  // Build 77: Die Runde endet mit einem Wort, das am ehesten sitzt (Finn 2010; Finn, Miele & Wigfield 2025)
+  if (session.mode !== 'mix') session.words = gutesEnde(session.words);
+  // Selbstvergleich im Ergebnis: Wörter, die beim letzten Mal an einem früheren Tag noch nicht saßen (Gürel u. a. 2020)
+  session.vorher = session.words.filter(w => records[w.id]?.difficult && records[w.id].lastDay < nowDate()).map(w => w.id);
   // Neue Wörter dieser Runde (Ergebnis: „n neue Wörter kennengelernt“)
   session.fresh = session.words.filter(w => !records[w.id]).map(w => w.id);
   // Gemischt (gemischt.js): Reihenfolge und Übungsart je Wort festlegen; „Ganze Lektion abfragen“ schreibt jedes Wort (R10-04)
   if (session.mode === 'mix') Object.assign(session, mixPlan(session.words, words, { ganz: !!session.meta?.src?.ganz }));
-  if (session.mode === 'buchstaben') Object.assign(session, krBuchstabenPlan(words));
+  if (krPhasen(session.mode)) Object.assign(session, krBuchstabenPlan(words, session.mode));
   if (!(Array.isArray(session.rep) && session.rep.length === session.words.length)) session.rep = session.words.map(() => 0);
   session.etappe = etappenStart();
   weiterRunde(session, words);
   renderSession();
   window.scrollTo({ top: 0, behavior: 'instant' });
+}
+/* Das sicherste Wort (höchste Stufe, nicht schwierig, mindestens Stufe 1) ans Ende; sonst bleibt die Reihenfolge */
+function gutesEnde(words) {
+  const wert = w => (records[w.id] && !records[w.id].difficult ? records[w.id].step || 0 : 0),
+    best = Math.max(0, ...words.map(wert));
+  if (words.length < 3 || !best) return words;
+  const i = words.findIndex(w => wert(w) === best);
+  return [...words.slice(0, i), ...words.slice(i + 1), words[i]];
 }
 /* Woher kam die Runde (Schließen und „Zur Auswahl“ führen dorthin zurück) und wie heißt sie? */
 function roundInfo(meta, prev, words) {
@@ -704,9 +718,13 @@ function sessionReveal() {
    zwischen „/“ und „-a“), sonst darf nach „/“ umbrochen werden („il/la“, „tra/fra“). textContent bleibt unverändert. */
 /* Build 48: Schriftgröße der Karte nach dem längsten Wort (--wl, CSS), damit auf dem Handy kein Wort getrennt wird;
    lange Wendungen (über 28 Zeichen) eine Stufe kleiner. */
-const wortMass = t => `--wl:${Math.max(4, ...String(t || '').split(/[\s/–-]+/).map(w => w.length))}`;
+/* Zusatz am Ende in Klammern („aus (ursprüngliche Herkunft)“) steht klein darunter (Build 78); der Text bleibt derselbe */
+const WORT_ZUSATZ = /^(.{2,}?)(\s+)(\([^()]{4,}\))$/;
+const wortMass = t => `--wl:${Math.max(4, ...String(t || '').replace(WORT_ZUSATZ, '$1').split(/[\s/–-]+/).map(w => w.length))}`;
 const wortLang = t => (String(t || '').length > 28 ? 'is-lang' : '');
 function wordHTML(t) {
+  const z = String(t ?? '').match(WORT_ZUSATZ);
+  if (z) return `${wordHTML(z[1])}${z[2]}<small class="wort-zusatz">${esc(z[3])}</small>`;
   return String(t ?? '')
     .split(/(\s+)/)
     .map(tok => {
@@ -736,7 +754,11 @@ function wordFeedbackHTML(s, w, answer, ansLang) {
 }
 /* Deutsche Vorgabe: die erste Bedeutung; sehr kurze („in“ für a) sind allein nicht eindeutig → alle zeigen (Build 42, L41-02) */
 const promptDe = w => (String(w.translations[0]).length < 3 ? w.translations.join(' / ') : w.translations[0]);
-const exampleHTML = (w, lang) => (w.example ? `<p class="fb-example" lang="${lang}">${esc(w.example)}</p>` : '');
+const exampleHTML = (w, lang) => {
+  if (!w.example) return '';
+  const l = krSatz(w); // das geübte Wort im Satz hervorheben (Build 78)
+  return `<p class="fb-example" lang="${lang}">${l ? `${esc(l.vor)}<b>${esc(l.wort)}</b>${esc(l.nach)}` : esc(w.example)}</p>`;
+};
 const againHTML = s => (s.againNow ? '<p class="fb-again">Kommt gleich noch einmal.</p>' : '');
 /* Falsch oder „Weiß ich nicht“: Das Wort kommt in dieser Runde einmal wieder, etwa 3–4 Karten später (Build 8, LP-2).
    Höchstens einmal je Wort; die Wiederholung ändert die Stufe nicht und zählt nicht ins Ergebnis „auf Anhieb“. */
@@ -796,7 +818,7 @@ function saveRound() {
     const ids = l => (l || []).map(w => w.id);
     sessionStorage.setItem(
       ROUND_KEY,
-      JSON.stringify({ ...krSaveFields(s), t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, si: s.secondIds || [], hi: s.hinted || [], nw: s.fresh || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
+      JSON.stringify({ ...krSaveFields(s), t: Date.now(), me: s.meta ? { label: s.meta.label || '', sub: s.meta.sub || '', src: s.meta.src && !s.meta.src.ids ? s.meta.src : null } : null, fr: s.from || null, w: ids(s.words), p: s.pool && s.pool.length <= 500 ? ids(s.pool) : null, i: s.index, m: s.mode, g: s.good, a: s.assisted, x: ids(s.missed), c: s.checked, k: s.correct, f: s.feedback, d: s.draft || '', fl: s.flipped, dir: config.direction, rp: s.rep, sc: s.second || 0, si: s.secondIds || [], hi: s.hinted || [], nw: s.fresh || [], vo: s.vorher || [], wi: s.wrongInput || '', an: !!s.againNow, ...(s.mode === 'mix' ? mixSaveFields(s) : {}) })
     );
   } catch {}
 }
@@ -817,7 +839,7 @@ function restoreRound() {
   if (words.some(w => !w) || !(r.i < words.length)) return forgetRound(), false;
   const pool = r.p ? get(r.p).filter(Boolean) : words;
   if (r.dir === 'de-it' || r.dir === 'it-de') config.direction = r.dir;
-  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null, rep: Array.isArray(r.rp) && r.rp.length === words.length ? r.rp : words.map(() => 0), second: r.sc || 0, secondIds: Array.isArray(r.si) ? r.si : [], hinted: Array.isArray(r.hi) ? r.hi : [], fresh: Array.isArray(r.nw) ? r.nw : [], wrongInput: r.wi || '', againNow: !!r.an };
+  session = { words, pool, index: r.i, mode: r.m, flipped: !!r.fl, checked: !!r.c, correct: !!r.k, feedback: r.f || '', hint: '', draft: r.d || '', usedHint: false, assisted: r.a || 0, good: r.g || 0, missed: get(r.x).filter(Boolean), from: r.fr || null, meta: r.me || null, rep: Array.isArray(r.rp) && r.rp.length === words.length ? r.rp : words.map(() => 0), second: r.sc || 0, secondIds: Array.isArray(r.si) ? r.si : [], hinted: Array.isArray(r.hi) ? r.hi : [], vorher: Array.isArray(r.vo) ? r.vo : [], fresh: Array.isArray(r.nw) ? r.nw : [], wrongInput: r.wi || '', againNow: !!r.an };
   if (!krRestore(session, r, byId)) return (session = null), forgetRound(), false;
   if (r.m === 'mix' && !mixRestore(session, r, byId)) return (session = null), forgetRound(), false;
   renderSession();
@@ -829,7 +851,7 @@ function sessionFocus(s) {
   if (!autoFocusOK()) return;
   // Karten: erster Knopf („Lösung zeigen“, danach „Nochmal“) – Leertaste/Eingabetaste ohne Maus
   const kind = sessionKind(s);
-  if (kind === 'cards' || kind === 'kennen') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
+  if (kind === 'cards' || kind === 'kennen' || kind === 'abfragen') return document.querySelector('.session-actions button')?.focus({ preventScroll: true });
   if (kind === 'choice') return document.querySelector('.vb-opts .vb-opt')?.focus({ preventScroll: true });
   const inp = $('answer');
   if (!inp) return;
@@ -1044,10 +1066,10 @@ function finish() {
     knownWords = first.filter(w => !fresh.has(w.id)),
     knownGood = knownWords.filter(w => !missedIds.has(w.id)).length,
     needN = missedIds.size;
-  const lead = s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' ? 'So viele Wörter hast du gewusst.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden.' : 'So viele Antworten hast du richtig eingegeben.';
+  const lead = s.mode === 'mix' ? 'So viele Wörter hast du auf Anhieb gewusst.' : s.mode === 'cards' || s.mode === 'abfragen' ? 'So viele Wörter hast du gewusst.' : s.mode === 'match' ? 'So viele Paare hast du beim ersten Versuch verbunden.' : 'So viele Antworten hast du richtig eingegeben.';
   const kind = typeof WEITER_MODES !== 'undefined' && WEITER_MODES[s.mode] ? 'Wortschatz · ' + WEITER_MODES[s.mode] : 'Wortschatz';
   // Build 9 (S9-04): höchstens Überschrift + eine Zeile; die Fehler-Zeile klappt die Wörter auf. Schreiben zeigt immer die Trefferzahl.
-  const written = !['mix', 'cards', 'match'].includes(s.mode);
+  const written = !['mix', 'cards', 'match', 'abfragen'].includes(s.mode);
   const when = s.mode === 'match' ? 'bald' : 'morgen';
   const needText = needN
     ? (needN === 1 ? '1 Wort noch nicht gewusst' : needN + ' Wörter noch nicht gewusst') +
@@ -1092,9 +1114,11 @@ function finish() {
   else if (!ganzRun && s.pool?.length) acts.push(['data-action="again"', 'Noch eine Runde']);
   acts.push(['data-action="leave"', 'Fertig']);
   // Tagesziel in dieser Runde erreicht: als Teil der Ergebnis-Karte statt als Meldung über den Knöpfen (S9-06)
+  const geschafft = (s.vorher || []).filter(id => !missedIds.has(id)).length;
+  const selbst = geschafft ? `<p class="erg-selbst">${geschafft === 1 ? '1 Wort, das zuletzt noch nicht saß, hast du heute gewusst.' : geschafft + ' Wörter, die zuletzt noch nicht saßen, hast du heute gewusst.'}</p>` : '';
   const goal = s.goalHit ? `<p class="erg-goal">Tagesziel geschafft</p>` : '';
   $('main').innerHTML =
-    `<section class="round-result erg glass" style="border-radius:var(--r-xl, 28px)" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${ganzHTML}${etappenErgebnisHTML(s)}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions erg-acts">${acts.length > 1 ? `<button class="button primary" ${acts[0][0]}>${acts[0][1]}</button><div class="erg-zweit">${acts.slice(1).map(([a, t]) => `<button class="button quiet" ${a}>${t}</button>`).join('')}</div>` : acts.map(([a, t]) => `<button class="button primary" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
+    `<section class="round-result erg glass" style="border-radius:var(--r-xl, 28px)" data-erg="${s.good}/${n}"><div class="eyebrow">${esc(kind)}</div>${goal}${head}${sub ? `<p class="muted">${sub}</p>` : ''}${selbst}${ganzHTML}${etappenErgebnisHTML(s)}${second}${s.assisted ? `<p class="small muted">${s.assisted === 1 ? '1 Wort mit Tipp: Es kommt bald wieder.' : s.assisted + ' Wörter mit Tipp: Sie kommen bald wieder.'}</p>` : ''}${need}<div class="session-actions erg-acts">${acts.length > 1 ? `<button class="button primary" ${acts[0][0]}>${acts[0][1]}</button><div class="erg-zweit">${acts.slice(1).map(([a, t]) => `<button class="button quiet" ${a}>${t}</button>`).join('')}</div>` : acts.map(([a, t]) => `<button class="button primary" ${a}>${t}</button>`).join('')}</div><button class="quiet small" data-nav="hilfe">Wann sollte ich wiederholen?</button></section>`;
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 document.addEventListener('click', e => {

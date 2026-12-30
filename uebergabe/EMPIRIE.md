@@ -434,3 +434,26 @@ Priorität: **M** = muss, **S** = soll, **K** = kann. Verweis = Abschnitt dieser
 | Startseite und Themenseite: nächster Schritt oben; Hören als Liste; „Merkkasten ansehen“ im Ergebnis | Bedienung, keine Lernstudie | nicht mit Lernenden getestet |
 
 Nicht übernommen: Segmenting (Rey u. a. 2019) – betrifft Lernvideos und Animationen, nicht unsere Übungen.
+
+## 12 · Build 76–78: Motivation, Rundengestaltung, neue Abfrageformen (30.12.2026)
+
+Gesucht in PubMed, ERIC und Crossref. Alle Angaben an der Zusammenfassung geprüft, nicht am Volltext.
+
+| Änderung | Grundlage | Grenze |
+|---|---|---|
+| Die Runde endet mit dem sichersten Wort (`gutesEnde` in app.js) | Finn 2010; Finn & Miele 2016; Finn, Miele & Wigfield 2025 (570 Kinder, Klasse 3 und 6) | Matheaufgaben mit mehreren leichteren Aufgaben, bei uns nur ein Wort |
+| Ergebnis nennt Wörter, die zuletzt noch nicht saßen und jetzt gewusst wurden (`s.vorher`) | Gürel u. a. 2020 (583, 8–16 Jahre) | gemessen wurde Stolz, nicht Lernerfolg |
+| Nach 7 Tagen Pause: Begrüßung ohne Vorwurf, kurze Runde | Hwang u. a. 2024 (3670 Erwachsene) | Zusammenhang, keine Ursache; Erwachsene |
+| Tipp und Plan „abends, und morgens noch einmal“ | Mazza u. a. 2016 | 40 Personen |
+| Übungsart-Blatt: eine Empfehlung groß, der Rest als Kacheln | Chernev u. a. 2015 | Kaufentscheidungen |
+| „Frag mich ab“ (zu zweit) | Abruf mit Rückmeldung (Abschnitt 1), lautes Sprechen (MacLeod 2010), Leung 2019 | die Form selbst ist nicht untersucht; zählt wie Karten |
+| „Zeichnen“ (experimentell) | Wammes u. a. 2016 und 2018, Ou u. a. 2018 (52 Kinder) | kaum Studien zu Fremdsprachen; hebt die Stufe nicht |
+| Schmuck nur auf Kacheln, nie in der Aufgabe | Sundararajan & Adesope 2020 | bestätigt den Bestand |
+
+**Bestätigt, nichts geändert:** keine Punkte und Ranglisten (Li u. a. 2024: g = 0,26 auf die Lust am Lernen, kaum Wirkung aufs Können; Rodrigues u. a. 2022: Wirkung lässt nach vier Wochen nach).
+
+**Bewusst nicht gebaut:**
+- „85 % richtig ist ideal“ (Wilson u. a. 2019): stammt aus Computermodellen, nicht von Lernenden.
+- Eselsbrücken-Methode als eigene Form: Dunlosky u. a. 2013 stufen sie als wenig nützlich ein, der Gewinn hält oft nicht an.
+- Sätze wie „Das brauchst du im Urlaub“: Hinweise von außen auf den Nutzen können schwächere Lernende entmutigen (Canning & Harackiewicz); wirksam war, den Nutzen selbst aufzuschreiben (Hulleman & Harackiewicz 2009).
+- Fortschrittsbalken schönrechnen (Villar u. a. 2013: Balken senken Abbrüche insgesamt nicht nachweisbar).

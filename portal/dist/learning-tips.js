@@ -14,6 +14,13 @@ const TIP_SOURCES = {
     url: 'https://doi.org/10.1111/j.1467-9280.2008.02209.x',
     note: 'Experiment zum Faktenlernen: Günstige Abstände hängen vom späteren Abrufzeitpunkt ab. Die Abstände 1, 3, 7, 14, 30, 60 und 120 Tage sind hier eine einfache Produktregel, kein universell optimaler oder für diesen Trainer validierter Plan.'
   },
+  sleep: {
+    label: 'Mazza et al., 2016',
+    citation:
+      'Mazza, S., Gerbier, E., Gustin, M.-P., Kasikci, Z., Koenig, O., Toppino, T. C., & Magnin, M. (2016). Relearn faster and retain longer. Psychological Science, 27(10), 1321–1330.',
+    url: 'https://doi.org/10.1177/0956797616659930',
+    note: 'Experiment mit 40 Personen und fremdsprachlichen Vokabeln: Wer abends lernte und am nächsten Morgen wiederholte, brauchte dafür halb so viel Übung und behielt mehr, auch nach sechs Monaten. Eine kleine Studie, nicht mit Schülerinnen und Schülern.'
+  },
   writing: {
     label: 'Ye & Shi, 2025 · online 2022',
     citation:
