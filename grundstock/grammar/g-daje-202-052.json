@@ -57,7 +57,9 @@
     "Consegna i libri",
     "Ines consegna libri",
     "Libri a chi non può andare in biblioteca",
-    "Ines consegna i libri"
+    "Ines consegna i libri",
+    "Consegna dei libri",
+    "Ines consegna dei libri"
    ],
    "modelAnswer": "Libri.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Was liefert Ines aus?"
@@ -86,7 +88,7 @@
    "acceptedAnswers": [
     "Con sua figlia",
     "Con la figlia",
-    "Con la sua figlia",
+    "Con sua figlia, che frequenta la scuola media",
     "Sua figlia",
     "La figlia",
     "Cucina con sua figlia",
@@ -103,12 +105,14 @@
    "acceptedAnswers": [
     "Suo zio",
     "Lo zio",
-    "Il suo zio",
+    "È stato suo zio",
     "Lo zio di Ayo",
     "Gli ha insegnato suo zio",
     "Suo zio gli ha insegnato",
     "Gliel’ha insegnato suo zio",
-    "Suo zio ha insegnato ad Ayo a riparare biciclette"
+    "Suo zio ha insegnato ad Ayo a riparare biciclette",
+    "Da suo zio ha imparato a riparare biciclette",
+    "Ha imparato da suo zio"
    ],
    "modelAnswer": "Suo zio.",
    "promptHelp": "Wer hat Ayo beigebracht, Fahrräder zu reparieren?"
@@ -142,7 +146,9 @@
     "Prima del lavoro",
     "Prima della riparazione",
     "Lo spiegano prima di cominciare",
-    "Spiegano il costo prima di cominciare"
+    "Spiegano il costo prima di cominciare",
+    "Prima di cominciare la riparazione",
+    "Prima di iniziare la riparazione"
    ],
    "modelAnswer": "Prima di cominciare.",
    "promptHelp": "Wann erklären sie der Kundschaft die Kosten?"
@@ -173,5 +179,5 @@
   "text": "A — Mi chiamo Ines e vivo in una città di provincia. Lavoro in una cooperativa che consegna libri alle persone che non possono andare in biblioteca. Ogni mattina controllo le richieste, preparo le borse e organizzo il percorso. Uso una bicicletta elettrica per le consegne vicine. Quando piove molto, un collega mi accompagna con il furgone. Ho una figlia che frequenta la scuola media. La sera cuciniamo insieme e ci raccontiamo la giornata. Non guadagno molto, ma mi piace un lavoro che mi permette di conoscere le persone. Il sabato non lavoro e spesso incontro i miei amici.\nB — Io sono Ayo e riparo biciclette. Ho imparato da mio zio, poi ho seguito un corso professionale. Adesso condivido un’officina con una collega. Noi spieghiamo sempre il costo prima di cominciare. Paghiamo l’affitto del locale e compriamo gli attrezzi insieme. D’estate abbiamo molto lavoro; nei mesi tranquilli organizziamo lezioni di manutenzione. Non voglio aprire un negozio più grande: preferisco migliorare il servizio e avere tempo per la mia famiglia.\n\n**Parole utili:** consegna / consegne = liefert / Lieferungen · richieste = Anfragen · il furgone = der Lieferwagen · guadagno = ich verdiene · la manutenzione = die Wartung · l’affitto = die Miete",
   "origin": "own"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -27,7 +27,7 @@ const IDS = ['018', '041', '084', '109', '121', '166', '181'].map(P);
 for (const id of IDS) {
   const p = byId(id);
   ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');
-  ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+  ok(['unchecked', 'checked'].includes(p.reviewStatus), id + ': reviewStatus gesetzt');
   ok(!/'/.test(JSON.stringify([p.reading, p.questions.map(q => [q.text, q.prompt, q.modelAnswer, q.explanation])])), id + ': typografische Apostrophe');
 }
 
@@ -42,7 +42,7 @@ for (const id of [P('084'), P('121')]) {
 // N27-03 · 018 g9: „dell’interno giardino“ zählt nicht mehr, „dell’antico giardino“ schon; g8 behält beide
 ok(!zaehlt(P('018'), 'g9', 'interno'), 'N27-03: 018 g9 „interno“ abgelehnt');
 ok(zaehlt(P('018'), 'g9', 'antico'), 'N27-03: 018 g9 „antico“ zählt');
-ok(zaehlt(P('018'), 'g8', 'interno') && zaehlt(P('018'), 'g8', 'antico'), 'N27-03: 018 g8 „interno“/„antico“');
+ok(zaehlt(P('018'), 'g8', 'interno') && !zaehlt(P('018'), 'g8', 'antico'), '018 g8: nur „interno“ (jedes Wort im Kasten einmal)');
 // N27-09 · 018: Virtus wie in der Quelle
 ok(!/Virtus Bologna/.test(Q(P('018')).text), 'N27-09: 018 „Virtus“ ohne erfundenen Zusatz');
 

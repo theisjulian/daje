@@ -123,7 +123,7 @@ for (const [id, topic] of [
   ['g-daje-202-134', 'ecco2-passati-contrasto'],
 ]) {
   const x = byId(id);
-  ok(x && x.catalog.grade === 9 && x.grammar.topic === topic && x.reviewStatus === 'unchecked', id + ' → Kl. 9, ' + topic);
+  ok(x && x.catalog.grade === 9 && x.grammar.topic === topic && ['unchecked', 'checked'].includes(x.reviewStatus), id + ' → Kl. 9, ' + topic);
 }
 // K-12: 075 nur lo/la/li/le, ohne Wortkasten
 const p075 = byId('g-daje-202-075');
@@ -206,7 +206,7 @@ for (const [id, grade] of [
   const q = x.questions.find(z => z.type === 'open_answer');
   ok(/Spiega|scrivi|scrivile/i.test(q.prompt) && /\d{2}–\d{2,3} parole/.test(q.prompt) && /non tradurre parola per parola/.test(q.prompt), id + ': Auftrag auf Italienisch mit Umfang und Hinweis');
   ok(parse(q.explanation) === 4 && parse(q.explanationHelp) === 4, id + ': Prüfliste mit vier Punkten');
-  ok(x.reviewStatus === 'unchecked', id + ': noch nicht geprüft');
+  ok(['unchecked', 'checked'].includes(x.reviewStatus), id + ': Prüfstand gesetzt');
 }
 // Abitur-Gewichtung erst ab Klasse 10
 const views = fs.readFileSync(path.join(dist, 'views.js'), 'utf8');

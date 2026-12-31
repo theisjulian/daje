@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi la linea del tempo della tua vita (50–70 parole): quando sei nato o nata, quando hai cominciato la scuola, quando hai fatto qualcosa per la prima volta … Usa nel, dal, il + data.",
-   "promptHelp": "Schreibe den Zeitstrahl deines Lebens (50–70 Wörter): wann du geboren bist, wann du in die Schule gekommen bist, wann du etwas zum ersten Mal gemacht hast … Verwende nel, dal, il + Datum.",
+   "prompt": "Scrivi la linea del tempo della tua vita (50–70 parole): quando sei nato o nata, quando hai cominciato la scuola, quando hai fatto qualcosa per la prima volta … Indica almeno sei momenti in ordine cronologico. Usa nel e dal con un anno e il con una data completa.",
+   "promptHelp": "Schreibe den Zeitstrahl deines Lebens (50–70 Wörter): wann du geboren bist, wann du in die Schule gekommen bist, wann du etwas zum ersten Mal gemacht hast … Nenne mindestens sechs Stationen in zeitlicher Reihenfolge. Verwende nel und dal mit einer Jahreszahl und il mit einem vollständigen Datum.",
    "explanation": "Controlla: (1) **Contenuto:** almeno sei momenti della tua vita, in ordine. (2) **Date:** nel + anno (nel 2014), il + giorno + mese + anno (il 3 marzo 2011), dal + anno per una cosa che continua oggi (dal 2024 studio). (3) **Lingua:** passato prossimo per i fatti, presente con dal.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Stationen deines Lebens, in der richtigen Reihenfolge. (2) **Daten:** nel + Jahr (nel 2014), il + Tag + Monat + Jahr (il 3 marzo 2011), dal + Jahr für etwas, das bis heute andauert (dal 2024 studio). (3) **Sprache:** passato prossimo für Ereignisse, Präsens mit dal.",
    "type": "open_answer",
@@ -56,5 +56,5 @@
    "lines": 6
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

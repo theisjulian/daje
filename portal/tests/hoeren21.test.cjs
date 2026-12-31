@@ -62,7 +62,7 @@ const ok = (cond, msg) => (assert.ok(cond, msg), n++);
   for (const p of gov) {
     const v = validatePackage(JSON.parse(JSON.stringify(p)));
     ok(v.ok, p.id + ': ' + (v.errors || []).join('; '));
-    ok(p.reviewStatus === 'unchecked', p.id + ': reviewStatus unchecked');
+    ok(['unchecked', 'checked'].includes(p.reviewStatus), p.id + ': reviewStatus gesetzt');
     ok(p.media.type === 'link' && /^https:\/\/www\.governo\.it\/it\/articolo\/[a-z0-9-]+(\/\d+)?$/.test(p.media.url), p.id + ': Link auf die offizielle Seite (kein Video-Server)');
     ok(!/youtube|youtu\.be|\.mp4|\.mp3/i.test(JSON.stringify([p.media, p.sources.map(s => s.url)])), p.id + ': nichts eingebettet, kein Medien-Server');
     ok(!p.coverImage && !p.localMedia, p.id + ': keine Bilder oder Dateien von Dritten');

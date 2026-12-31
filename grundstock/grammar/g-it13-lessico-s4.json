@@ -61,7 +61,9 @@
       "dopo che è stata approvata la legge",
       "dopo che fu approvata la legge",
       "dopo che la legge fu approvata",
-      "dopo che approvarono la legge"
+      "dopo che approvarono la legge",
+      "dopo che si è approvata la legge",
+      "dopo che la legge è stata varata"
      ],
      "modelAnswer": "Dopo che la legge è stata approvata, molte scuole hanno cambiato le regole."
     },
@@ -76,7 +78,11 @@
       "poiché gli affitti crescono",
       "poiché gli affitti sono cresciuti",
       "poiché crescono gli affitti",
-      "poiché sono cresciuti gli affitti"
+      "poiché sono cresciuti gli affitti",
+      "poiché gli affitti salgono",
+      "poiché gli affitti sono saliti",
+      "poiché gli affitti stanno aumentando",
+      "poiché stanno aumentando gli affitti"
      ],
      "modelAnswer": "Poiché gli affitti aumentano, molti abitanti lasciano il centro."
     },
@@ -84,7 +90,9 @@
      "id": "s3",
      "start": "«Per la riduzione del traffico» il comune ha chiuso il centro alle auto. (per …)",
      "acceptedAnswers": [
-      "per ridurre il traffico"
+      "per ridurre il traffico",
+      "per diminuire il traffico",
+      "per limitare il traffico"
      ],
      "modelAnswer": "Per ridurre il traffico il comune ha chiuso il centro alle auto."
     },
@@ -109,7 +117,13 @@
       "anche se è cresciuto il numero dei turisti",
       "anche se è aumentato il numero dei turisti",
       "anche se i turisti aumentano",
-      "anche se il numero dei turisti aumenta"
+      "anche se il numero dei turisti aumenta",
+      "anche se aumentano i turisti",
+      "anche se sono aumentati i turisti",
+      "anche se cresce il numero dei turisti",
+      "anche se aumenta il numero dei turisti",
+      "anche se il numero di turisti è cresciuto",
+      "anche se il numero di turisti è aumentato"
      ],
      "modelAnswer": "Anche se il numero dei turisti è cresciuto, i servizi non sono migliorati."
     },
@@ -123,7 +137,10 @@
       "dopo che è stata chiusa la miniera",
       "dopo che la miniera fu chiusa",
       "dopo che chiusero la miniera",
-      "dopo che fu chiusa la miniera"
+      "dopo che fu chiusa la miniera",
+      "dopo che la miniera chiuse",
+      "dopo che ha chiuso la miniera",
+      "dopo che chiuse la miniera"
      ],
      "modelAnswer": "Dopo che la miniera è stata chiusa, il paese si è svuotato."
     },
@@ -136,7 +153,10 @@
       "da quando c’è il biglietto unico",
       "da quando esiste il biglietto unico",
       "da quando si è introdotto il biglietto unico",
-      "da quando il biglietto unico è stato introdotto"
+      "da quando il biglietto unico è stato introdotto",
+      "da quando fu introdotto il biglietto unico",
+      "da quando il biglietto unico fu introdotto",
+      "da quando introdussero il biglietto unico"
      ],
      "modelAnswer": "Da quando è stato introdotto il biglietto unico, viaggiare in treno è diventato più semplice."
     },
@@ -147,14 +167,14 @@
       "siccome mancano insegnanti",
       "siccome mancano gli insegnanti",
       "siccome non ci sono abbastanza insegnanti",
-      "perché mancano insegnanti",
-      "perché mancano gli insegnanti",
-      "perché non ci sono abbastanza insegnanti"
+      "siccome ci sono troppo pochi insegnanti",
+      "siccome gli insegnanti non bastano",
+      "siccome non ci sono insegnanti a sufficienza"
      ],
      "modelAnswer": "Siccome mancano insegnanti, alcune classi non hanno lezione."
     }
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

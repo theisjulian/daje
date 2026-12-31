@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "È quasi Natale. Scrivi un breve testo (40–60 parole): che cosa regali alla tua famiglia e ai tuoi amici, e perché? Usa gli, le e i pronomi tonici (a me, a lui, a lei, a loro).",
-   "promptHelp": "Bald ist Weihnachten. Schreibe einen kurzen Text (40–60 Wörter): Was schenkst du deiner Familie und deinen Freunden, und warum? Verwende gli, le und die betonten Pronomen (a me, a lui, a lei, a loro).",
+   "prompt": "È quasi Natale. Scrivi un breve testo (40–60 parole): che cosa regali alla tua famiglia e ai tuoi amici, e perché? Scegli almeno quattro persone. Usa gli, le e alcuni pronomi tonici (a me, a lui, a lei, a loro).",
+   "promptHelp": "Bald ist Weihnachten. Schreibe einen kurzen Text (40–60 Wörter): Was schenkst du deiner Familie und deinen Freunden, und warum? Wähle mindestens vier Personen. Verwende gli, le und einige betonte Pronomen (a me, a lui, a lei, a loro).",
    "explanation": "Controlla: (1) **Contenuto:** almeno quattro persone, il regalo e il motivo. (2) **Pronomi indiretti:** gli = a lui, le = a lei; prima del verbo (le piace, gli sta bene). (3) **Pronomi tonici:** per mettere in rilievo o senza verbo (A me? A lui regalo …).",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens vier Personen, das Geschenk und der Grund. (2) **Indirekte Pronomen:** gli = ihm, le = ihr; vor dem Verb (le piace, gli sta bene). (3) **Betonte Pronomen:** zur Hervorhebung oder ohne Verb (A me? A lui regalo …).",
    "type": "open_answer",
@@ -56,5 +56,5 @@
    "lines": 5
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

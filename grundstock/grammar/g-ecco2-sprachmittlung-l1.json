@@ -60,9 +60,9 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Giulia viene da te a luglio per uno scambio. Ti chiede: «Che cos’è un Freibad? Che cosa si può fare lì? Si paga?» Leggi il testo tedesco. Quali informazioni servono a Giulia?",
-   "promptHelp": "Giulia kommt im Juli zum Austausch zu dir. Sie fragt: „Was ist ein Freibad? Was kann man dort machen? Kostet es etwas?“ Lies den deutschen Text. Welche Informationen braucht Giulia?",
-   "explanation": "A Giulia servono le risposte alle sue tre domande: che cos’è, che cosa si può fare, se si paga. Anche le cabine le interessano. Lunghezza, statistica e altri nomi non le servono.",
+   "prompt": "Giulia viene da te a luglio per uno scambio. Ti chiede: «Che cos’è un Freibad? Che cosa si può fare lì? Si paga? Dove posso cambiarmi e comprare qualcosa da mangiare?» Leggi il testo tedesco. Quali informazioni servono a Giulia?",
+   "promptHelp": "Giulia kommt im Juli zum Austausch zu dir. Sie fragt: „Was ist ein Freibad? Was kann man dort machen? Kostet es etwas? Wo kann ich mich umziehen und etwas zu essen kaufen?“ Lies den deutschen Text. Welche Informationen braucht Giulia?",
+   "explanation": "A Giulia servono le risposte alle sue domande: che cos’è, che cosa si può fare, se si paga, dove cambiarsi e dove comprare qualcosa da mangiare. Lunghezza, statistica e altri nomi non le servono.",
    "type": "categorize",
    "categories": [
     {
@@ -115,7 +115,8 @@
      "text": "un altro nome del Freibad in alcune città",
      "category": "n"
     }
-   ]
+   ],
+   "explanationHelp": "Giulia fragt, was ein Freibad ist, was man dort macht, was es kostet und wo man sich umziehen und Essen kaufen kann. Beckenlänge, Statistik und andere Namen braucht sie nicht."
   },
   {
    "id": "q2",
@@ -154,12 +155,12 @@
   },
   {
    "id": "q3",
-   "prompt": "Adesso scrivi a Giulia un messaggio di 45–60 parole. Rispondi alle sue tre domande e dille che cosa deve portare. **Mediazione:** usa parole tue, non tradurre parola per parola.",
-   "promptHelp": "Schreib Giulia jetzt eine Nachricht von 45–60 Wörtern. Beantworte ihre drei Fragen und sag ihr, was sie mitbringen soll. Sinngemäß, nicht Wort für Wort.",
-   "explanation": "Controlla: (1) **Contenuto:** che cos’è, che cosa si può fare, si paga; un consiglio su che cosa portare. (2) **Destinataria:** saluti Giulia e le dai del tu. (3) **Parole tue:** niente parole tedesche senza spiegazione. (4) **Lunghezza:** 45–60 parole.",
-   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** was es ist, was man dort machen kann, ob es etwas kostet; ein Tipp zum Mitbringen. (2) **Adressatin:** Anrede und du-Form. (3) **Eigene Worte:** kein deutsches Wort ohne Erklärung. (4) **Länge:** 45–60 Wörter.",
+   "prompt": "Adesso scrivi a Giulia un messaggio di 45–60 parole. Rispondi alle sue domande e dille che cosa deve portare. **Mediazione:** usa parole tue, non tradurre parola per parola.",
+   "promptHelp": "Schreib Giulia jetzt eine Nachricht von 45–60 Wörtern. Beantworte ihre Fragen und sag ihr, was sie mitbringen soll. Sinngemäß, nicht Wort für Wort.",
+   "explanation": "Controlla: (1) **Contenuto:** che cos’è, che cosa si può fare, se si paga, dove cambiarsi e dove comprare da mangiare; un consiglio su che cosa portare. (2) **Destinataria:** saluti Giulia e le dai del tu. (3) **Parole tue:** niente parole tedesche senza spiegazione. (4) **Lunghezza:** 45–60 parole.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** was es ist, was man dort machen kann, ob es etwas kostet, wo man sich umziehen und Essen kaufen kann; ein Tipp zum Mitbringen. (2) **Adressatin:** Anrede und du-Form. (3) **Eigene Worte:** kein deutsches Wort ohne Erklärung. (4) **Länge:** 45–60 Wörter.",
    "type": "open_answer",
-   "modelAnswer": "Ciao Giulia! Un «Freibad» è una piscina all’aperto, aperta solo quando fa caldo. Puoi nuotare, prendere il sole o giocare a ping-pong e a beach volley. C’è anche un piccolo bar. Di solito si paga l’ingresso. Porta il costume e un asciugamano: ci andiamo insieme! A presto!",
+   "modelAnswer": "Ciao Giulia! Un «Freibad» è una piscina all’aperto, aperta solo quando fa caldo. Puoi nuotare, prendere il sole o giocare a ping-pong e a beach volley. Ci sono cabine per cambiarsi e un chiosco dove comprare un gelato. Di solito si paga l’ingresso. Porta il costume e un asciugamano: ci andiamo insieme! A presto!",
    "lines": 6
   }
  ],
@@ -168,5 +169,5 @@
   "text": "Ein Freibad ist eine im Freien angelegte öffentliche Badeanstalt. Diese Anlage besteht neben der eigentlichen Schwimmgelegenheit auch aus Umkleidekabinen, Toiletten, Liegeflächen und wird von Aufsichtspersonen überwacht. Für die Benutzung der Anlagen wird normalerweise eine Gebühr erhoben.\n\n[…] Die Schwimmbeckenlänge beträgt normalerweise 25 m oder 50 m. Oft ist auch ein Sprungturm vorhanden. Meist befinden sich auch Planschbecken für Kinder in einer solchen Anlage. Meist sind auch Rutschen vorhanden. Auf den Freiflächen werden zusätzliche Freizeitvergnügungen angeboten, wie z. B. Tischtennisplatten, Beach-Volleyball-Felder, Schachfelder. Für die Verköstigung sorgt meist ein Kiosk. In vielen Städten gibt es auch die Bezeichnung Sommerbad, da die Bäder in den kälteren Monaten geschlossen sind. […]\n\nIm Unterschied zu den meist kostenpflichtigen Freibädern gibt es Seen, die unentgeltlich zum Baden und Schwimmen genutzt werden. Diese werden Badeseen genannt […].\n\n2025 gab es in Deutschland 2.416 reine Freibäder, das sind 40 % aller Schwimmbäder.",
   "language": "de"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

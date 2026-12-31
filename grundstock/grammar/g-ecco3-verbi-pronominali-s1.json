@@ -94,14 +94,17 @@
      "id": "g6",
      "wrong": "se l’ha presa",
      "acceptedAnswers": [
-      "se l’è presa"
+      "se l’è presa",
+      "se la è presa"
      ]
     },
     {
      "id": "g7",
      "wrong": "smettetelo",
      "acceptedAnswers": [
-      "smettetela"
+      "smettetela",
+      "smettete",
+      "finitela"
      ]
     },
     {
@@ -114,5 +117,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

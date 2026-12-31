@@ -41,13 +41,13 @@
   "origin": "own",
   "order": 22,
   "rule": "**L’e-mail formale (candidatura):**\n- **Oggetto** chiaro: _Candidatura per uno stage estivo_\n- **Saluto:** _Gentile signora Rossi, / Gentile dott. Bianchi, / Spettabile Agenzia …_ (mai «Ciao»)\n- **Presentazione e motivo:** _Mi chiamo …, frequento la … classe del liceo … Le scrivo per …_\n- **Motivazione ed esperienze:** _Sono interessato/-a a … perché … Ho già …_\n- **Disponibilità:** _Sarei disponibile dal … al …_\n- **Chiusura:** _La ringrazio per l’attenzione e resto a disposizione per un colloquio. Cordiali saluti_\nSi usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia (_vorrei, sarei disponibile_).",
-  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
+  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, in Briefen ist die Großschreibung möglich) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Giulia, 17 anni, scrive a un’agenzia di viaggi di Verona per uno stage estivo (persone e agenzia inventate). Metti in ordine le parti dell’e-mail.",
-   "promptHelp": "Giulia, 17, schreibt an ein Reisebüro in Verona wegen eines Sommerpraktikums (Personen und Agentur erfunden). Bring die Teile der E-Mail in die richtige Reihenfolge.",
+   "prompt": "Giulia, 17 anni, scrive a un’agenzia di viaggi di Verona per uno stage estivo (persone e agenzia inventate). Metti in ordine le parti dell’e-mail. Dopo il saluto segui questo ordine: presentazione, motivo, competenze, disponibilità.",
+   "promptHelp": "Giulia, 17, schreibt an ein Reisebüro in Verona wegen eines Sommerpraktikums (Personen und Agentur erfunden). Bring die Teile der E-Mail in die richtige Reihenfolge. Ordne nach der Anrede zuerst Vorstellung, Anlass, Kompetenzen und dann Verfügbarkeit ein.",
    "explanation": "Ordine classico: oggetto → saluto → presentazione → motivo → esperienze e competenze → disponibilità → ringraziamento → congedo e firma.",
    "explanationHelp": "Klassischer Aufbau: Betreff → Anrede → Vorstellung → Anlass → Erfahrungen und Fähigkeiten → Verfügbarkeit → Dank → Gruß und Name.",
    "type": "ordering",
@@ -66,7 +66,7 @@
     },
     {
      "id": "i4",
-     "text": "Le scrivo perché vorrei fare uno stage di tre settimane presso la Vostra agenzia."
+     "text": "Le scrivo perché vorrei fare uno stage di tre settimane presso la Sua agenzia."
     },
     {
      "id": "i5",
@@ -161,5 +161,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

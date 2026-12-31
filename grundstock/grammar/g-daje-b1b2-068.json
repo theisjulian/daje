@@ -160,13 +160,13 @@
      ]
     }
    ],
-   "explanation": "Cambiano: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Con avere il participio resta invariato («hanno dormito», «hanno pulito»), tranne con il pronome «le» davanti («le hanno ospitate»).",
-   "explanationHelp": "Es ändern sich: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Mit avere bleibt das Partizip unverändert („hanno dormito“, „hanno pulito“), außer wenn das Pronomen „le“ davorsteht („le hanno ospitate“)."
+   "explanation": "Cambiano: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Qui con avere il participio resta invariato («hanno dormito», «hanno pulito»), tranne quando lo precede il pronome oggetto diretto «le» («le hanno ospitate»).",
+   "explanationHelp": "Es ändern sich: sono arrivate, sono state accolte, le hanno ospitate, sono scese, prive, esperte, sono state ospitate, si sono messe, molte di loro erano studentesse arrivate, si sono ritrovate, molte di loro sono tornate. Hier bleibt das Partizip mit avere unverändert („hanno dormito“, „hanno pulito“), außer wenn das direkte Objektpronomen „le“ davorsteht („le hanno ospitate“)."
   }
  ],
  "reading": {
   "title": "Gli Angeli del fango (da Wikipedia, adattato)",
   "text": "Dopo l’alluvione di Firenze del 4 novembre 1966 molti giovani volontari sono arrivati in città da molte parti d’Italia e dall’estero. Nei primi giorni i volontari hanno dormito anche sui treni messi a disposizione dalle Ferrovie e nell’ostello; poi sono stati accolti in strutture provvisorie. Anche molte famiglie fiorentine li hanno ospitati in casa.\n\nAlla Biblioteca Nazionale Centrale i volontari sono scesi nei depositi pieni di fango. All’inizio erano privi di stivali e guanti di gomma, e di solito non erano esperti di libri. La biblioteca ha organizzato per loro i pasti, i turni di lavoro e le vaccinazioni. Una sessantina di loro sono stati ospitati a Villa Fabbricotti.\n\nNelle settimane seguenti i volontari si sono messi al lavoro anche nelle case, nelle cantine e nei negozi. Hanno pulito, hanno portato fuori il fango e hanno salvato libri, dipinti e statue. Venivano da paesi diversi; molti di loro erano studenti, arrivati con le scuole, le università o gli scout.\n\nLa notte di Capodanno i volontari della «prima ondata» si sono ritrovati per una fiaccolata dalla basilica di San Miniato fino a piazza Santa Croce. Dal gennaio 1967 molti di loro sono tornati per continuare il lavoro."
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Festival di Sanremo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927233: https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Nascita e primi anni (1951-1959)“, gekürzt, einfachere Sätze; nur Fakten zum Festival, keine Liedtexte (nur Titel). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Festival di Sanremo“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153927233: https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Auswahl aus Einleitung und „Nascita e primi anni (1951-1959)“, gekürzt, einfachere Sätze; nur Fakten zum Festival, keine Liedtexte (nur Titel). Berichtigt am 31.12.2026 (daje): Sachangaben. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Festival_di_Sanremo&oldid=153927233",
    "rights": "cleared",
    "meta": {
@@ -118,11 +118,11 @@
   },
   {
    "id": "q4",
-   "prompt": "Al Festival si possono presentare anche canzoni vecchie e famose.",
-   "evidence": "Al Festival si presentano solo canzoni nuove, quasi sempre in italiano.",
-   "promptHelp": "Richtig oder falsch? Beim Festival darf man auch alte, bekannte Lieder vortragen.",
-   "explanation": "Falso. Si presentano solo canzoni nuove.",
-   "explanationHelp": "Falsch. Es werden nur neue Lieder vorgestellt.",
+   "prompt": "Anche una canzone vecchia e famosa può vincere la gara del Festival.",
+   "evidence": "In gara ci sono solo canzoni nuove, quasi sempre in italiano.",
+   "promptHelp": "Richtig oder falsch? Auch ein altes, bekanntes Lied kann den Wettbewerb gewinnen.",
+   "explanation": "Falso. In gara ci sono solo canzoni nuove.",
+   "explanationHelp": "Falsch. Am Wettbewerb nehmen nur neue Lieder teil.",
    "type": "true_false",
    "answer": false
   },
@@ -157,7 +157,7 @@
    "explanation": "Da 1 a 10 gli ordinali sono irregolari (primo, secondo, terzo, quarto, quinto …); da 11 si aggiunge -esimo: undici → undicesimo, ventisette → ventisettesimo. L’ordinale concorda con il nome: la quinta edizione, all’undicesimo posto.",
    "explanationHelp": "Bis 10 unregelmäßig, ab 11 mit -esimo; die Ordnungszahl richtet sich nach dem Nomen.",
    "type": "gap_fill",
-   "text": "Il 29 gennaio 1951 si è svolta la [[g1]] (1ª) edizione del Festival.\nNel 1952 Nilla Pizzi è arrivata prima, [[g2]] (2ª) e [[g3]] (3ª).\nNel 1955 si è svolta la [[g4]] (5ª) edizione del Festival.\nNel 1977 si è svolta la [[g5]] (27ª) edizione: la prima al teatro Ariston.\nNella nostra classifica di classe la canzone di Luca è arrivata all’[[g6]] (11º) posto.",
+   "text": "Il 29 gennaio 1951 è cominciata la [[g1]] (1ª) edizione del Festival.\nNel 1952 Nilla Pizzi è arrivata prima, [[g2]] (2ª) e [[g3]] (3ª).\nNel 1955 si è svolta la [[g4]] (5ª) edizione del Festival.\nNel 1977 si è svolta la [[g5]] (27ª) edizione: la prima al teatro Ariston.\nNella nostra classifica di classe la canzone di Luca è arrivata all’[[g6]] (11º) posto.",
    "gaps": [
     {
      "id": "g1",
@@ -201,7 +201,7 @@
  ],
  "reading": {
   "title": "Il Festival di Sanremo (da Wikipedia, adattato)",
-  "text": "Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.\n\nLa prima edizione si è svolta il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.\n\nDal 1977 il Festival si svolge al teatro Ariston (solo nel 1990 in un altro posto). Da più di quarant’anni va in onda tra l’inizio di febbraio e i primi giorni di marzo.\n\nAl Festival si presentano solo canzoni nuove, quasi sempre in italiano. Chi vota? Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono. C’è una gara per gli artisti famosi («Big» o «Campioni») e una per i giovani («Nuove proposte»). Oltre al primo premio ci sono premi speciali, per esempio il Premio della critica.\n\nDal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia all’Eurovision Song Contest. Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.\n\n**Parole utili:** si svolge = findet statt · l’evento = das Ereignis · l’edizione = die Ausgabe (eines Festivals) · il salone delle feste = der Festsaal · i cantanti = die Sängerinnen und Sänger · entusiasti = begeistert · in sala = im Saal · cenare = zu Abend essen · chiacchierare = plaudern · va in onda = wird gesendet · la giuria = die Jury · gli esperti = die Fachleute · il televoto = die Telefonabstimmung · la gara = der Wettbewerb · il premio = der Preis · la critica = die Kritik · le eccezioni = die Ausnahmen · rappresentare = vertreten · il modello = das Vorbild"
+  "text": "Il Festival di Sanremo, chiamato anche Festival della canzone italiana, è un festival di musica che si svolge ogni anno nella città di Sanremo dal 1951. È uno degli eventi musicali più importanti e più vecchi d’Italia, e molte persone lo seguono in televisione e alla radio.\n\nLa prima edizione è cominciata il 29 gennaio 1951 nel salone delle feste del Casinò. C’erano solo tre cantanti, che presentavano venti canzoni nuove. I giornalisti non erano entusiasti e il pubblico in sala continuava a cenare e a chiacchierare. Ha vinto Nilla Pizzi con «Grazie dei fiori». L’anno dopo Nilla Pizzi ha vinto di nuovo: con le sue canzoni è arrivata prima, seconda e terza. Nella storia del Festival non è mai più successo.\n\nDal 1977 il Festival si svolge al teatro Ariston (solo nel 1990 in un altro posto). Da più di quarant’anni va in onda tra l’inizio di febbraio e i primi giorni di marzo.\n\nIn gara ci sono solo canzoni nuove, quasi sempre in italiano. Chi vota? Ci sono giurie di esperti, giurie del pubblico e il televoto: anche le persone a casa possono votare con il telefono. C’è una gara per gli artisti famosi («Big» o «Campioni») e una per i giovani («Nuove proposte»). Oltre al primo premio ci sono premi speciali, per esempio il Premio della critica.\n\nDal 1956, con alcune eccezioni, chi vince il Festival può rappresentare l’Italia all’Eurovision Song Contest. Anche l’Eurovision Song Contest è nato nel 1956, e proprio il Festival di Sanremo è stato il suo modello.\n\n**Parole utili:** si svolge = findet statt · l’evento = das Ereignis · l’edizione = die Ausgabe (eines Festivals) · il salone delle feste = der Festsaal · i cantanti = die Sängerinnen und Sänger · entusiasti = begeistert · in sala = im Saal · cenare = zu Abend essen · chiacchierare = plaudern · va in onda = wird gesendet · la giuria = die Jury · gli esperti = die Fachleute · il televoto = die Telefonabstimmung · la gara = der Wettbewerb · il premio = der Preis · la critica = die Kritik · le eccezioni = die Ausnahmen · rappresentare = vertreten · il modello = das Vorbild"
  },
  "reviewStatus": "unchecked",
  "teacherNotes": {

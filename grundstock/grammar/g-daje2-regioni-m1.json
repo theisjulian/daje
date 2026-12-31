@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Regioni d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153921576: https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Einleitung, Tabelle (Stand 1.1.2025) und Geschichte ab 1947, stark gekürzt; Zahl der Gemeinden gerundet (7894 → quasi 7900). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Regioni d’Italia“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 21. Dezember 2026, Version 153921576: https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576, abgerufen am 29.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&action=history). Bearbeitet und vereinfacht für die Übung (daje): Einleitung, Tabelle (Stand 1.1.2025) und Geschichte ab 1947, stark gekürzt; Zahl der Gemeinden gerundet (7894 → quasi 7900). Berichtigt am 31.12.2026 (daje): Wahlalter. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Regioni_d%27Italia&oldid=153921576",
    "rights": "cleared",
    "meta": {
@@ -195,7 +195,7 @@
   {
    "id": "q6",
    "prompt": "Chi elegge il sindaco o la sindaca?",
-   "evidence": "I cittadini del comune con più di diciotto anni lo eleggono per cinque anni.",
+   "evidence": "I cittadini del comune dai diciotto anni in su lo eleggono per cinque anni.",
    "promptHelp": "Wer wählt den Bürgermeister oder die Bürgermeisterin?",
    "explanation": "Le cittadine e i cittadini votano ogni cinque anni.",
    "explanationHelp": "Die Bürgerinnen und Bürger ab 18 wählen alle fünf Jahre.",
@@ -246,13 +246,13 @@
     }
    ],
    "distractors": [
-    "il capo della provincia"
+    "il capo della polizia"
    ]
   }
  ],
  "reading": {
   "title": "Come è divisa l’Italia (da Wikipedia, adattato)",
-  "text": "L’Italia è divisa in venti regioni. Le regioni sono divise in province e le province sono divise in comuni.\n\n**La regione.** Il capo della regione è il presidente; di solito ci sono le elezioni ogni cinque anni. Cinque regioni sono autonome, cioè hanno uno «statuto speciale»: la Sicilia, la Sardegna, la Valle d’Aosta, il Trentino-Alto Adige e il Friuli-Venezia Giulia. Fino al 1963 le regioni erano diciannove: l’Abruzzo e il Molise erano una regione sola.\n\n**La provincia.** In Italia ci sono circa 110 province. In quindici casi, per esempio a Roma, a Milano e a Napoli, al posto della provincia c’è la «città metropolitana». Solo una regione non è divisa in province: la piccola Valle d’Aosta.\n\n**Il comune.** I comuni sono quasi 7900: ci sono comuni grandi, come Torino, e comuni molto piccoli. Il capo del comune è il sindaco o la sindaca. I cittadini del comune con più di diciotto anni lo eleggono per cinque anni. Il sindaco lavora in un edificio che si chiama «municipio». Il comune si occupa, per esempio, delle biblioteche, dei teatri e degli impianti sportivi.\n\n**Parole utili:** è divisa in = ist eingeteilt in · il capo = der Chef, das Oberhaupt · le elezioni = die Wahlen · lo statuto speciale = das Sonderstatut (mehr Selbstverwaltung) · la città metropolitana = die Metropolitanstadt (Großstadt mit Umland) · il comune = die Gemeinde · il sindaco, la sindaca = der Bürgermeister, die Bürgermeisterin · eleggere = wählen · l’edificio = das Gebäude · si occupa di = kümmert sich um · gli impianti sportivi = die Sportanlagen"
+  "text": "L’Italia è divisa in venti regioni. Le regioni sono divise in province e le province sono divise in comuni.\n\n**La regione.** Il capo della regione è il presidente; di solito ci sono le elezioni ogni cinque anni. Cinque regioni sono autonome, cioè hanno uno «statuto speciale»: la Sicilia, la Sardegna, la Valle d’Aosta, il Trentino-Alto Adige e il Friuli-Venezia Giulia. Fino al 1963 le regioni erano diciannove: l’Abruzzo e il Molise erano una regione sola.\n\n**La provincia.** In Italia ci sono circa 110 province. In quindici casi, per esempio a Roma, a Milano e a Napoli, al posto della provincia c’è la «città metropolitana». Solo una regione non è divisa in province: la piccola Valle d’Aosta.\n\n**Il comune.** I comuni sono quasi 7900: ci sono comuni grandi, come Torino, e comuni molto piccoli. Il capo del comune è il sindaco o la sindaca. I cittadini del comune dai diciotto anni in su lo eleggono per cinque anni. Il sindaco lavora in un edificio che si chiama «municipio». Il comune si occupa, per esempio, delle biblioteche, dei teatri e degli impianti sportivi.\n\n**Parole utili:** è divisa in = ist eingeteilt in · il capo = der Chef, das Oberhaupt · le elezioni = die Wahlen · lo statuto speciale = das Sonderstatut (mehr Selbstverwaltung) · la città metropolitana = die Metropolitanstadt (Großstadt mit Umland) · il comune = die Gemeinde · il sindaco, la sindaca = der Bürgermeister, die Bürgermeisterin · eleggere = wählen · l’edificio = das Gebäude · si occupa di = kümmert sich um · gli impianti sportivi = die Sportanlagen"
  },
  "reviewStatus": "unchecked"
 }

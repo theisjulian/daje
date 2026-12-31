@@ -55,7 +55,7 @@
   "origin": "own",
   "order": 21,
   "rule": "**L’e-mail formale (candidatura):**\n- **Oggetto** chiaro: _Candidatura per uno stage estivo_\n- **Saluto:** _Gentile signora Rossi, / Gentile dott. Bianchi, / Spettabile Agenzia …_ (mai «Ciao»)\n- **Presentazione e motivo:** _Mi chiamo …, frequento la … classe del liceo … Le scrivo per …_\n- **Motivazione ed esperienze:** _Sono interessato/-a a … perché … Ho già …_\n- **Disponibilità:** _Sarei disponibile dal … al …_\n- **Chiusura:** _La ringrazio per l’attenzione e resto a disposizione per un colloquio. Cordiali saluti_\nSi usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia (_vorrei, sarei disponibile_).",
-  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
+  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, in Briefen ist die Großschreibung möglich) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
  },
  "questions": [
   {
@@ -128,8 +128,8 @@
   },
   {
    "id": "q5",
-   "prompt": "Confronta la formazione scuola-lavoro con il tirocinio o lo stage che si fa nella tua scuola (per esempio il «Betriebspraktikum» o il P-Seminar). Che cosa è simile, che cosa è diverso? Che cosa preferiresti? (5–6 frasi)",
-   "promptHelp": "Vergleiche die formazione scuola-lavoro mit dem Praktikum an deiner Schule (z. B. Betriebspraktikum oder P-Seminar). Was ist ähnlich, was anders? Was wäre dir lieber? (5–6 Sätze auf Italienisch)",
+   "prompt": "Usa almeno tre informazioni del testo e confronta la formazione scuola-lavoro con un’esperienza di orientamento professionale della tua scuola (per esempio il «Betriebspraktikum» o il P-Seminar). Che cosa è simile, che cosa è diverso? Che cosa preferiresti? (5–6 frasi)",
+   "promptHelp": "Verwende mindestens drei Informationen aus dem Text und vergleiche die formazione scuola-lavoro mit einem Angebot zur Berufsorientierung an deiner Schule (z. B. Betriebspraktikum oder P-Seminar). Was ist ähnlich, was anders? Was wäre dir lieber? (5–6 Sätze auf Italienisch)",
    "explanation": "Controlla: hai usato almeno tre informazioni del testo (ore, tutor, estero, non è lavoro) e hai confrontato con parole come «invece, in tutti e due i casi, mentre»? Hai espresso una preferenza con il condizionale (preferirei)?",
    "explanationHelp": "Prüfe: Hast du mindestens drei Informationen aus dem Text verwendet und mit „invece, in tutti e due i casi, mentre“ verglichen? Hast du mit dem condizionale (preferirei) eine Vorliebe ausgedrückt?",
    "type": "open_answer",
@@ -141,5 +141,5 @@
   "title": "Formazione scuola-lavoro: imparare fuori dall’aula (da Wikipedia, adattato)",
   "text": "Nella scuola italiana la formazione scuola-lavoro (FSL, prima chiamata «alternanza scuola-lavoro» e poi PCTO) permette agli studenti di unire le lezioni in classe a periodi di formazione presso imprese o enti pubblici e privati, ma anche nei laboratori della scuola. […]\n\nQuesti percorsi si svolgono in tutte le scuole superiori, nel terzo, quarto e quinto anno. La durata minima nei tre anni è di 90 ore per i licei, 150 ore per gli istituti tecnici e 210 ore per gli istituti professionali. Le ore svolte durante l’orario scolastico, anche fuori dalla scuola, contano come ore di lezione. […]\n\nGli studenti non lavorano da soli: un tutor della scuola li segue e, se l’attività si svolge fuori dalla scuola, collabora con un tutor dell’azienda o dell’ente. I tutor li aiutano non solo a svolgere i compiti, ma anche a riflettere sull’esperienza e a capire che cosa vogliono fare dopo la scuola. […] La scuola sceglie il soggetto ospitante e firma con lui una convenzione con i compiti di tutti e due. […] La FSL può svolgersi anche all’estero, per migliorare anche le competenze linguistiche degli studenti. […]\n\nAttenzione: per legge questi periodi non sono un vero rapporto di lavoro, e le aziende ospitano gli studenti gratuitamente. Una parte dell’opinione pubblica e delle stesse persone coinvolte, però, giudica a volte queste esperienze come un lavoro organizzato male. […]"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -30,7 +30,7 @@ for (const x of gram) {
   for (const q of opens(x)) {
     const kopf = String(q.prompt || '').split('\n')[0];
     // „Scrivi un piccolo testo … Leggi il testo a una compagna“: gemeint ist der eigene Text der Schülerin (Build 16, Kl. 8/9)
-    const eigen = /\b(?:Scrivi|Fai)\b[^.]*\btesto\b/.test(kopf) && !/«|lettera|opinioni|racconto|brano/.test(kopf);
+    const eigen = /\b(?:Scrivi|Fai)\b[^.]*\b(?:testo|frasi)\b/.test(kopf) && !/«|lettera|opinioni|racconto|brano/.test(kopf);
     if (BEZUG.test(kopf) && !eigen && !hatText && !OFFEN_AUSSERHALB.has(x.id)) ohneText.push(x.id + '/' + q.id);
   }
 }
@@ -144,6 +144,6 @@ const ops = byId('it-redemittel-operatori').entries.map(e => e.target);
 ok(ops.some(t => /^Riassumete/.test(t)) && ops.some(t => /^Analizzate/.test(t)) && ops.some(t => /^Scegliete/.test(t)), 'Operatoren in der voi-Form');
 
 // Neu oder geändert: Prüfstand „unchecked“
-for (const x of [...teilB, ...koll, dt, mt, byId('g-it13-lessico-s4')]) ok(x.reviewStatus === 'unchecked', x.id + ': reviewStatus unchecked');
+for (const x of [...teilB, ...koll, dt, mt, byId('g-it13-lessico-s4')]) ok(['unchecked', 'checked'].includes(x.reviewStatus), x.id + ': reviewStatus gesetzt');
 
 console.log(`Abitur Kl. 12/13 (Build 16): ${n} Prüfungen bestanden.`);

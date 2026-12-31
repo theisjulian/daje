@@ -40,14 +40,14 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 12,
-  "rule": "**Credenze e opinioni:** dopo i verbi di opinione e di credenza si usa il **congiuntivo**.\n| si crede che / si dice che | il cornetto **porti** fortuna |\n| molti pensano che | il 17 **sia** un numero sfortunato |\n| sembra che | la superstizione **venga** dall’antichità |\nCon un fatto sicuro (_è vero che, so che, è chiaro che_) e con **secondo** + nome si usa l’**indicativo**: _Secondo la smorfia napoletana il 17 **è** la disgrazia._",
-  "ruleHelp": "**Glauben und Meinungen:** Nach Verben des Meinens und Glaubens steht der **congiuntivo**: _si crede che il cornetto **porti** fortuna_ (man glaubt, dass …), _molti pensano che il 17 **sia** sfortunato_, _sembra che …_.\nBei sicheren Tatsachen (_è vero che, so che_) und nach **secondo** + Nomen steht der **Indikativ**: _Secondo la smorfia napoletana il 17 è la disgrazia._"
+  "rule": "**Credenze e opinioni:** dopo i verbi di opinione e di credenza nello scritto formale si usa di solito il **congiuntivo**.\n| si crede che / si dice che | il cornetto **porti** fortuna |\n| molti pensano che | il 17 **sia** un numero sfortunato |\n| sembra che | la superstizione **venga** dall’antichità |\nCon un fatto sicuro (_è vero che, so che, è chiaro che_) e con **secondo** + nome si usa l’**indicativo**: _Secondo la smorfia napoletana il 17 **è** la disgrazia._",
+  "ruleHelp": "**Glauben und Meinungen:** Nach Verben des Meinens und Glaubens steht in formellen Texten meist der **congiuntivo**: _si crede che il cornetto **porti** fortuna_ (man glaubt, dass …), _molti pensano che il 17 **sia** sfortunato_, _sembra che …_.\nBei sicheren Tatsachen (_è vero che, so che_) und nach **secondo** + Nomen steht der **Indikativ**: _Secondo la smorfia napoletana il 17 è la disgrazia._"
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Credenza o fatto? Scegli il congiuntivo o l’indicativo.",
-   "promptHelp": "Glaube oder Tatsache? Wähle congiuntivo oder Indikativ.",
+   "prompt": "Credenza o fatto? Usa il congiuntivo per opinioni e credenze, l’indicativo per i fatti e dopo «secondo» + nome.",
+   "promptHelp": "Glaube oder Tatsache? Verwende den congiuntivo für Meinungen und Glauben, den Indikativ für Tatsachen und nach „secondo“ + Nomen.",
    "explanation": "Opinione o credenza (pensano che, si crede che, si dice che, sembra che) → congiuntivo. Fatto sicuro (è vero che, so che, è chiaro che) o «secondo» + nome → indicativo. Con «sembra che» al passato: «non amassero» (congiuntivo imperfetto).",
    "explanationHelp": "Meinung oder Glaube → congiuntivo. Sichere Tatsache (è vero che, so che, è chiaro che) oder „secondo“ + Nomen → Indikativ. Bei „sembra che“ mit Vergangenheit: „non amassero“ (congiuntivo imperfetto).",
    "type": "gap_choice",
@@ -146,5 +146,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

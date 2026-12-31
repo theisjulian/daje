@@ -49,12 +49,12 @@
    "id": "q1",
    "prompt": "Scrivi un messaggio a un amico italiano (40–60 parole): che cosa c’è nel tuo quartiere? Che cosa non c’è? Usa un, uno, una e un’.",
    "promptHelp": "Schreib einem italienischen Freund eine Nachricht (40–60 Wörter): Was gibt es in deinem Viertel? Was gibt es nicht? Verwende un, uno, una und un’.",
-   "explanation": "Controlla: (1) **Contenuto:** almeno sei luoghi, anche una cosa che non c’è. (2) **Articolo:** uno davanti a s + consonante e z (uno stadio, uno zoo), un’ davanti a vocale femminile (un’edicola). (3) **Lingua:** c’è + singolare.",
-   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Orte, auch etwas, das es nicht gibt. (2) **Artikel:** uno vor s + Konsonant und z (uno stadio, uno zoo), un’ vor weiblichem Vokal (un’edicola). (3) **Sprache:** c’è + Singular.",
+   "explanation": "Controlla: (1) **Contenuto:** luoghi che ci sono e almeno un luogo che non c’è. (2) **Articolo:** uno davanti a s + consonante e z (uno stadio, uno zoo), un’ davanti a un nome femminile che inizia per vocale (un’edicola). (3) **Lingua:** c’è + singolare.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Orte, die es gibt, und mindestens ein Ort, den es nicht gibt. (2) **Artikel:** uno vor s + Konsonant und z (uno stadio, uno zoo), un’ vor einem weiblichen Nomen mit Vokal am Anfang (un’edicola). (3) **Sprache:** c’è + Singular.",
    "type": "open_answer",
    "modelAnswer": "Ciao Marco!\nNel mio quartiere c’è un parco con un piccolo lago. C’è una scuola, un’edicola e uno stadio. Vicino a casa mia c’è un bar e c’è anche una pizzeria. Non c’è un ospedale, ma c’è una farmacia. E nel tuo quartiere che cosa c’è? C’è uno zoo?",
    "lines": 5
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -58,7 +58,8 @@
    "answer": false,
    "evidence": "Non sono previsti biglietti ufficiali per saltare la fila",
    "promptHelp": "Lies den Text und beantworte die Fragen. Richtig oder falsch? Der Text verspricht einen offiziellen Eintritt ohne Anstehen.",
-   "explanation": "Falso. Nel testo: «Non sono previsti biglietti ufficiali per saltare la fila». Le visite seguono l’ordine di arrivo."
+   "explanation": "Falso. Nel testo: «Non sono previsti biglietti ufficiali per saltare la fila». Le visite seguono l’ordine di arrivo.",
+   "explanationHelp": "Falsch. Es gibt keine offiziellen Karten, mit denen man die Schlange umgehen kann. Es zählt, wer zuerst kommt."
   },
   {
    "id": "q1r2",
@@ -89,5 +90,5 @@
   "text": "Il Pantheon si trova a Roma ed è anche una basilica. Per una visita, il Ministero della Cultura indica l’acquisto dei biglietti ufficiali sul portale Musei Italiani, nell’app oppure presso le casse e i distributori automatici sul posto. Non sono previsti biglietti ufficiali per saltare la fila. Le visite seguono l’ordine di arrivo. Prima della visita conviene verificare le condizioni aggiornate, perché orari e prezzi possono cambiare.\nUna classe prepara una visita. Gli studenti dividono il lavoro in piccoli gruppi. Il primo gruppo cerca le informazioni ufficiali, il secondo prepara una mappa e il terzo raccoglie le domande. Ogni gruppo ha un portavoce. Prima della partenza, tutti confrontano i risultati e controllano le fonti. Durante la visita, gli studenti osservano l’edificio e prendono appunti. Dopo il ritorno, scrivono un breve resoconto.\n\n**Parole utili:** l’acquisto = der Kauf · presso = bei · la fila = die Schlange · conviene = es empfiehlt sich · verificare = überprüfen · il portavoce = der Sprecher · il resoconto = der Bericht",
   "origin": "own"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

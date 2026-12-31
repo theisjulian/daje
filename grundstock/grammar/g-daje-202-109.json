@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Piedibus“, Wikipedia (it.wikipedia.org), Version 151063880 vom 9. Juni 2026: https://it.wikipedia.org/w/index.php?title=Piedibus&oldid=151063880, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Piedibus&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (David Engwicht, Australien 1992; Dänemark in den 1990er-Jahren; Großbritannien 1998; Italien 2001 in Missaglia und Calolziocorte), „Caratteristiche“, „Finalità“ und „Nome“; gekürzt, einfachere Sätze (presente, passato prossimo, imperfetto). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz.",
+   "citation": "Text nach: Voce „Piedibus“, Wikipedia (it.wikipedia.org), Version 151063880 vom 9. Juni 2026: https://it.wikipedia.org/w/index.php?title=Piedibus&oldid=151063880, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Piedibus&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (David Engwicht, Australien 1992; Dänemark in den 1990er-Jahren; Großbritannien 1998; Italien 2001 in Missaglia und Calolziocorte), „Caratteristiche“, „Finalità“ und „Nome“; gekürzt, einfachere Sätze (presente, passato prossimo, imperfetto). Berichtigt am 31.12.2026 (daje): Sachangaben. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz.",
    "url": "https://it.wikipedia.org/w/index.php?title=Piedibus&oldid=151063880",
    "rights": "cleared",
    "meta": {
@@ -73,7 +73,8 @@
    "answer": false,
    "evidence": "L’idea è nata in Australia nel 1992",
    "promptHelp": "Richtig oder falsch? Der Piedibus ist in Italien entstanden.",
-   "explanation": "Falso. Nel testo: «L’idea è nata in Australia nel 1992». In Italia è arrivato nel 2001."
+   "explanation": "Falso. Nel testo: «L’idea è nata in Australia nel 1992». In Italia è arrivato nel 2001.",
+   "explanationHelp": "Falsch. Die Idee entstand 1992 in Australien und kam 2001 nach Italien."
   },
   {
    "id": "q1r3",
@@ -113,11 +114,12 @@
   {
    "id": "q1r5",
    "type": "true_false",
-   "prompt": "Per il piedibus le famiglie pagano un biglietto.",
+   "prompt": "Per il piedibus le famiglie devono sempre pagare.",
    "answer": false,
-   "evidence": "Il servizio è sempre gratuito",
-   "promptHelp": "Richtig oder falsch? Für den Piedibus zahlen die Familien eine Fahrkarte.",
-   "explanation": "Falso. Nel testo: «Il servizio è sempre gratuito». Lo organizzano comuni, scuole o associazioni."
+   "evidence": "Di solito il servizio è gratuito",
+   "promptHelp": "Richtig oder falsch? Für den Piedibus müssen die Familien immer bezahlen.",
+   "explanation": "Falso. Nel testo: «Di solito il servizio è gratuito». Lo organizzano comuni, scuole o associazioni.",
+   "explanationHelp": "Falsch. Meist ist das Angebot kostenlos; Gemeinden, Schulen oder Vereine organisieren es."
   },
   {
    "id": "q1r6",
@@ -130,10 +132,10 @@
     "L’ambientalista David Engwicht",
     "Un ambientalista, David Engwicht",
     "L’ha inventato David Engwicht",
-    "L’ha inventata David Engwicht",
     "È stato David Engwicht",
     "L’ambientalista australiano David Engwicht",
-    "David Engwicht ha inventato il piedibus"
+    "David Engwicht ha inventato il piedibus",
+    "L’ha inventata David Engwicht"
    ],
    "promptHelp": "Wer hat den Piedibus erfunden?"
   },
@@ -152,7 +154,8 @@
    "answer": true,
    "evidence": "li protegge anche dal bullismo",
    "promptHelp": "Richtig oder falsch? Nach Meinung der Lehrkräfte schützt der Piedibus die Kinder auch vor Mobbing.",
-   "explanation": "Vero. Nel testo: «il piedibus aiuta i bambini a stare insieme e li protegge anche dal bullismo»."
+   "explanation": "Vero. Nel testo: «il piedibus aiuta i bambini a stare insieme e li protegge anche dal bullismo».",
+   "explanationHelp": "Richtig. Der gemeinsame Schulweg fördert das Miteinander und schützt auch vor Mobbing."
   },
   {
    "id": "q1r9",
@@ -187,7 +190,7 @@
  ],
  "reading": {
   "title": "Il piedibus (da Wikipedia, adattato)",
-  "text": "Il piedibus, o pedibus, è un modo di andare a scuola a piedi, pensato per gli alunni delle elementari e delle medie. Funziona come uno scuolabus: ci sono linee, fermate e orari. Invece di prendere l’autobus, i bambini aspettano alla fermata più vicina a casa e poi camminano fino a scuola in gruppo, con alcuni adulti che li accompagnano. Dopo la scuola fanno lo stesso percorso al contrario e tornano a casa.\n\nL’idea è nata in Australia nel 1992: l’ha inventata l’ambientalista David Engwicht. In inglese si chiama «walking bus», cioè «autobus a piedi». In Europa il piedibus è arrivato negli anni Novanta, prima in Danimarca; in Gran Bretagna il primo è partito nel 1998. In Italia i primi piedibus sono nati nel 2001 in due comuni della provincia di Lecco, Missaglia e Calolziocorte.\n\nLe fermate hanno cartelli speciali. Gli accompagnatori sono di solito volontari: come su un vero autobus ci sono un «autista» e un «controllore». Bambini e adulti portano spesso giacche fluorescenti dello stesso colore, per esempio gialle o arancioni, così tutti li vedono bene. Spesso la polizia locale controlla gli attraversamenti delle strade. Il servizio è sempre gratuito: lo organizzano comuni, scuole o associazioni di genitori e di volontari.\n\nAll’inizio il progetto voleva soprattutto far muovere i bambini e combattere l’obesità infantile. Poi sono arrivati altri motivi. Per i genitori è importante la sicurezza: i figli vanno a scuola in compagnia e qualcuno li controlla. Le associazioni ambientaliste ricordano che con il piedibus ci sono meno auto davanti alle scuole. Secondo gli insegnanti, il piedibus aiuta i bambini a stare insieme e li protegge anche dal bullismo.\n\nIl nome «pedibus» viene dal latino e significa «a piedi», «con i piedi». È nato in analogia con «omnibus», una parola latina che significa «per tutti»: da «omnibus» viene la parola «bus».\n\n**Parole utili:** gli alunni = die Schülerinnen und Schüler · lo scuolabus = der Schulbus · la fermata = die Haltestelle · al contrario = in umgekehrter Richtung · accompagnare = begleiten · l’ambientalista = der Umweltschützer, die Umweltschützerin · i cartelli = die Schilder · gli accompagnatori = die Begleiter · l’autista = der Fahrer · i volontari = die Ehrenamtlichen · il controllore = der Kontrolleur · fluorescenti = leuchtend (Warn-) · la polizia locale = die Ortspolizei · gli attraversamenti = die Übergänge · gratuito = kostenlos · le associazioni = die Vereine · muovere = bewegen · combattere = bekämpfen · l’obesità infantile = das Übergewicht bei Kindern · la sicurezza = die Sicherheit · in compagnia = gemeinsam · il bullismo = das Mobbing · in analogia con = nach dem Vorbild von"
+  "text": "Il piedibus, o pedibus, è un modo di andare a scuola a piedi, pensato per gli alunni delle elementari e delle medie. Funziona come uno scuolabus: ci sono linee, fermate e orari. Invece di prendere l’autobus, i bambini aspettano alla fermata più vicina a casa e poi camminano fino a scuola in gruppo, con alcuni adulti che li accompagnano. Dopo la scuola fanno lo stesso percorso al contrario e tornano a casa.\n\nL’idea è nata in Australia nel 1992: l’ha inventata l’ambientalista David Engwicht. In inglese si chiama «walking bus», cioè «autobus a piedi». In Europa il piedibus è arrivato negli anni Novanta, prima in Danimarca; in Gran Bretagna il primo è partito nel 1998. In Italia i primi piedibus sono nati nel 2001 in due comuni della provincia di Lecco, Missaglia e Calolziocorte.\n\nLe fermate hanno cartelli speciali. Gli accompagnatori sono di solito volontari: come su un vero autobus ci sono un «autista» e un «controllore». Bambini e adulti portano spesso giacche fluorescenti dello stesso colore, per esempio gialle o arancioni, così tutti li vedono bene. Spesso la polizia locale controlla gli attraversamenti delle strade. Di solito il servizio è gratuito: lo organizzano comuni, scuole o associazioni di genitori e di volontari.\n\nAll’inizio il progetto voleva soprattutto far muovere i bambini e combattere l’obesità infantile. Poi sono arrivati altri motivi. Per i genitori è importante la sicurezza: i figli vanno a scuola in compagnia e qualcuno li controlla. Le associazioni ambientaliste ricordano che con il piedibus ci sono meno auto davanti alle scuole. Secondo gli insegnanti, il piedibus aiuta i bambini a stare insieme e li protegge anche dal bullismo.\n\nIl nome «pedibus» viene dal latino e significa «a piedi», «con i piedi». È nato in analogia con «omnibus», una parola latina che significa «per tutti»: da «omnibus» viene la parola «bus».\n\n**Parole utili:** gli alunni = die Schülerinnen und Schüler · lo scuolabus = der Schulbus · la fermata = die Haltestelle · al contrario = in umgekehrter Richtung · accompagnare = begleiten · l’ambientalista = der Umweltschützer, die Umweltschützerin · i cartelli = die Schilder · gli accompagnatori = die Begleiter · l’autista = der Fahrer · i volontari = die Ehrenamtlichen · il controllore = der Kontrolleur · fluorescenti = leuchtend (Warn-) · la polizia locale = die Ortspolizei · gli attraversamenti = die Übergänge · gratuito = kostenlos · le associazioni = die Vereine · muovere = bewegen · combattere = bekämpfen · l’obesità infantile = das Übergewicht bei Kindern · la sicurezza = die Sicherheit · in compagnia = gemeinsam · il bullismo = das Mobbing · in analogia con = nach dem Vorbild von"
  },
  "reviewStatus": "unchecked"
 }

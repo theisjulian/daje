@@ -48,7 +48,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo con le parole date. Usa ogni parola una volta. Due parole non servono.",
    "promptHelp": "Ergänze den Text mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht.",
-   "text": "Siamo [[g1]] di studenti e vorremmo migliorare il cortile della scuola. Non chiediamo [[g2]]: ci basta un luogo dove incontrarci, leggere e parlare senza disturbare chi studia. Adesso ci sono soltanto [[g3]] e [[g4]] restano in piedi. [[g5]] hanno proposto nuovi tavoli; altri preferiscono [[g6]]. Noi vogliamo ascoltare [[g7]] prima di scegliere.\nLeggiamo [[g9]]. Non possiamo realizzare tutto, perché servono tempo, spazio e risorse. Il nostro obiettivo è un cortile [[g10]] per tutti, non un luogo riservato a [[g11]]. Ci incontriamo venerdì dopo le lezioni: portate [[g12]] e ascoltate quelle degli altri.",
+   "text": "Siamo [[g1]] di studenti e vorremmo migliorare il cortile della scuola. Non chiediamo [[g2]]: ci basta un luogo dove incontrarci, leggere e parlare senza disturbare chi studia. Adesso ci sono soltanto [[g3]] e [[g4]] restano tutte in piedi. [[g5]] hanno proposto nuovi tavoli; altri preferiscono [[g6]]. Noi vogliamo ascoltare [[g7]] prima di scegliere.\nLeggiamo [[g9]]. Non possiamo realizzare tutto, perché servono tempo, spazio e risorse. Il nostro obiettivo è un cortile [[g10]] per tutti, non un luogo riservato a [[g11]]. Ci incontriamo venerdì dopo le lezioni: portate [[g12]] e ascoltate quelle degli altri.",
    "gaps": [
     {
      "id": "g1",
@@ -124,5 +124,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -46,7 +46,7 @@ for (const [topic, d] of Object.entries(THEMEN)) {
   ok(pk.every(Boolean), topic + ': alle Pakete im Katalog');
   for (const x of pk) {
     ok(x.catalog.grade === d.grade && x.grammar.topic === topic, x.id + ': Klasse ' + d.grade + ', Thema ' + topic);
-    ok(x.reviewStatus === 'unchecked', x.id + ': reviewStatus unchecked');
+    ok(['unchecked', 'checked'].includes(x.reviewStatus), x.id + ': reviewStatus gesetzt');
     ok(/^LehrplanPLUS .*Jgst\. [89] · (Themengebiete|Sprachreflexion)/.test(x.catalog.curriculum || ''), x.id + ': Lehrplanbezug markiert');
     ok(x.catalog.textbook.unit === 'Extra · Lehrplanthemen', x.id + ': unter „Extra · Lehrplanthemen“ (kein Lehrwerkthema)');
     const it = JSON.stringify(x.questions) + (x.reading?.text || '') + x.title;
@@ -97,12 +97,12 @@ ok(/Nella notte tra il 5 e il 6 gennaio/.test(txt('g-ecco1-feste-m1')) && /Il 15
 ok(/Dante Alighieri\*\* è nato a Firenze nel 1265/.test(txt('g-ecco1-personaggi-m1')) && /nel 1642/.test(txt('g-ecco1-personaggi-m1')), 'Lebensdaten Personen');
 ok(/nel 1986 ha ricevuto il premio Nobel/.test(txt('g-ecco2-scienziate-m1')) && /Dal 1964 al 1987 ha diretto/.test(txt('g-ecco2-scienziate-m1')), 'Nobel 1986, Triest 1964–1987');
 ok(/Una legge del 2003/.test(txt('g-ecco2-made-in-italy-m1')) && /Il 15 aprile 2024 c’è stata la prima giornata nazionale/.test(txt('g-ecco2-made-in-italy-m1')), 'Made in Italy: Gesetz 2003, erste Giornata 2024');
-ok(/La prima edizione si è svolta il 29 gennaio 1951/.test(txt('g-ecco2-sanremo-m1')), 'Sanremo 1951');
+ok(/La prima edizione è cominciata il 29 gennaio 1951/.test(txt('g-ecco2-sanremo-m1')), 'Sanremo 1951');
 ok(/Sao ko kelle terre per kelle fini que ki contene trenta anni le possette parte Sancti Benedicti\./.test(txt('g-ecco2-latino-italiano-m1')), 'Placito capuano wörtlich wie in der Quelle');
 // „Ferragosto“ < feriae Augusti nur als verbreitete Annahme (Quelle: umstritten)
 ok(/Secondo molti, il nome «Ferragosto» viene dal latino/.test(txt('g-ecco1-feste-m1')), 'feriae Augusti als Annahme gekennzeichnet');
 // Sanremo: keine Liedtexte – Anführungszeichen enthalten nur Liedtitel, Abschnittsnamen oder Begriffe
-const SANREMO_OK = new Set(['Grazie dei fiori', 'Big', 'Campioni', 'Nuove proposte', 'Festival della 9B', 'televoto']);
+const SANREMO_OK = new Set(['Grazie dei fiori', 'Azzurro', 'Volare', 'Big', 'Campioni', 'Nuove proposte', 'Festival della 9B', 'televoto']);
 for (const id of ['g-ecco2-sanremo-m1', 'g-ecco2-sanremo-s1']) {
   const all = txt(id) + JSON.stringify(byId(id).questions);
   const zit = [...all.matchAll(/«([^»]+)»/g)].map(m => m[1]);

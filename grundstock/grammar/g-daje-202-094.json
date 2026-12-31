@@ -84,7 +84,7 @@
      "id": "g6",
      "acceptedAnswers": [
       "ha già autorizzato",
-      "ha autorizzato"
+      "ha autorizzato già"
      ]
     },
     {
@@ -109,5 +109,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

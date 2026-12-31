@@ -330,7 +330,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
       assert.match(s.citation, /abgerufen am \d/, x.id + ': Abrufdatum fehlt');
       assert.ok(s.meta && s.meta.author && s.meta.title && s.meta.site, x.id + ': Quellenangaben unvollständig');
     }
-    assert.equal(x.reviewStatus, 'unchecked', x.id + ': noch nicht fachlich geprüft');
+    assert.ok(['unchecked', 'checked'].includes(x.reviewStatus), x.id + ': Prüfstand gesetzt');
     const deIt = x.reading.language === 'de';
     assert.equal(x.questions.at(-1).type, 'open_answer', x.id);
     if (x.grammar.difficulty !== 'leicht') assert.ok(x.questions.every(q => q.type === 'open_answer'), x.id); // leichte Stufe: Vorarbeit in Schritten erlaubt (Build 57)
@@ -380,7 +380,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
       assert.match(e.citation, /gekürzt.*CC BY-SA 4\.0.*abgerufen am|abgerufen am.*gekürzt.*CC BY-SA 4\.0|abgerufen am.*Einzelnachweis.*CC BY-SA 4\.0/, x.id);
       assert.equal(e.rights, 'cleared', x.id);
     }
-    assert.equal(x.reviewStatus, 'unchecked', x.id);
+    assert.ok(['unchecked', 'checked'].includes(x.reviewStatus), x.id);
     const types = new Set(x.questions.map(q => q.type));
     for (const t of types) assert.ok(['single_choice', 'true_false', 'open_answer'].includes(t), x.id + ': ' + t);
     assert.ok(types.has('true_false') && types.has('open_answer'), x.id + ': ISB-Formate');
@@ -456,7 +456,7 @@ console.log('transcriptPublic: validated; no transcripts of third-party videos s
     assert.match(q.citation, /Versionsgeschichte \(https:/, id + ': Autorinnen und Autoren über die Versionsgeschichte');
     // Build 22: in Kl. 11–13 steht der Zusatz italienisch im italienischen Titel
     assert.match(x.reading.title, /\(da Wikipedia, adattato\)$/, id + ': Titel nennt Bearbeitung');
-    assert.equal(x.reviewStatus, 'unchecked', id + ': noch nicht fachlich geprüft');
+    assert.ok(['unchecked', 'checked'].includes(x.reviewStatus), id + ': Prüfstand gesetzt');
     assert.ok(!/'/.test(x.reading.text), id + ': typografische Apostrophe');
     const flat = x.reading.text.replace(/\s+/g, ' ');
     for (const qq of x.questions) if (qq.evidence) assert.ok(flat.includes(qq.evidence.replace(/\s+/g, ' ')), id + '/' + qq.id + ': Beleg steht wörtlich im Text');

@@ -41,8 +41,8 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 1065,
-  "rule": "**Come si completa un testo?** Leggi prima tutta la frase. Poi chiediti:\n| **Chi?** | il verbo concorda con la persona: _**i ragazzi** parl**ano**, **io e Luca** parl**iamo**_ |\n| **Quando?** | oggi, di solito → presente: _mangio_ · ieri, già → passato prossimo: _**ho** mangiato, **sono** andata_ |\n| **Un nome?** | guarda l’articolo: _**un** libro, **i** libri, **le** case_ |\n| **Un pronome?** | _Il libro? **Lo** leggo. La pizza? **La** mangio. A Sara? **Le** scrivo._ |\n**Due verbi importanti**\n| | io | tu | lui, lei | noi | voi | loro |\n| essere | sono | sei | è | siamo | siete | sono |\n| avere | ho | hai | ha | abbiamo | avete | hanno |\n**Le parole date:** comincia dalle lacune facili e cancella le parole già usate. Alla fine rileggi tutto.",
-  "ruleHelp": "**Lückentexte lösen:** Lies erst den ganzen Satz. Dann frage dich:\n- **Wer?** Das Verb richtet sich nach der Person (_i ragazzi parlano, io e Luca parliamo_).\n- **Wann?** heute, normalerweise → Präsens; gestern, schon → passato prossimo mit **avere** oder **essere**.\n| | io | tu | lui, lei | noi | voi | loro |\n| essere | sono | sei | è | siamo | siete | sono |\n| avere | ho | hai | ha | abbiamo | avete | hanno |\n- **Ein Nomen?** Der Artikel verrät Geschlecht und Zahl.\n- **Ein Pronomen?** _lo, la, li, le_ = ihn/es, sie (wen oder was?); _gli, le_ = ihm, ihr (wem?).\n**Wortkasten:** Fang mit den leichten Lücken an und streiche benutzte Wörter durch. Lies zum Schluss alles noch einmal."
+  "rule": "**Come si completa un testo?** Leggi prima tutta la frase. Poi chiediti:\n| **Chi?** | il verbo concorda con la persona: _**i ragazzi** parl**ano**, **io e Luca** parl**iamo**_ |\n| **Quando?** | guarda il contesto: _Di solito mangio qui._ _Oggi **ho** già mangiato. **Sono** già tornata a casa._ |\n| **Un nome?** | guarda l’articolo: _**un** libro, **i** libri, **le** case_ |\n| **Un pronome?** | _Il libro? **Lo** leggo. La pizza? **La** mangio. A Sara? **Le** scrivo._ |\n**Due verbi importanti**\n| | io | tu | lui, lei | noi | voi | loro |\n| essere | sono | sei | è | siamo | siete | sono |\n| avere | ho | hai | ha | abbiamo | avete | hanno |\n**Le parole date:** comincia dalle lacune facili e cancella le parole già usate. Alla fine rileggi tutto.",
+  "ruleHelp": "**Lückentexte lösen:** Lies erst den ganzen Satz. Dann frage dich:\n- **Wer?** Das Verb richtet sich nach der Person (_i ragazzi parlano, io e Luca parliamo_).\n- **Wann?** Der Zusammenhang entscheidet. _Di solito mangio qui._ _Oggi **ho** già mangiato. **Sono** già tornata a casa._\n| | io | tu | lui, lei | noi | voi | loro |\n| essere | sono | sei | è | siamo | siete | sono |\n| avere | ho | hai | ha | abbiamo | avete | hanno |\n- **Ein Nomen?** Der Artikel verrät Geschlecht und Zahl.\n- **Ein Pronomen?** _lo, la, li, le_ = ihn/es, sie (wen oder was?); _gli, le_ = ihm, ihr (wem?).\n**Wortkasten:** Fang mit den leichten Lücken an und streiche benutzte Wörter durch. Lies zum Schluss alles noch einmal."
  },
  "questions": [
   {
@@ -108,5 +108,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

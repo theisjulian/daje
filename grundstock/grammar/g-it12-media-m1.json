@@ -50,8 +50,8 @@
    "type": "categorize",
    "prompt": "Frasi prese da vari articoli (inventati). Che cosa ci comunica il giornale? Attenzione: non ogni condizionale indica una notizia non confermata!",
    "promptHelp": "Sätze aus verschiedenen (erfundenen) Artikeln. Was teilt uns die Zeitung mit? Achtung: Nicht jedes condizionale steht für eine unbestätigte Meldung!",
-   "explanation": "Indicativo = il giornale garantisce il fatto. «sarebbe passata», «avrebbe rifiutato», «sarebbe già in città» = voci riportate, non confermate. «avrebbe meritato un pubblico più numeroso» è invece un giudizio di chi scrive, come «Finalmente …!» e «sbagliata».",
-   "explanationHelp": "Indikativ = die Zeitung steht für die Tatsache ein. „sarebbe passata“, „avrebbe rifiutato“, „sarebbe già in città“ = weitergegebene, unbestätigte Meldungen. „avrebbe meritato un pubblico più numeroso“ (hätte mehr Publikum verdient) ist dagegen ein Urteil, ebenso „Finalmente …!“ und „sbagliata“.",
+   "explanation": "Nei due esempi di cronaca e nella frase sul Comune, il giornale presenta i fatti come certi. Il modo verbale da solo non garantisce che una notizia sia vera. «sarebbe passata», «avrebbe rifiutato», «sarebbe già in città» = voci riportate, non confermate. «avrebbe meritato un pubblico più numeroso» è invece un giudizio di chi scrive, come «Finalmente …!» e «sbagliata».",
+   "explanationHelp": "In den drei Tatsachenmeldungen stellt die Zeitung die Ereignisse als sicher dar. Der Indikativ allein garantiert nicht, dass die Meldung stimmt. „sarebbe passata“, „avrebbe rifiutato“, „sarebbe già in città“ = weitergegebene, unbestätigte Meldungen. „avrebbe meritato un pubblico più numeroso“ (hätte mehr Publikum verdient) ist dagegen ein Urteil, ebenso „Finalmente …!“ und „sbagliata“.",
    "categories": [
     {
      "id": "f",
@@ -117,8 +117,8 @@
   {
    "id": "q2",
    "type": "sentence_completion",
-   "prompt": "Sei in redazione e le notizie non sono ancora confermate. Riscrivile con il condizionale di dissociazione: semplice per il presente, composto per il passato.",
-   "promptHelp": "Du bist in der Redaktion, die Meldungen sind noch nicht bestätigt. Formuliere sie mit dem condizionale um: einfach für die Gegenwart, zusammengesetzt für die Vergangenheit.",
+   "prompt": "Sei in redazione e le notizie non sono ancora confermate. Riscrivile con il condizionale di dissociazione: semplice per il presente, composto per il passato. Scrivi solo le parole che mancano al posto dei puntini.",
+   "promptHelp": "Du bist in der Redaktion, die Meldungen sind noch nicht bestätigt. Formuliere sie mit dem condizionale um: einfach für die Gegenwart, zusammengesetzt für die Vergangenheit. Gib nur die Wörter ein, die anstelle der Auslassungspunkte stehen.",
    "explanation": "Passato → avrebbe / sarebbe + participio, con lo stesso ausiliare del passato prossimo: è partito → sarebbe partito; hanno avvertito → avrebbero avvertito. Presente → condizionale semplice: ha → avrebbe, vuole → vorrebbe.",
    "explanationHelp": "Vergangenheit → avrebbe / sarebbe + Partizip, mit demselben Hilfsverb wie im passato prossimo. Gegenwart → einfaches condizionale: ha → avrebbe, vuole → vorrebbe. Im Deutschen: „soll … haben / sein“.",
    "items": [
@@ -195,5 +195,5 @@
    "Woran merkt ihr, dass ihr einer Meldung im Netz nicht trauen könnt? Sammelt drei Anzeichen auf Italienisch."
   ]
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

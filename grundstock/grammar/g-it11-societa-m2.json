@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Libera. Associazioni, nomi e numeri contro le mafie“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Mai 2026, Version 150807886: https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Attività“, „Libera Terra“, „Restate Liberi“ und „Libera Memoria“, gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Libera. Associazioni, nomi e numeri contro le mafie“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 23. Mai 2026, Version 150807886: https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886, abgerufen am 24.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“, „Attività“, „Libera Terra“, „Restate Liberi“ und „Libera Memoria“, gekürzt, einfachere Sätze. Apostrophe typografisch vereinheitlicht. Berichtigt am 31.12.2026 (daje): Name der Camps nach Libera. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Libera._Associazioni,_nomi_e_numeri_contro_le_mafie&oldid=150807886",
    "rights": "cleared",
    "meta": {
@@ -55,7 +55,7 @@
   "origin": "own",
   "order": 52,
   "rule": "**Parlare di legalità:** parole utili\n| la mafia, Cosa nostra (Sicilia), la camorra (Campania) | organizzazioni criminali |\n| il magistrato, il giudice | chi lavora nella giustizia |\n| l’indagine | il lavoro per scoprire i reati |\n| il processo, la condanna | il giudizio in tribunale, la pena |\n| la scorta | gli agenti che proteggono una persona |\n| i beni confiscati | case e terreni tolti ai mafiosi dallo Stato |\n| la legalità | il rispetto delle leggi |\nNei testi di storia trovi spesso il **passato remoto** (_nacque, crebbero, fu ucciso_): per ora basta **riconoscerlo**.",
-  "ruleHelp": "**Über Legalität sprechen:** _la mafia / Cosa nostra / la camorra_ (kriminelle Organisationen), _il magistrato, il giudice_ (Richter, Staatsanwalt), _l’indagine_ (Ermittlung), _il processo, la condanna_ (Prozess, Verurteilung), _la scorta_ (Personenschutz), _i beni confiscati_ (beschlagnahmte Güter: Häuser und Land, die der Staat Mafiosi weggenommen hat), _la legalità_ (Rechtsstaatlichkeit, Achtung der Gesetze).\nIn Geschichtstexten steht oft das **passato remoto** (_nacque, crebbero, fu ucciso_) – in Klasse 11 musst du es nur erkennen."
+  "ruleHelp": "**Über Legalität sprechen:** _la mafia / Cosa nostra / la camorra_ (kriminelle Organisationen), _il magistrato, il giudice_ (magistrato = Richter oder Staatsanwalt, giudice = Richter), _l’indagine_ (Ermittlung), _il processo, la condanna_ (Prozess, Verurteilung), _la scorta_ (Personenschutz), _i beni confiscati_ (beschlagnahmte Güter: Häuser und Land, die der Staat Mafiosi weggenommen hat), _la legalità_ (Rechtsstaatlichkeit, Achtung der Gesetze).\nIn Geschichtstexten steht oft das **passato remoto** (_nacque, crebbero, fu ucciso_) – in Klasse 11 musst du es nur erkennen."
  },
  "questions": [
   {
@@ -84,9 +84,9 @@
   },
   {
    "id": "q2",
-   "prompt": "Nei campi «Restate Liberi» i ragazzi lavorano soltanto la terra.",
+   "prompt": "Nei campi «E!State Liberi!» i ragazzi lavorano soltanto la terra.",
    "evidence": "Le giornate hanno tre momenti: il lavoro agricolo o la sistemazione del bene, la formazione e l’incontro con il territorio.",
-   "promptHelp": "Richtig oder falsch? In den Camps „Restate Liberi“ arbeiten die Jugendlichen nur auf dem Feld.",
+   "promptHelp": "Richtig oder falsch? In den Camps „E!State Liberi!“ arbeiten die Jugendlichen nur auf dem Feld.",
    "explanation": "Falso: oltre al lavoro ci sono la formazione e l’incontro con il territorio, anche con i familiari delle vittime.",
    "explanationHelp": "Falsch: Neben der Arbeit gibt es Weiterbildung und Begegnungen, auch mit Angehörigen der Opfer.",
    "type": "true_false",
@@ -112,7 +112,7 @@
    "items": [
     {
      "id": "i1",
-     "text": "Secondo la legge, un bene confiscato va riutilizzato per scopi sociali.",
+     "text": "Secondo Libera un bene confiscato va riutilizzato per scopi sociali.",
      "category": "o"
     },
     {
@@ -144,8 +144,8 @@
   },
   {
    "id": "q4",
-   "prompt": "Riscrivi con andare + participio.",
-   "promptHelp": "Schreibe mit andare + Partizip um.",
+   "prompt": "Riscrivi con andare + participio. Scrivi solo la continuazione.",
+   "promptHelp": "Schreibe mit andare + Partizip um. Gib nur die Fortsetzung ein.",
    "explanation": "Il participio concorda con il soggetto: i beni → riutilizzati, la memoria → mantenuta, la cultura → promossa.",
    "explanationHelp": "Das Partizip richtet sich nach dem Subjekt.",
    "type": "sentence_completion",
@@ -188,7 +188,7 @@
  ],
  "reading": {
   "title": "Libera. Associazioni, nomi e numeri contro le mafie (da Wikipedia, adattato)",
-  "text": "«Libera. Associazioni, nomi e numeri contro le mafie» è un’associazione fondata il 25 marzo 1995 e presieduta da don Luigi Ciotti. Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie. Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.\n\nLa prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali. La proposta è diventata legge il 7 marzo 1996 (legge n. 109).\n\nSu alcuni di questi terreni lavorano oggi le cooperative di Libera Terra. I loro prodotti vengono coltivati sui terreni confiscati e sono venduti in negozi italiani e stranieri. A Castel Volturno, per esempio, una cooperativa produce mozzarella in spazi confiscati alla camorra.\n\nTanti giovani scelgono di fare un’esperienza di volontariato nei campi «Restate Liberi» sui beni confiscati. Le giornate hanno tre momenti: il lavoro agricolo o la sistemazione del bene, la formazione e l’incontro con il territorio. I ragazzi studiano il fenomeno mafioso anche parlando con i familiari delle vittime di mafia.\n\nCon Libera Memoria l’associazione mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari."
+  "text": "«Libera. Associazioni, nomi e numeri contro le mafie» è un’associazione fondata il 25 marzo 1995 e presieduta da don Luigi Ciotti. Vuole spingere la società civile a impegnarsi contro la criminalità organizzata e a costruire una comunità alternativa alle mafie. Libera coordina oltre 1600 associazioni, cooperative e gruppi in Italia e nel mondo; circa 4500 scuole partecipano ai suoi percorsi di educazione alla legalità.\n\nLa prima iniziativa di Libera è stata la raccolta di un milione di firme per una proposta di legge: i beni confiscati alle mafie dovevano essere riutilizzati per scopi sociali. La proposta è diventata legge il 7 marzo 1996 (legge n. 109).\n\nSu alcuni di questi terreni lavorano oggi le cooperative di Libera Terra. I loro prodotti vengono coltivati sui terreni confiscati e sono venduti in negozi italiani e stranieri. A Castel Volturno, per esempio, una cooperativa produce mozzarella in spazi confiscati alla camorra.\n\nTanti giovani scelgono di fare un’esperienza di volontariato nei campi «E!State Liberi!» sui beni confiscati. Le giornate hanno tre momenti: il lavoro agricolo o la sistemazione del bene, la formazione e l’incontro con il territorio. I ragazzi studiano il fenomeno mafioso anche parlando con i familiari delle vittime di mafia.\n\nCon Libera Memoria l’associazione mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari."
  },
  "reviewStatus": "unchecked"
 }

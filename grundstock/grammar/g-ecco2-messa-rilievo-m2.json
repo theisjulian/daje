@@ -41,14 +41,14 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 22,
-  "rule": "In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte della frase.\n**1. È … che …**\n- _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._\n- Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._\n- Si dice spesso anche (presente e passato): _**Sono io a** lavare i piatti._ · _**È stato** Marco **a** rompere la finestra._ (= È Marco che ha rotto la finestra.)\n**2. L’oggetto all’inizio + pronome**\n| _La torta, **l’**ho fatta io._ | lo, la, li, le |\n| _A Sara, **le** ho telefonato ieri._ (soprattutto nel parlato) | gli, le |\n| _Della festa, **ne** parliamo dopo._ | ne |\n| _A Napoli, **ci** vado domani._ | ci |\n**3. I pronomi tonici:** _**A me** piacciono i gialli, **a lei** no._\n**4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._",
-  "ruleHelp": "So hebt man im Italienischen etwas hervor:\n**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._ Oft auch mit „a“ + Infinitiv (Gegenwart und Vergangenheit): _Sono io a lavare i piatti._ (Ich bin es, der abwäscht.) _È stato Marco a rompere la finestra._ (Marco war es, der …)\n**2. Linksversetzung:** Das Objekt steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ (mit gli/le vor allem gesprochen; geschrieben meist _A Sara ho telefonato._) · _Della festa, ne parliamo dopo._\n**3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)\nIm Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung."
+  "rule": "In italiano possiamo **mettere in rilievo** (= dare importanza a) una parte della frase.\n**1. È … che …**\n- _**È** Giulia **che** ha telefonato._ · _**È** a Napoli **che** abita mia zia._\n- Con i pronomi il verbo cambia: _**Sono io** che lav**o** i piatti._ · _**Sei tu** che scegl**i**._ · _**Siete voi** che offr**ite**._\n- Si dice spesso anche (presente e passato): _**Sono io a** lavare i piatti._ · _**È stato** Marco **a** rompere la finestra._ (= È Marco che ha rotto la finestra.)\n**2. Un complemento all’inizio + pronome**\n| _La torta, **l’**ho fatta io._ | lo, la, li, le |\n| _A Sara, **le** ho telefonato ieri._ (soprattutto nel parlato) | gli, le |\n| _Della festa, **ne** parliamo dopo._ | ne |\n| _A Napoli, **ci** vado domani._ | ci |\n**3. I pronomi tonici:** _**A me** piacciono i gialli, **a lei** no._\n**4. Il soggetto dopo il verbo:** _Offro **io**!_ · _Stasera cucina **Luca**._",
+  "ruleHelp": "So hebt man im Italienischen etwas hervor:\n**1. È … che …** („Es ist …, der / das …“): _È Giulia che ha telefonato._ Bei Pronomen richten sich beide Verben nach der Person: _Sono io che lavo i piatti. Siete voi che offrite._ Oft auch mit „a“ + Infinitiv (Gegenwart und Vergangenheit): _Sono io a lavare i piatti._ (Ich bin es, der abwäscht.) _È stato Marco a rompere la finestra._ (Marco war es, der …)\n**2. Linksversetzung:** Ein Satzglied, zum Beispiel ein Objekt oder eine Ortsangabe, steht vorn und wird durch ein Pronomen wieder aufgenommen: _La torta, l’ho fatta io._ (Die Torte, die habe ich gemacht.) _A Sara, le ho telefonato._ (mit gli/le vor allem gesprochen; geschrieben meist _A Sara ho telefonato._) · _Della festa, ne parliamo dopo._\n**3. Betonte Pronomen:** _A me piacciono …, a lei no._ **4. Subjekt nach dem Verb:** _Offro io!_ (Ich lade ein!)\nIm Deutschen betont man meist nur mit der Stimme; im Italienischen ändert man die Wortstellung."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Metti in rilievo la parte tra parentesi con «È … che …».",
-   "promptHelp": "Hebe den Teil in Klammern mit „È … che …“ hervor.",
+   "prompt": "Metti in rilievo la parte tra parentesi con una forma di essere + … + che. Per il soggetto puoi anche usare la costruzione con a e l’infinito.",
+   "promptHelp": "Hebe den eingeklammerten Teil mit einer Form von essere + … + che hervor. Beim Subjekt ist auch die Konstruktion mit a und Infinitiv möglich.",
    "explanation": "Con io, tu, noi, voi, loro cambia anche essere: sono io, sei tu, siamo noi, siete voi, sono loro.",
    "explanationHelp": "Bei io, tu, noi, voi, loro ändert sich auch essere: sono io, sei tu, siamo noi …",
    "type": "sentence_completion",
@@ -60,7 +60,8 @@
       "È Marco che ha rotto la finestra",
       "È stato Marco a rompere la finestra",
       "È Marco ad aver rotto la finestra",
-      "È Marco ad avere rotto la finestra"
+      "È Marco ad avere rotto la finestra",
+      "È stato Marco che ha rotto la finestra"
      ],
      "modelAnswer": "È Marco che ha rotto la finestra."
     },
@@ -99,7 +100,8 @@
       "È Sara che ha scritto questa canzone",
       "È stata Sara a scrivere questa canzone",
       "È Sara ad aver scritto questa canzone",
-      "È Sara ad avere scritto questa canzone"
+      "È Sara ad avere scritto questa canzone",
+      "È stata Sara che ha scritto questa canzone"
      ],
      "modelAnswer": "È Sara che ha scritto questa canzone."
     },
@@ -120,7 +122,9 @@
       "Siamo stati noi a dipingere il muro",
       "Siamo state noi a dipingere il muro",
       "Siamo noi ad aver dipinto il muro",
-      "Siamo noi ad avere dipinto il muro"
+      "Siamo noi ad avere dipinto il muro",
+      "Siamo stati noi che abbiamo dipinto il muro",
+      "Siamo state noi che abbiamo dipinto il muro"
      ],
      "modelAnswer": "Siamo noi che abbiamo dipinto il muro."
     },
@@ -137,7 +141,9 @@
      "start": "I miei cugini suonano stasera. (i miei cugini)",
      "acceptedAnswers": [
       "Sono i miei cugini che suonano stasera",
-      "Sono i miei cugini a suonare stasera"
+      "Sono i miei cugini a suonare stasera",
+      "Stasera sono i miei cugini che suonano",
+      "Stasera sono i miei cugini a suonare"
      ],
      "modelAnswer": "Sono i miei cugini che suonano stasera."
     },
@@ -151,12 +157,14 @@
       "Sei stato tu a avere l’idea",
       "Sei stata tu a avere l’idea",
       "Sei tu ad aver avuto l’idea",
-      "Sei tu ad avere avuto l’idea"
+      "Sei tu ad avere avuto l’idea",
+      "Sei stato tu che hai avuto l’idea",
+      "Sei stata tu che hai avuto l’idea"
      ],
      "modelAnswer": "Sei tu che hai avuto l’idea."
     }
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

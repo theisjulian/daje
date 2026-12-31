@@ -40,16 +40,16 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 31,
-  "rule": "**si** = «la gente, tutti» (tedesco: _man_).\n- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Spagna **si pranza** tardi._\n- **si passivante** (con oggetto): il verbo concorda con il nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._\n- con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._\n- con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._\nTempi composti (in 11ª classe **basta riconoscerli**): sempre con **essere**.\n| verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |\n| verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |\n| con oggetto (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |",
-  "ruleHelp": "**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Mit Objekt richtet sich das Verb nach dem Nomen: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).\nAdjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).\nZusammengesetzte Zeiten (in Klasse 11 laut Lehrplan **nur erkennen**) immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (mit Objekt: Angleichung an das Nomen)."
+  "rule": "**si** = «la gente, tutti» (tedesco: _man_).\n- **si impersonale** (senza oggetto): si + 3ª persona **singolare**: _In Spagna **si pranza** tardi._\n- **si passivante**: il nome che indica chi o che cosa subisce l’azione è il soggetto e il verbo concorda con questo nome: _Qui **si affitta** una camera. Qui **si affittano** biciclette._\n- con **aggettivo**: sempre al **plurale**: _Quando **si è contenti**, si lavora meglio._\n- con i verbi **riflessivi**: **ci si**: _La domenica **ci si riposa**._\nTempi composti (in 11ª classe **basta riconoscerli**): sempre con **essere**.\n| verbo con avere, senza oggetto | _Si è lavorat**o** molto._ |\n| verbo con essere / riflessivo | _Si è arrivat**i** tardi. Ci si è annoiat**i**._ |\n| con soggetto espresso (si passivante) | _Si sono scritt**e** molte lettere. Si è vist**a** una mostra._ |",
+  "ruleHelp": "**si** = „man“. Ohne Objekt: si + 3. Person **Singular** (_si pranza tardi_). Beim si passivante ist das Nomen, das im deutschen Satz mit „man“ Objekt ist, im Italienischen Subjekt. Das Verb richtet sich danach: _si affitta una camera_, aber _si affittano biciclette_ (Deutsch immer: „man vermietet“).\nAdjektive stehen im **Plural**: _quando si è contenti_. Reflexive Verben: **ci si** (_ci si riposa_, nicht „si si“).\nZusammengesetzte Zeiten (in Klasse 11 laut Lehrplan **nur erkennen**) immer mit **essere**: _si è lavorato molto_ (avere-Verb ohne Objekt: -o), _si è arrivati tardi_ (essere-Verb: -i), _si sono scritte molte lettere_ (si passivante: Angleichung an das Subjekt)."
  },
  "questions": [
   {
    "id": "q1",
    "prompt": "Correggi i nove errori.",
    "promptHelp": "Korrigiere die neun Fehler.",
-   "explanation": "«man» non è «uomo»! Con oggetto plurale il verbo va al plurale (si vedono le montagne); senza oggetto al singolare (non si lavora); con un aggettivo il plurale (si è contenti).",
-   "explanationHelp": "„man“ heißt nicht „uomo“! Mit Objekt im Plural steht das Verb im Plural (si vedono le montagne), ohne Objekt im Singular (non si lavora); ein Adjektiv steht im Plural (si è contenti).",
+   "explanation": "«man» non è «uomo»! In «si vedono le montagne», «le montagne» è il soggetto plurale e il verbo concorda con il soggetto (si passivante). In «non si lavora» il verbo è impersonale e resta al singolare. In «si è contenti» l’aggettivo è al plurale.",
+   "explanationHelp": "„man“ heißt nicht „uomo“! In „si vedono le montagne“ ist „le montagne“ das Subjekt. Es steht im Plural, deshalb auch das Verb (si passivante). In „non si lavora“ bleibt das unpersönliche Verb im Singular. In „si è contenti“ steht das Adjektiv im Plural.",
    "type": "error_correction",
    "text": "In questo negozio si [[g1]] scarpe sportive.\nQuando si è [[g2]], si hanno molti sogni.\nIn vacanza [[g3]] alza tardi.\nDa qui si [[g4]] le montagne.\nIn Italia si [[g5]] molto caffè.\nLa domenica non si [[g6]].\nQuando si è [[g7]], tutto sembra più facile.\nAl mercato si [[g8]] prodotti locali.\n[[g9]] dice che questo film sia bellissimo.",
    "errors": [
@@ -119,5 +119,5 @@
    ]
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

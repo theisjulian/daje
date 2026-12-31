@@ -63,7 +63,7 @@
     },
     {
      "id": "c4",
-     "label": "aggettivo"
+     "label": "aggettivo qualificativo"
     },
     {
      "id": "c5",
@@ -119,5 +119,5 @@
   "text": "A — Ciao, sono Daria. Ho sedici anni e vivo a Ferrara con mio padre e mia sorella. Frequento un istituto tecnico e studio informatica. Il mercoledì preparo una trasmissione per la radio della scuola. Non parlo molto davanti a tante persone, ma con un microfono mi sento tranquilla.\nB — Mi chiamo Karim e abito a Modena. Sono un amico di Daria, ma non studio nella sua scuola. Ho diciassette anni, suono il basso e ascolto musica di tanti paesi. Noi del gruppo proviamo il venerdì sera. I miei genitori hanno un piccolo ristorante. Quando posso, aiuto in cucina.\nC — Io sono Viola, ho quindici anni e sono nuova nel gruppo. Vengo da una città sul mare, ma adesso abito vicino a Ferrara.",
   "origin": "own"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -84,9 +84,9 @@
   },
   {
    "id": "q2",
-   "prompt": "Il Palio si corre due volte all’anno, in luglio e in agosto.",
-   "evidence": "il 2 luglio si corre il Palio in onore della Madonna di Provenzano",
-   "promptHelp": "Richtig oder falsch? Der Palio wird zweimal im Jahr gelaufen, im Juli und im August.",
+   "prompt": "Il Palio si corre due volte all’anno, in luglio e in agosto. Considera il calendario normale, senza rinvii o corse straordinarie.",
+   "evidence": "si svolge normalmente due volte l’anno: il 2 luglio si corre il Palio in onore della Madonna di Provenzano (festa della Visitazione nel calendario antico) e il 16 agosto quello in onore della Madonna Assunta.",
+   "promptHelp": "Richtig oder falsch? Der Palio wird zweimal im Jahr gelaufen, im Juli und im August. Gehe vom regulären Kalender ohne Verschiebungen oder Sonderrennen aus.",
    "explanation": "Vero. Nel testo: «il 2 luglio si corre il Palio in onore della Madonna di Provenzano». La seconda corsa è il 16 agosto.",
    "explanationHelp": "Richtig. Das erste Rennen ist am 2. Juli, das zweite am 16. August.",
    "type": "true_false",
@@ -133,7 +133,7 @@
    "explanation": "Bastano tre misure, scritte in frasi brevi.",
    "explanationHelp": "Drei Maßnahmen in kurzen Sätzen genügen.",
    "type": "open_answer",
-   "modelAnswer": "1. Prima della corsa una commissione con due veterinari controlla la salute dei cavalli.\n2. A Mociano c’è una pista uguale a Piazza del Campo, dove i cavalli possono allenarsi.\n3. I cavalli troppo vecchi o feriti per correre vengono ospitati in un centro ippico a Radicondoli.",
+   "modelAnswer": "1. Prima della corsa una commissione con due veterinari controlla la salute dei cavalli.\n2. A Mociano c’è una pista che ha la stessa forma e la stessa pendenza di Piazza del Campo, dove i cavalli possono allenarsi.\n3. I cavalli troppo vecchi o feriti per correre vengono ospitati in un centro ippico a Radicondoli.",
    "lines": 4
   },
   {
@@ -151,5 +151,5 @@
   "title": "Il Palio di Siena (da Wikipedia, ridotto)",
   "text": "Il Palio di Siena è una competizione fra le diciassette Contrade di Siena nella forma di una giostra equestre di origine medievale.\n\nLa \"carriera\", come viene tradizionalmente chiamata la corsa, si svolge normalmente due volte l’anno: il 2 luglio si corre il Palio in onore della Madonna di Provenzano (festa della Visitazione nel calendario antico) e il 16 agosto quello in onore della Madonna Assunta.\n\nLa corsa si svolge nella piazza centrale Piazza del Campo: a ogni Palio partecipano 10 contrade tra le 17 totali, scelte a sorte e secondo un particolare regolamento che consente la costante rotazione delle partecipanti. […]\n\n[…] Il Palio viene vinto dal cavallo, con o senza fantino, che per primo abbia compiuto tre giri della piazza in senso orario; […] In caso di arrivo di cavallo senza fantino, si parla di cavallo scosso. I fantini e i cavalli corrono con addosso rispettivamente il giubbetto e la \"spennacchiera\" con i colori della contrada.\n\nDa diversi anni, il Palio è oggetto di alcune polemiche da parte delle associazioni animaliste. Tali proteste riguardano soprattutto gli incidenti di gara che provocano rovinose cadute e che, in alcuni casi, hanno portato alla morte del cavallo.\n\n[…] Secondo la Lega Anti Vivisezione, dal 1970 al 2007 sono morti complessivamente 48 cavalli, pari - secondo la LAV - alla media di un cavallo morto all’anno. […]\n\n[…] Negli ultimi decenni il Comune di Siena ha adottato una serie di misure per garantire la salvaguardia dei cavalli prima, durante e dopo la corsa. Tra i provvedimenti presi vi sono:\n\n– una previsita sanitaria obbligatoria, tenuta da una commissione nominata dalla Giunta comunale e formata da due veterinari (tra cui quello comunale), […]\n\n– costruzione di una pista in località Mociano, identica per forma e pendenza a Piazza del Campo. […]\n\n– mantenimento dei cavalli non più in condizioni di correre il Palio (per l’età avanzata o per infortunio) presso il Centro ippico del Corpo Forestale dello Stato \"Il Caggio\" del comune di Radicondoli;\n\nTali misure vengono giudicate comunque insufficienti da alcune associazioni animaliste, che continuano a chiedere l’abolizione della gara. […]"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

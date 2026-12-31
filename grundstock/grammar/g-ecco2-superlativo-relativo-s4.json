@@ -52,9 +52,9 @@
    "explanation": "Controlla: (1) **Contenuto:** almeno quattro consigli con il motivo. (2) **Superlativo relativo:** articolo + più/meno + aggettivo (il posto più bello, il posto meno caro); buono → il migliore. (3) **Lingua:** l’aggettivo si accorda (la gelateria migliore, la cosa più divertente).",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens vier Tipps mit Begründung. (2) **Superlativ:** Artikel + più/meno + Adjektiv (il posto più bello, il posto meno caro); buono → il migliore. (3) **Sprache:** Das Adjektiv wird angeglichen (la gelateria migliore, la cosa più divertente).",
    "type": "open_answer",
-   "modelAnswer": "Benvenuti nella mia città! Secondo me, il posto più bello è il parco vicino al fiume: lì d’estate ci sono tutti i ragazzi. La gelateria migliore è in centro, vicino alla piazza del mercato. Il museo più interessante per i ragazzi è il museo della scienza, perché si possono fare esperimenti. Il posto meno caro per mangiare è il chiosco della stazione. E la cosa più divertente? Il cinema all’aperto in luglio!",
+   "modelAnswer": "Benvenuti nella mia città! Secondo me, il posto più bello è il parco vicino al fiume: lì d’estate ci sono tutti i ragazzi. La gelateria migliore è in centro e fa un gelato al limone fantastico. Il museo più interessante per i ragazzi è il museo della scienza, perché si possono fare esperimenti. Il posto meno caro per mangiare è il chiosco della stazione: lì un panino costa solo due euro!",
    "lines": 8
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

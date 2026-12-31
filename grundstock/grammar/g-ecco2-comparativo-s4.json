@@ -47,14 +47,14 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Confronta la tua città con una città italiana che conosci, da un viaggio o da un film (60–80 parole). Usa più … di, meno … di, (così) … come e più … che. Scrivi solo cose che sai o la tua opinione (secondo me …).",
-   "promptHelp": "Vergleiche deine Stadt mit einer italienischen Stadt, die du von einer Reise oder aus einem Film kennst (60–80 Wörter). Verwende più … di, meno … di, (così) … come und più … che. Schreib nur, was du weißt, oder deine Meinung (secondo me …).",
+   "prompt": "Confronta la tua città con una città italiana che conosci, da un viaggio o da un film (60–80 parole). Usa più … di, meno … di, (così) … come e più … che. Alla fine indica quale città preferisci. Scrivi solo cose che sai o la tua opinione (secondo me …).",
+   "promptHelp": "Vergleiche deine Stadt mit einer italienischen Stadt, die du von einer Reise oder aus einem Film kennst (60–80 Wörter). Verwende più … di, meno … di, (così) … come und più … che. Nenne zum Schluss deine bevorzugte Stadt. Schreib nur, was du weißt, oder deine Meinung (secondo me …).",
    "explanation": "Controlla: (1) **Contenuto:** almeno quattro confronti e alla fine la tua preferenza. (2) **Di o che:** più grande di Monaco (due nomi), più caldo a Roma che a Monaco (due luoghi con preposizione). (3) **Uguaglianza:** (così) buona come. (4) **Fatti:** solo cose vere o la tua opinione con «secondo me».",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens vier Vergleiche und am Ende deine Vorliebe. (2) **Di oder che:** più grande di Monaco (zwei Nomen), più caldo a Roma che a Monaco (zwei Orte mit Präposition). (3) **Gleichheit:** (così) buona come. (4) **Fakten:** nur Wahres oder deine Meinung mit „secondo me“.",
    "type": "open_answer",
-   "modelAnswer": "Io abito a Monaco, ma l’anno scorso sono stata a Roma con la mia famiglia. Roma è più grande di Monaco e anche più antica. D’estate a Roma fa più caldo che a Monaco. Secondo me, Monaco è meno rumorosa di Roma e il traffico è meno caotico. La pizza a Roma è buona come la pizza di Napoli? Non lo so! Tutte e due le città sono belle, ma per le vacanze preferisco Roma.",
+   "modelAnswer": "Io abito a Monaco, ma l’anno scorso sono stata a Roma con la mia famiglia. Roma è più grande di Monaco e anche più antica. D’estate a Roma fa più caldo che a Monaco. Secondo me, Monaco è meno rumorosa di Roma e il traffico è meno caotico. Secondo me, il parco vicino a casa mia è bello come Villa Borghese a Roma. Tutte e due le città sono belle, ma per le vacanze preferisco Roma.",
    "lines": 8
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

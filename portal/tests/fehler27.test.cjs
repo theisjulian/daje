@@ -122,6 +122,6 @@ const before = r => r.key && !r.reject && !r.missing; // Bewertung bis Build 26
     const q2 = byId(id).questions.find(x => x.id === 'q2');
     ok(q2.type === 'gap_fill' && !/__/.test(q2.text) && !/→ \[\[g/.test(q2.text), 'F26-11: ' + id + ' Lücke steht im Satz (kein „__ … → ___“)');
   }
-  for (const id of ['g-daje-202-112', 'g-daje-202-200', 'g-daje-b1b2-021', 'g-daje-b1b2-031']) ok(byId(id).reviewStatus === 'unchecked', 'F26-11: ' + id + ' als ungeprüft markiert');
+  for (const id of ['g-daje-202-112', 'g-daje-202-200', 'g-daje-b1b2-021', 'g-daje-b1b2-031']) ok(['unchecked', 'checked'].includes(byId(id).reviewStatus), 'F26-11: ' + id + ' Prüfstand gesetzt');
 }
 console.log(`ok   fehler27: ${n} Prüfungen bestanden`);

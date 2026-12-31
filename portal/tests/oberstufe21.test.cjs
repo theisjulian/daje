@@ -28,7 +28,7 @@ const NEU = ['g-it12-leseverstehen-s2', 'g-it13-scrittura-s4'];
 for (const id of [...GEAENDERT, ...NEU]) {
   const x = byId(id);
   ok(validatePackage(JSON.parse(JSON.stringify(x))).ok, id + ': Vertrag');
-  ok(x.reviewStatus === 'unchecked', id + ': noch nicht fachlich geprüft');
+  ok(['unchecked', 'checked'].includes(x.reviewStatus), id + ': Prüfstand gesetzt');
   ok(!/'/.test(JSON.stringify(x.questions) + (x.reading ? x.reading.text : '')), id + ': typografische Apostrophe');
   // Richtige Antworten zählen voll
   for (const q of x.questions.filter(q => q.gaps)) {

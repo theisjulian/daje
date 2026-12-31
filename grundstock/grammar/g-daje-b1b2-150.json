@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Ostello della gioventù“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. April 2026, Version 150247066: https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&oldid=150247066, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“ und „Descrizione“, gekürzt, Sätze vereinfacht, Verweiswörter für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Ostello della gioventù“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 16. April 2026, Version 150247066: https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&oldid=150247066, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Storia“ und „Descrizione“, gekürzt, Sätze vereinfacht, Verweiswörter für die Übung eingebaut. Apostrophe typografisch vereinheitlicht. Berichtigt am 31.12.2026 (daje): Zahlen vorsichtiger gefasst. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Ostello_della_giovent%C3%B9&oldid=150247066",
    "rights": "cleared",
    "meta": {
@@ -87,7 +87,7 @@
    "type": "open_answer",
    "prompt": "l’ospitalità che offrivano → che",
    "promptHelp": "„l’ospitalità che offrivano“ → che",
-   "modelAnswer": "Che = l’ospitalità (complemento oggetto di «offrivano»; soggetto: le strutture).",
+   "modelAnswer": "Che = l’ospitalità (complemento oggetto di «offrivano»).",
    "lines": 3
   },
   {
@@ -117,9 +117,9 @@
   {
    "id": "q1r8",
    "type": "open_answer",
-   "prompt": "ne riunisce circa 4.000 → ne",
-   "promptHelp": "„ne riunisce circa 4.000“ → ne",
-   "modelAnswer": "Ne = di ostelli: riunisce circa 4.000 ostelli.",
+   "prompt": "ne riunisce più di 2.000 → ne",
+   "promptHelp": "„ne riunisce più di 2.000“ → ne",
+   "modelAnswer": "Ne = di ostelli: riunisce più di 2.000 ostelli.",
    "lines": 3
   },
   {
@@ -133,7 +133,7 @@
  ],
  "reading": {
   "title": "L’ostello (da Wikipedia, adattato)",
-  "text": "L’ostello è una struttura simile a un albergo, ma con una particolarità: i suoi spazi vengono di solito condivisi con altri ospiti. Le stanze hanno spesso più letti, quasi sempre letti a castello, e anche le docce, la cucina e il salotto sono in comune. Chi ci dorme paga poco e spesso trova tra gli ospiti un’atmosfera familiare e solidale.\n\nGià nel Medioevo, lungo le vie di comunicazione più importanti, sorsero numerose strutture per i viandanti e soprattutto per i pellegrini. Le gestivano ordini religiosi o cavallereschi e, per l’ospitalità che offrivano, le chiamavano ospizi od ospitali.\n\nL’ostello moderno, invece, nacque da un’idea del maestro Richard Schirrmann. Nel 1909 trasformò in camerate le aule scolastiche, che durante le vacanze estive non venivano usate. Dopo questa prima esperienza, nel 1912 creò il primo «Ostello per la Gioventù»: lo aprì nel castello ristrutturato di Altena, in Germania.\n\nOggi molti ostelli fanno parte di Hostelling International, un’organizzazione senza fine di lucro che ne riunisce circa 4.000 in più di 80 paesi. Vi pernottano soprattutto giovani, ma anche persone di ogni età."
+  "text": "L’ostello è una struttura simile a un albergo, ma con una particolarità: i suoi spazi vengono di solito condivisi con altri ospiti. Le stanze hanno spesso più letti, quasi sempre letti a castello, e anche le docce, la cucina e il salotto sono in comune. Chi ci dorme paga poco e spesso trova tra gli ospiti un’atmosfera familiare e solidale.\n\nGià nel Medioevo, lungo le vie di comunicazione più importanti, sorsero numerose strutture per i viandanti e soprattutto per i pellegrini. Le gestivano ordini religiosi o cavallereschi e, per l’ospitalità che offrivano, le chiamavano ospizi od ospitali.\n\nL’ostello moderno, invece, nacque da un’idea del maestro Richard Schirrmann. Nel 1909 trasformò in camerate le aule scolastiche, che durante le vacanze estive non venivano usate. Dopo questa prima esperienza, nel 1912 creò il primo «Ostello per la Gioventù»: lo aprì nel castello ristrutturato di Altena, in Germania.\n\nOggi molti ostelli fanno parte di Hostelling International, un’organizzazione senza fine di lucro che ne riunisce più di 2.000 in oltre 50 paesi. Vi pernottano soprattutto giovani, ma anche persone di ogni età."
  },
  "reviewStatus": "unchecked"
 }

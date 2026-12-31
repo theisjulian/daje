@@ -41,17 +41,17 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 3190,
-  "rule": "**1. Parole della ricerca**\n- **la ricerca, lo studio, l’esperimento, il campione** (le persone o gli oggetti esaminati), **i dati, il risultato, il limite**\n- **formulare / verificare / confermare / smentire** un’ipotesi · **raccogliere / analizzare** dati · **condurre** uno studio\n**2. Nominalizzazioni**: lo stile scientifico preferisce il nome al verbo (_verbo → nome + di_).\n| **-zione** (f.) | osservare → l’osserva**zione** · ridurre → la ridu**zione** |\n| **-mento** (m.) | cambiare → il cambia**mento** · inquinare → l’inquina**mento** |\n| senza suffisso | aumentare → l’**aumento** · analizzare → l’**analisi** (f.) |\n| dal participio | crescere → la cresc**ita** · scoprire → la **scoperta** |\n_La temperatura **aumenta** e danneggia i coralli._ → _**L’aumento della** temperatura danneggia i coralli._\n**3. Formulare ipotesi**\n- **è possibile / probabile che, sembra che** + **congiuntivo**: _È possibile che il caldo **influisca** sul risultato._\n- **potrebbe / dovrebbe** + infinito: _La causa **potrebbe essere** il clima._ · **probabilmente, forse** + indicativo\n- **Se** + congiuntivo imperfetto, condizionale: _**Se** l’ipotesi **fosse** giusta, il valore **scenderebbe**._\n**Attenzione:** _i dati **suggeriscono**_ (indizio) ≠ _i dati **dimostrano**_ (prova).",
-  "ruleHelp": "**1. Wortfeld:** _il campione_ = Stichprobe, _i dati_ = Daten, _il risultato_ = Ergebnis, _il limite_ = Grenze, Schwachpunkt; _condurre uno studio_ = eine Studie durchführen, _verificare_ = überprüfen, _confermare_ ↔ _smentire_ = bestätigen ↔ widerlegen.\n**2. Nominalisierungen:** Wissenschaftliche Texte machen aus dem Verb gern ein Nomen, das Subjekt oder Objekt folgt mit _di_: _la temperatura aumenta → l’aumento della temperatura_. **-zione** ist weiblich, **-mento** männlich. Ohne Suffix: _aumento_, _analisi_ (weiblich, im Plural unverändert). Vom Partizip: _la crescita, la scoperta_.\n**3. Hypothesen:** _è possibile / probabile che_ und _sembra che_ + congiuntivo; _potrebbe, dovrebbe_ + Infinitiv = könnte, müsste; _probabilmente, forse_ + Indikativ; _Se_ + congiuntivo imperfetto, im Hauptsatz condizionale.\n**Achtung:** _suggerire_ = nahelegen (Hinweis), _dimostrare_ = beweisen."
+  "rule": "**1. Parole della ricerca**\n- **la ricerca, lo studio, l’esperimento, il campione** (le persone o gli oggetti esaminati), **i dati, il risultato, il limite**\n- **formulare / verificare / confermare / smentire** un’ipotesi · **raccogliere / analizzare** dati · **condurre** uno studio\n**2. Nominalizzazioni**: lo stile scientifico preferisce il nome al verbo (_verbo → nome + di_).\n| **-zione** (f.) | osservare → l’osserva**zione** · ridurre → la ridu**zione** |\n| **-mento** (m.) | cambiare → il cambia**mento** · inquinare → l’inquina**mento** |\n| senza suffisso | aumentare → l’**aumento** · analizzare → l’**analisi** (f.) |\n| altre forme | crescere → la cresc**ita** · scoprire → la **scoperta** |\n_La temperatura **aumenta** e danneggia i coralli._ → _**L’aumento della** temperatura danneggia i coralli._\n**3. Formulare ipotesi**\n- **è possibile / probabile che, sembra che** + **congiuntivo**: _È possibile che il caldo **influisca** sul risultato._\n- **potrebbe / dovrebbe** + infinito: _La causa **potrebbe essere** il clima._ · **probabilmente, forse** + indicativo\n- **Se** + congiuntivo imperfetto, condizionale: _**Se** l’ipotesi **fosse** giusta, il valore **scenderebbe**._\n**Attenzione:** _i dati **suggeriscono**_ (indizio) ≠ _i dati **dimostrano**_ (prova).",
+  "ruleHelp": "**1. Wortfeld:** _il campione_ = Stichprobe, _i dati_ = Daten, _il risultato_ = Ergebnis, _il limite_ = Grenze, Schwachpunkt; _condurre uno studio_ = eine Studie durchführen, _verificare_ = überprüfen, _confermare_ ↔ _smentire_ = bestätigen ↔ widerlegen.\n**2. Nominalisierungen:** Wissenschaftliche Texte machen aus dem Verb gern ein Nomen, das Subjekt oder Objekt folgt mit _di_: _la temperatura aumenta → l’aumento della temperatura_. **-zione** ist weiblich, **-mento** männlich. Ohne Suffix: _aumento_, _analisi_ (weiblich, im Plural unverändert). Weitere Formen: _la crescita, la scoperta_.\n**3. Hypothesen:** _è possibile / probabile che_ und _sembra che_ + congiuntivo; _potrebbe, dovrebbe_ + Infinitiv = könnte, müsste; _probabilmente, forse_ + Indikativ; _Se_ + congiuntivo imperfetto, im Hauptsatz condizionale.\n**Achtung:** _suggerire_ = nahelegen (Hinweis), _dimostrare_ = beweisen."
  },
  "questions": [
   {
    "id": "q1",
    "type": "sentence_completion",
-   "prompt": "Rendi le frasi più scientifiche: trasforma il verbo in un nome e aggiungi l’articolo.",
-   "promptHelp": "Formuliere wissenschaftlicher: Ersetze das Verb durch das passende Nomen mit Artikel.",
+   "prompt": "Rendi le frasi più scientifiche: trasforma il verbo in un nome e aggiungi l’articolo. Scrivi solo le parole che mancano al posto dei puntini.",
+   "promptHelp": "Formuliere wissenschaftlicher: Ersetze das Verb durch das passende Nomen mit Artikel. Gib nur die Wörter ein, die anstelle der Auslassungspunkte stehen.",
    "explanation": "raccogliere → la raccolta, confrontare → il confronto, diminuire → la diminuzione, verificare → la verifica, sciogliersi → lo scioglimento, consumare → il consumo, pubblicare → la pubblicazione, utilizzare → l’utilizzo (anche: l’uso, l’impiego).",
-   "explanationHelp": "Das Nomen steht mit Artikel, danach folgt di + Artikel. Merke die Nomen ohne Suffix: il confronto, la verifica, il consumo, l’utilizzo.",
+   "explanationHelp": "Das Nomen steht mit Artikel, danach kann z. B. di mit oder ohne Artikel oder auch tra stehen. Merke die Nomen ohne Suffix: il confronto, la verifica, il consumo, l’utilizzo.",
    "items": [
     {
      "id": "s1",
@@ -65,7 +65,9 @@
      "id": "s2",
      "start": "I ricercatori confrontano le due immagini e scoprono un errore. → … tra le due immagini rivela un errore.",
      "acceptedAnswers": [
-      "il confronto"
+      "il confronto",
+      "La comparazione",
+      "Il raffronto"
      ],
      "modelAnswer": "Il confronto tra le due immagini rivela un errore."
     },
@@ -74,7 +76,8 @@
      "start": "Le api diminuiscono e questo preoccupa i biologi. → … delle api preoccupa i biologi.",
      "acceptedAnswers": [
       "la diminuzione",
-      "il calo"
+      "il calo",
+      "La riduzione"
      ],
      "modelAnswer": "La diminuzione delle api preoccupa i biologi."
     },
@@ -82,7 +85,8 @@
      "id": "s4",
      "start": "Un secondo gruppo verifica i risultati: ci vogliono tre mesi. → … dei risultati richiede tre mesi.",
      "acceptedAnswers": [
-      "la verifica"
+      "la verifica",
+      "Il controllo"
      ],
      "modelAnswer": "La verifica dei risultati richiede tre mesi."
     },
@@ -214,5 +218,5 @@
    "Was ist der Unterschied zwischen „die Daten beweisen“ und „die Daten legen nahe“?"
   ]
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

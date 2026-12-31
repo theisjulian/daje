@@ -41,14 +41,14 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 34,
-  "rule": "Dopo alcune **congiunzioni** usiamo sempre il **congiuntivo**:\n| **benché, sebbene, nonostante** | _Benché **nevichi**, andiamo a scuola a piedi._ |\n| **affinché, perché** (scopo) | _Ti do il mio numero affinché tu mi **possa** chiamare._ |\n| **prima che** | _Torno prima che **faccia** buio._ |\n| **a meno che (non)** | _Vengo, a meno che non **sia** malato._ |\n| **a patto che, purché** | _Ti aiuto, purché tu **faccia** la tua parte._ |\n| **senza che** | _Lo faccio senza che tu me lo **chieda**._ |\n| **nel caso che** | _Porto l’ombrello nel caso che **piova**._ |\n**Attenzione!** Con queste parole usiamo l’**indicativo**:\n- **anche se**: _Anche se **piove**, usciamo._\n- **dopo che**: _Dopo che **ha mangiato**, esce._\n- **perché** (causa): _Resto a casa perché **sono** stanco._\nSe il **soggetto è lo stesso**, usiamo l’**infinito**: _**prima di** uscire, **senza** parlare, **per** capire_.",
-  "ruleHelp": "Nach bestimmten **Konjunktionen** steht immer der **congiuntivo**: _benché / sebbene / nonostante_ (obwohl), _affinché / perché_ (damit), _prima che_ (bevor), _a meno che (non)_ (es sei denn), _a patto che / purché_ (vorausgesetzt, dass), _senza che_ (ohne dass), _nel caso che_ (falls).\n**Aber Indikativ** nach _anche se_ (auch wenn / obwohl), _dopo che_ (nachdem) und _perché_ = weil. Achtung: _perché_ + Indikativ = weil, _perché_ + congiuntivo = damit.\nBei **gleichem Subjekt** steht der Infinitiv: _prima di uscire_ (bevor ich gehe), _senza parlare_ (ohne zu sprechen), _per capire_ (um zu verstehen)."
+  "rule": "Dopo alcune **congiunzioni** nello scritto standard usiamo di norma il **congiuntivo**:\n| **benché, sebbene, nonostante** | _Benché **nevichi**, andiamo a scuola a piedi._ |\n| **affinché, perché** (scopo) | _Ti do il mio numero affinché tu mi **possa** chiamare._ |\n| **prima che** | _Torno prima che **faccia** buio._ |\n| **a meno che (non)** | _Vengo, a meno che non **sia** malato._ |\n| **a patto che, purché** | _Ti aiuto, purché tu **faccia** la tua parte._ |\n| **senza che** | _Lo faccio senza che tu me lo **chieda**._ |\n| **nel caso che** | _Porto l’ombrello nel caso che **piova**._ |\n**Attenzione!** Negli esempi seguenti si parla di fatti reali e si usa l’**indicativo**:\n- **anche se**: _Anche se **piove**, usciamo._\n- **dopo che**: _Dopo che **ha mangiato**, esce._\n- **perché** (causa): _Resto a casa perché **sono** stanco._\nSe il **soggetto è lo stesso**, spesso usiamo l’**infinito**: _**prima di** uscire, **senza** parlare, **per** capire_.",
+  "ruleHelp": "Nach bestimmten **Konjunktionen** steht im Standarditalienischen in der Regel der **congiuntivo**: _benché / sebbene / nonostante_ (obwohl), _affinché / perché_ (damit), _prima che_ (bevor), _a meno che (non)_ (es sei denn), _a patto che / purché_ (vorausgesetzt, dass), _senza che_ (ohne dass), _nel caso che_ (falls).\n**Bei realen Sachverhalten meist Indikativ** nach _anche se_ (auch wenn / obwohl), _dopo che_ (nachdem) und _perché_ = weil. Bei einem Zweck bedeutet _perché_ „damit“ und verlangt den congiuntivo. Ein tatsächlicher Grund („weil“) steht meist im Indikativ.\nBei **gleichem Subjekt** steht häufig der Infinitiv: _prima di uscire_ (bevor ich gehe), _senza parlare_ (ohne zu sprechen), _per capire_ (um zu verstehen)."
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Preparate un dibattito sul Palio di Siena. I fatti vengono dal testo «Il Palio di Siena» (Leseverstehen, 10ª classe). Questo fatto è un argomento a favore o contro la corsa?",
-   "promptHelp": "Ihr bereitet eine Debatte über den Palio di Siena vor. Die Fakten stammen aus dem Text „Il Palio di Siena“ (Leseverstehen, Klasse 10). Spricht diese Tatsache eher für oder gegen das Rennen?",
+   "prompt": "Preparate un dibattito sul Palio di Siena. I fatti vengono dal testo «Il Palio di Siena» (Leseverstehen, 10ª classe). Quali affermazioni potrebbero usare i sostenitori della corsa e quali i suoi oppositori? Considera la tradizione come un argomento a favore.",
+   "promptHelp": "Ihr bereitet eine Debatte über den Palio di Siena vor. Die Fakten stammen aus dem Text „Il Palio di Siena“ (Leseverstehen, Klasse 10). Welche Aussagen könnten Befürworter, welche Gegner des Rennens verwenden? Ordne das Traditionsargument der Pro-Seite zu.",
    "explanation": "Le misure del Comune rispondono alle critiche, ma per gli animalisti restano insufficienti: è proprio questo il punto del dibattito.",
    "explanationHelp": "Die Maßnahmen der Stadt antworten auf die Kritik, für Tierschützer reichen sie aber nicht: Genau darum geht die Debatte.",
    "type": "categorize",
@@ -107,7 +107,7 @@
   },
   {
    "id": "q2",
-   "prompt": "Apri il dibattito «Palio sì o no?» con un breve discorso (60–80 parole). Presenta il tema, la tua posizione e due argomenti dei fatti sopra, poi rivolgi un appello al pubblico. Usa almeno tre volte il congiuntivo (penso che …, è importante che …, bisogna che …, sebbene …).",
+   "prompt": "Apri il dibattito «Palio sì o no?» con un breve discorso (60–80 parole). Presenta il tema, la tua posizione e due argomenti basati sui fatti elencati sopra, poi rivolgi un appello al pubblico. Usa almeno tre volte il congiuntivo (penso che …, è importante che …, bisogna che …, sebbene …).",
    "promptHelp": "Eröffne die Debatte „Palio ja oder nein?“ mit einer kurzen Rede (60–80 Wörter). Stelle das Thema vor, deine Position und zwei Argumente aus den Fakten oben, dann richte einen Appell an das Publikum. Verwende mindestens dreimal den congiuntivo (penso che …, è importante che …, bisogna che …, sebbene …).",
    "explanation": "Controlla: (1) saluto e tema, (2) una posizione chiara, (3) due argomenti con un fatto preciso, (4) un appello finale, (5) almeno tre congiuntivi dopo penso che / credo che / è necessario che / sebbene. Poi leggi il discorso ad alta voce: dura circa mezzo minuto?",
    "explanationHelp": "Prüfe: (1) Begrüßung und Thema, (2) klare Position, (3) zwei Argumente mit einer genauen Tatsache, (4) ein Appell am Schluss, (5) mindestens drei congiuntivi nach penso che / credo che / è necessario che / sebbene. Lies die Rede dann laut vor: Dauert sie etwa eine halbe Minute?",
@@ -116,5 +116,5 @@
    "lines": 7
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

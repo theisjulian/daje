@@ -93,8 +93,8 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 41,
-  "rule": "**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.\n| fonte e data | _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |\n| confronto | _In Calabria la disoccupazione è **circa tre volte più alta che** in Lombardia._ |\n| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |\n| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |\nAttenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale delle persone che cercano lavoro e non lo trovano.",
-  "ruleHelp": "**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa tre volte più alta che in Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).\n_Il tasso di disoccupazione_ = Arbeitslosenquote."
+  "rule": "**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.\n| fonte e data | _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |\n| confronto | _Nel 2022 il tasso di disoccupazione in Calabria era **circa il triplo di quello** della Lombardia._ |\n| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |\n| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |\nAttenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale di disoccupati sul totale delle forze di lavoro (occupati e disoccupati).",
+  "ruleHelp": "**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa il triplo di quello della Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).\n_Il tasso di disoccupazione_ = Arbeitslosenquote, also der Anteil der Arbeitslosen an allen Erwerbspersonen (Erwerbstätigen und Arbeitslosen)."
  },
  "questions": [
   {
@@ -230,8 +230,8 @@
    "prompt": "Tra il 2014 e il 2022 la disoccupazione in Calabria è diminuita.",
    "evidence": "Nel 2022 il tasso di disoccupazione era del 14,6 %, il terzo più alto d’Italia; nel 2014 era arrivato al 23,4 %.",
    "promptHelp": "Richtig oder falsch? Zwischen 2014 und 2022 ist die Arbeitslosigkeit in Kalabrien gesunken.",
-   "explanation": "Vero: dal 23,4 % (2014) al 14,6 % (2022). Ma resta il terzo valore più alto d’Italia.",
-   "explanationHelp": "Richtig: von 23,4 % (2014) auf 14,6 % (2022). Es bleibt aber der dritthöchste Wert in Italien.",
+   "explanation": "Vero: dal 23,4 % (2014) al 14,6 % (2022). Ma nel 2022 era ancora il terzo valore più alto d’Italia.",
+   "explanationHelp": "Richtig: von 23,4 % (2014) auf 14,6 % (2022). 2022 war das aber noch der dritthöchste Wert in Italien.",
    "type": "true_false",
    "answer": true
   },
@@ -264,5 +264,5 @@
   "title": "Nord e Sud: due regioni a confronto (da Wikipedia, adattato)",
   "text": "Tra le regioni del Nord e quelle del Sud d’Italia, il Mezzogiorno, esiste ancora oggi un divario economico. In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.\n\nNel 2017 il PIL pro capite delle regioni del Mezzogiorno era di 18.550 euro, circa il 65 % del PIL pro capite nazionale (28.500 euro). Nel Mezzogiorno vive circa un terzo della forza lavoro italiana, ma oltre il 20 % della popolazione è escluso dal mercato del lavoro. Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.\n\nLa Lombardia, con capoluogo Milano, è la prima regione d’Italia per importanza economica: nel 2014 produceva circa un quinto del prodotto interno lordo (PIL) nazionale. Qui si trovano molte delle maggiori attività industriali, commerciali e finanziarie del Paese. Al 30 settembre 2026 in Lombardia vivevano 10.084.622 persone, cioè circa 423 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 4,9 %.\n\nLa Calabria, con capoluogo Catanzaro, è una delle regioni italiane più povere. La presenza di una delle principali organizzazioni criminali, la lontananza dei mercati e la mancanza di infrastrutture rendono la sua economia fragile. Molte zone vivono soprattutto del turismo estivo; l’agricoltura produce olio, vino e agrumi: circa un quarto degli agrumi italiani viene dalla Calabria. Al 30 settembre 2026 in Calabria vivevano 1.822.452 persone, cioè circa 120 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 14,6 %, il terzo più alto d’Italia; nel 2014 era arrivato al 23,4 %."
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

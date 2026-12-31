@@ -93,8 +93,8 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 41,
-  "rule": "**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.\n| fonte e data | _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |\n| confronto | _In Calabria la disoccupazione è **circa tre volte più alta che** in Lombardia._ |\n| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |\n| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |\nAttenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale delle persone che cercano lavoro e non lo trovano.",
-  "ruleHelp": "**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa tre volte più alta che in Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).\n_Il tasso di disoccupazione_ = Arbeitslosenquote."
+  "rule": "**Confrontare dati:** quando presenti dei numeri, di’ sempre **di che anno** sono e **da dove** vengono.\n| fonte e data | _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria **era del** 14,6 %._ |\n| confronto | _Nel 2022 il tasso di disoccupazione in Calabria era **circa il triplo di quello** della Lombardia._ |\n| sviluppo | _Tra il 2014 e il 2022 la disoccupazione **è scesa** dal 23,4 % al 14,6 %._ |\n| frazioni | _il PIL pro capite del Sud era **circa due terzi** della media italiana_ |\nAttenzione: **il tasso di disoccupazione** (Arbeitslosenquote) è la percentuale di disoccupati sul totale delle forze di lavoro (occupati e disoccupati).",
+  "ruleHelp": "**Daten vergleichen:** Nenne bei Zahlen immer **das Jahr** und **die Quelle**: _Secondo Eurostat, nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %._ Vergleich: _circa il triplo di quello della Lombardia_ (etwa dreimal so hoch wie). Entwicklung: _è scesa dal 23,4 % al 14,6 %_ (ist gesunken von … auf …). Brüche: _circa due terzi_ (etwa zwei Drittel).\n_Il tasso di disoccupazione_ = Arbeitslosenquote, also der Anteil der Arbeitslosen an allen Erwerbspersonen (Erwerbstätigen und Arbeitslosen)."
  },
  "questions": [
   {
@@ -104,7 +104,7 @@
    "explanation": "14,6 : 4,9 ≈ 3 (tre volte); 423 : 120 ≈ 3,5 (più del triplo); 65 % ≈ due terzi; dal 23,4 % al 14,6 % = è scesa.",
    "explanationHelp": "14,6 : 4,9 ≈ 3 (dreimal); 423 : 120 ≈ 3,5 (mehr als das Dreifache); 65 % ≈ zwei Drittel; von 23,4 % auf 14,6 % = gesunken.",
    "type": "gap_choice",
-   "text": "Nel 2022 in Calabria il tasso di disoccupazione era circa [[g1]] più alto che in Lombardia.\nLa densità di popolazione della Lombardia è [[g2]] di quella della Calabria.\nNel 2017 il PIL pro capite del Mezzogiorno era [[g3]] di quello nazionale.\nTra il 2014 e il 2022 la disoccupazione in Calabria [[g4]].\nNel 2014 la Lombardia produceva [[g5]] del PIL italiano.\nNel Mezzogiorno vive [[g6]] della forza lavoro italiana.",
+   "text": "Nel 2022 il tasso di disoccupazione in Calabria era pari a circa [[g1]] quello della Lombardia.\nLa densità di popolazione della Lombardia è [[g2]] di quella della Calabria.\nNel 2017 il PIL pro capite del Mezzogiorno era [[g3]] di quello nazionale.\nTra il 2014 e il 2022 la disoccupazione in Calabria [[g4]].\nNel 2014 la Lombardia produceva [[g5]] del PIL italiano.\nNel Mezzogiorno vive [[g6]] della forza lavoro italiana.",
    "gaps": [
     {
      "id": "g1",
@@ -164,12 +164,12 @@
   },
   {
    "id": "q2",
-   "prompt": "Presenta alla classe Lombardia e Calabria (80–100 parole). Usa almeno quattro dati del testo, ognuno con l’anno, un confronto («circa tre volte più … che …») e una causa del divario nominata nel testo. Alla fine indica la fonte.",
-   "promptHelp": "Stelle der Klasse die Lombardei und Kalabrien auf Italienisch vor (80–100 Wörter). Verwende mindestens vier Angaben aus dem Text, jeweils mit Jahr, einen Vergleich („circa tre volte più … che …“) und eine Ursache des Abstands, die im Text genannt wird. Nenne am Schluss die Quelle.",
+   "prompt": "Presenta alla classe Lombardia e Calabria (80–100 parole). Usa almeno quattro dati del testo, ognuno con l’anno, un confronto («circa il triplo di …») e una causa del divario nominata nel testo. Alla fine indica la fonte.",
+   "promptHelp": "Stelle der Klasse die Lombardei und Kalabrien auf Italienisch vor (80–100 Wörter). Verwende mindestens vier Angaben aus dem Text, jeweils mit Jahr, einen Vergleich („circa il triplo di …“) und eine Ursache des Abstands, die im Text genannt wird. Nenne am Schluss die Quelle.",
    "explanation": "Controlla: (1) almeno quattro dati, ognuno con l’anno; (2) un confronto corretto (tre volte, più del triplo, due terzi …); (3) una causa nominata nel testo, senza aggiungere opinioni come fatti; (4) la fonte alla fine.",
    "explanationHelp": "Prüfe: (1) mindestens vier Angaben, jeweils mit Jahr; (2) ein korrekter Vergleich; (3) eine Ursache, die im Text steht – keine Meinung als Tatsache; (4) die Quelle am Schluss.",
    "type": "open_answer",
-   "modelAnswer": "Vi presento due regioni molto diverse: la Lombardia al Nord e la Calabria al Sud. Nel 2014 la Lombardia produceva circa un quinto del PIL italiano. Nel settembre 2026 ci vivevano più di 10 milioni di persone, in Calabria circa 1,8 milioni. Nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %, circa tre volte più alto che in Lombardia (4,9 %). Però in Calabria la disoccupazione è scesa: nel 2014 era del 23,4 %. Una causa del divario è la mancanza di infrastrutture. Fonte: Wikipedia (dati ISTAT ed Eurostat).",
+   "modelAnswer": "Vi presento due regioni molto diverse: la Lombardia al Nord e la Calabria al Sud. Nel 2014 la Lombardia produceva circa un quinto del PIL italiano. Nel settembre 2026 ci vivevano più di 10 milioni di persone, in Calabria circa 1,8 milioni. Nel 2022 il tasso di disoccupazione in Calabria era del 14,6 %, circa il triplo di quello della Lombardia (4,9 %). Però in Calabria la disoccupazione è scesa: nel 2014 era del 23,4 %. Una causa del divario è la mancanza di infrastrutture. Fonte: Wikipedia (dati ISTAT ed Eurostat).",
    "lines": 9
   }
  ],
@@ -177,5 +177,5 @@
   "title": "Nord e Sud: due regioni a confronto (da Wikipedia, adattato)",
   "text": "Tra le regioni del Nord e quelle del Sud d’Italia, il Mezzogiorno, esiste ancora oggi un divario economico. In termini assoluti la situazione economica del Sud è migliorata negli ultimi sessant’anni; in termini relativi, però, la distanza dal Nord è aumentata molto a partire dagli anni Settanta del Novecento.\n\nNel 2017 il PIL pro capite delle regioni del Mezzogiorno era di 18.550 euro, circa il 65 % del PIL pro capite nazionale (28.500 euro). Nel Mezzogiorno vive circa un terzo della forza lavoro italiana, ma oltre il 20 % della popolazione è escluso dal mercato del lavoro. Tra le cause ci sono la mancanza di investimenti pubblici e di infrastrutture, le attività illegali delle mafie e l’emigrazione di tanti giovani che non trovano lavoro.\n\nLa Lombardia, con capoluogo Milano, è la prima regione d’Italia per importanza economica: nel 2014 produceva circa un quinto del prodotto interno lordo (PIL) nazionale. Qui si trovano molte delle maggiori attività industriali, commerciali e finanziarie del Paese. Al 30 settembre 2026 in Lombardia vivevano 10.084.622 persone, cioè circa 423 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 4,9 %.\n\nLa Calabria, con capoluogo Catanzaro, è una delle regioni italiane più povere. La presenza di una delle principali organizzazioni criminali, la lontananza dei mercati e la mancanza di infrastrutture rendono la sua economia fragile. Molte zone vivono soprattutto del turismo estivo; l’agricoltura produce olio, vino e agrumi: circa un quarto degli agrumi italiani viene dalla Calabria. Al 30 settembre 2026 in Calabria vivevano 1.822.452 persone, cioè circa 120 abitanti per chilometro quadrato. Nel 2022 il tasso di disoccupazione era del 14,6 %, il terzo più alto d’Italia; nel 2014 era arrivato al 23,4 %."
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

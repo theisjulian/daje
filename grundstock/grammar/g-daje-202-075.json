@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il dialogo con il pronome diretto giusto: lo, la, li, le oppure l’. Pensa alla parola che il pronome sostituisce.",
-   "promptHelp": "Ergänze den Dialog mit dem richtigen direkten Pronomen: lo, la, li, le oder l’. Denke an das Wort, das das Pronomen ersetzt.",
+   "prompt": "Completa il dialogo con il pronome diretto giusto: lo, la, li, le oppure l’. Nella seconda lacuna si parla solo del primo incontro. Pensa alla parola che il pronome sostituisce.",
+   "promptHelp": "Ergänze den Dialog mit dem richtigen direkten Pronomen: lo, la, li, le oder l’. In der zweiten Lücke geht es nur um die erste Veranstaltung. Denke an das Wort, das das Pronomen ersetzt.",
    "text": "A: Hai visto il programma del festival?\nB: Sì, [[g1]]ho letto stamattina. Ci sono due incontri interessanti.\nA: Il primo comincia alle cinque. [[g2]] prenoto per tutti e due?\nB: Sì, grazie. E le fotografie per il laboratorio? [[g3]] porti tu?\nA: Sì, [[g4]] porto io. I cartelloni invece [[g5]] ha Sara.\nB: E Sara? [[g6]] chiami tu? Deve arrivare un po’ prima.\nA: Sì, [[g7]] chiamo stasera.\nB: Dopo il festival prendiamo una pizza?\nA: Volentieri! [[g8]] dividiamo in due. Se il locale è pieno, compriamo due panini e [[g9]] mangiamo nel parco.\nB: Perfetto. Ah, se vedi Sara, dille che ho trovato il suo quaderno. Domani [[g10]] porto a scuola.",
    "gaps": [
     {
@@ -115,5 +115,5 @@
    "explanationHelp": "il programma → l’ho letto (lo vor Vokal), il primo incontro → lo, le fotografie → le, i cartelloni / i panini → li, Sara / la pizza → la, il quaderno → lo. Das Pronomen steht vor dem Verb: la dividiamo, li mangiamo."
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

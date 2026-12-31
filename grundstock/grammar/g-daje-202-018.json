@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Biblioteca Salaborsa“, Wikipedia (it.wikipedia.org), Version 151904474 vom 4. August 2026: https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&oldid=151904474, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (Eröffnung 12. Dezember 2001), „Descrizione“, „Statistiche“ (2019) und „Patrimonio“ (255.000 Bände, 55.000 für Kinder und Jugendliche, Freihand); gekürzt, einfachere Sätze im presente und passato prossimo; zusammengeführt mit der Voce „Sala Borsa“ (nächste Quelle). Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz.",
+   "citation": "Text nach: Voce „Biblioteca Salaborsa“, Wikipedia (it.wikipedia.org), Version 151904474 vom 4. August 2026: https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&oldid=151904474, abgerufen am 25.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&action=history). Nach Wikipedia bearbeitet für die Übung (vereinfacht, daje): Einleitung, „Storia“ (Eröffnung 12. Dezember 2001), „Descrizione“, „Statistiche“ (2019) und „Patrimonio“ (255.000 Bände, 55.000 für Kinder und Jugendliche, Freihand); gekürzt, einfachere Sätze im presente und passato prossimo; zusammengeführt mit der Voce „Sala Borsa“ (nächste Quelle). Berichtigt am 31.12.2026 (daje): Bestandszahlen ohne „heute“. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it); der bearbeitete Text steht unter derselben Lizenz.",
    "url": "https://it.wikipedia.org/w/index.php?title=Biblioteca_Salaborsa&oldid=151904474",
    "rights": "cleared",
    "meta": {
@@ -75,7 +75,7 @@
    "type": "gap_fill",
    "prompt": "Completa il testo (da Wikipedia, adattato) con le parole date. Usa ogni parola una volta. Due parole non servono. Attenzione alla forma (maschile o femminile, singolare o plurale) e al posto dell’aggettivo.\nParole utili: lo scaffale = das Regal · il pavimento = der Fußboden · i resti = die Überreste · le fondazioni = die Fundamente · gli audiolibri = die Hörbücher · i fumetti = die Comics · ognuno = jeder · la piazza coperta = der überdachte Platz · gli archeologi = die Archäologen · l’orto botanico = der botanische Garten · la ghisa = das Gusseisen · il vetro = das Glas",
    "promptHelp": "Ergänze den Text (nach Wikipedia, bearbeitet) mit den vorgegebenen Wörtern. Verwende jedes Wort einmal. Zwei Wörter brauchst du nicht. Achte auf die Form (männlich oder weiblich, Einzahl oder Mehrzahl) und auf die Stellung des Adjektivs.\nParole utili: lo scaffale = das Regal · il pavimento = der Fußboden · i resti = die Überreste · le fondazioni = die Fundamente · gli audiolibri = die Hörbücher · i fumetti = die Comics · ognuno = jeder · la piazza coperta = der überdachte Platz · gli archeologi = die Archäologen · l’orto botanico = der botanische Garten · la ghisa = das Gusseisen · il vetro = das Glas",
-   "text": "La Biblioteca Salaborsa è una biblioteca [[g1]] di Bologna. Ha aperto il 12 dicembre 2001 nella Sala Borsa, una parte di Palazzo d’Accursio, in Piazza Nettuno. È una [[g2]] biblioteca [[g3]] e multimediale: qui ci sono libri, audiolibri, giornali, fumetti, riviste, mappe, video e DVD. Oggi ha più di 255.000 libri, e 55.000 sono per bambini e ragazzi. Tutti i libri sono su scaffali [[g4]]: ognuno li può prendere da solo.\nLa biblioteca ha una grande piazza coperta. Qui il pavimento è [[g5]]: sotto si vedono i resti di città [[g6]], la Felsina degli Etruschi e la Bononia dei Romani. In questo posto gli archeologi hanno trovato le fondazioni di un grande edificio [[g7]] romano.\nIl palazzo ha una lunga storia. Nel 1568 Ulisse Aldrovandi ha trasformato il giardino [[g8]] in un orto botanico, con piante di tutti i continenti. Tra il 1883 e il 1886, al posto dell’[[g9]] giardino, hanno costruito la [[g10]] Sala Borsa: una sala di ghisa e vetro, molto innovativa per quel tempo.",
+   "text": "La Biblioteca Salaborsa è una biblioteca [[g1]] di Bologna. Ha aperto il 12 dicembre 2001 nella Sala Borsa, una parte di Palazzo d’Accursio, in Piazza Nettuno. È una [[g2]] biblioteca [[g3]] e multimediale: qui ci sono libri, audiolibri, giornali, fumetti, riviste, mappe, video e DVD. Ha circa 255.000 libri, e 55.000 sono per bambini e ragazzi. Tutti i libri sono su scaffali [[g4]]: ognuno li può prendere da solo.\nLa biblioteca ha una grande piazza coperta. Qui il pavimento è [[g5]]: sotto si vedono i resti di città [[g6]], la Felsina degli Etruschi e la Bononia dei Romani. In questo posto gli archeologi hanno trovato le fondazioni di un grande edificio [[g7]] romano.\nIl palazzo ha una lunga storia. Nel 1568 Ulisse Aldrovandi ha trasformato il giardino [[g8]] in un orto botanico, con piante di tutti i continenti. Tra il 1883 e il 1886, al posto dell’[[g9]] giardino, hanno costruito la [[g10]] Sala Borsa: una sala di ghisa e vetro, molto innovativa per quel tempo.",
    "gaps": [
     {
      "id": "g1",
@@ -125,8 +125,7 @@
     {
      "id": "g8",
      "acceptedAnswers": [
-      "interno",
-      "antico"
+      "interno"
      ]
     },
     {

@@ -119,6 +119,8 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
   const textOf = p => (p.reading ? p.reading.text.split(/\n\n\*\*Parole utili/)[0] : p.questions[0].text.replace(/\[\[(g\d+)\]\](?: \([^)]*\))?/g, (m, g) => p.questions[0].gaps.find(x => x.id === g).acceptedAnswers[0]));
   // Namen und Länder, die nicht wörtlich in der Voce stehen, aber Allgemeinwissen sind (Ortsangabe zu einem Ort der Voce).
   // Build 27 (N27-01/02): „Francia“ (Normandie) ist nicht mehr dabei; „Stati Uniti“ steht in der Voce (Boston), Atlanta hat keine Landesangabe mehr.
+  // Fachprüfung 12/2026: belegte Ergänzungen, in der Quellenangabe genannt („Berichtigt am …“)
+  const ERGAENZT = { 'g-daje-202-084': ['1940'], 'g-daje-202-121': ['1940'], 'g-daje-202-167': ['1973', '50', '500', 'Ronald', 'Wayne'] };
   const ALLGEMEIN = new Set(['Stati', 'Uniti', 'Inghilterra', 'Italia', 'Europa', 'Carnevale', 'Etruschi', 'Romani', 'Bologna', 'Rinascimento', 'Ottocento', 'Cinquecento', 'Settecento', 'Regione', 'Scuola', 'Bottega', 'Apple', 'Volkswagen', 'Danimarca', 'Australia', 'Gran', 'Bretagna',
     'Lecco' /* „Provincia di Lecco|LC“ */, 'Trenta' /* anni '30 */, 'Novanta' /* anni 1990 */, 'Napoli', 'Lecce' /* „arte napoletana e leccese“ */,
     'Verrocchio' /* Voce: „[[Andrea del Verrocchio|Verocchio]]“ – Schreibweise des Linkziels, in der Quellenzeile genannt */]);
@@ -128,16 +130,16 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
     ok(s && /oldid=\d+/.test(s.url) && /CC BY-SA 4\.0/.test(s.citation) && /steht unter derselben Lizenz/.test(s.citation) && /bearbeitet für die Übung/.test(s.citation) && /Versionsgeschichte \(https:/.test(s.citation), id + ': Quelle mit oldid, Lizenz, Bearbeitung');
     ok(!/Build \d+/.test(JSON.stringify(p.sources)) && !/Eigene Übung \(daje\)\.$/.test(p.sources[0].citation), id + ': kein „eigener Text“ mehr, keine interne Build-Notiz (Build 32)');
     ok(!p.reading || (!p.reading.origin && /\(da Wikipedia, adattato\)$/.test(p.reading.title)), id + ': Lesetext ohne origin „own“, Titel nennt Bearbeitung');
-    ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+    ok(['unchecked', 'checked'].includes(p.reviewStatus), id + ': reviewStatus gesetzt');
     ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');
     ok(QUELLEN.includes(id.replace(/^g-daje-/, '')), id + ': in QUELLEN-LIZENZEN.md');
     const t = textOf(p);
     ok(!/'/.test(JSON.stringify([p.reading, p.questions.map(q => [q.text, q.prompt, q.modelAnswer, q.explanation])])), id + ': typografische Apostrophe');
     // Fakten nicht erfunden: jede Zahl und jeder Name im Text steht in der Voce
-    for (const z of t.match(/\d[\d.,]*\d|\d/g) || []) ok(S.includes(z) || S.includes(z.replace(/\./g, '')) || S.includes(z.replace('.', ' ')), id + ': Zahl aus der Quelle: ' + z);
+    for (const z of t.match(/\d[\d.,]*\d|\d/g) || []) ok(S.includes(z) || S.includes(z.replace(/\./g, '')) || S.includes(z.replace('.', ' ')) || (ERGAENZT[id] || []).includes(z), id + ': Zahl aus der Quelle: ' + z);
     for (const m of t.matchAll(/(?<=[^.!?:«\n]\s)([A-ZÀ-Ý][\p{L}’-]+)/gu)) {
       const w = m[1].replace(/^(?:L|D|Dell|All|Nell)’/, '');
-      ok(ALLGEMEIN.has(w) || S.includes(w) || S.includes(w.replace(/’/g, "'")), id + ': Name aus der Quelle: ' + w);
+      ok(ALLGEMEIN.has(w) || (ERGAENZT[id] || []).includes(w) || S.includes(w) || S.includes(w.replace(/’/g, "'")), id + ': Name aus der Quelle: ' + w);
     }
     // jede Lücke: Lösungen zählen, Zusatzwörter nirgends
     for (const q of p.questions.filter(q => q.gaps)) {
@@ -154,7 +156,7 @@ const read = f => fs.readFileSync(path.join(dist, f), 'utf8');
   }
   for (const id of ['g-daje-202-084', 'g-daje-202-121']) {
     const t = textOf(byId(id));
-    ok(t.includes('Nel 1936 la Oglethorpe University di Atlanta ha preparato una «cripta della civiltà»'), id + ': „Oglethorpe University di Atlanta“ ohne Landesangabe');
+    ok(t.includes('Tra il 1936 e il 1940 l’Oglethorpe University di Atlanta ha preparato una «cripta della civiltà»'), id + ': „Oglethorpe University di Atlanta“ ohne Landesangabe');
     ok(t.includes('In Normandia, nel cimitero americano, una capsula resta chiusa fino al 6 giugno 2044') && FX['g-daje-202-084'].text.includes('Cimitero e monumento alla memoria americano in Normandia'), id + ': Normandie wie in der Voce (Cimitero … americano in Normandia)');
     ok(t.includes('A Boston, negli Stati Uniti,') && FX['g-daje-202-084'].text.includes('conosciuta negli Stati Uniti'), id + ': „negli Stati Uniti“ nur noch zu Boston (aus der Voce)');
   }

@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Fai un breve video della tua camera per un amico italiano. Scrivi il testo del video (40–60 parole) con questo, questa, questi e queste.",
-   "promptHelp": "Du drehst für einen italienischen Freund ein kurzes Video von deinem Zimmer. Schreibe den Text für das Video (40–60 Wörter) mit questo, questa, questi und queste.",
+   "prompt": "Fai un breve video della tua camera per un amico italiano. Presenta almeno sei cose. Scrivi il testo del video (40–60 parole) con questo, questa, questi e queste.",
+   "promptHelp": "Du drehst für einen italienischen Freund ein kurzes Video von deinem Zimmer. Stelle mindestens sechs Dinge vor. Schreibe den Text für das Video (40–60 Wörter) mit questo, questa, questi und queste.",
    "explanation": "Controlla: (1) **Contenuto:** almeno sei cose della tua camera. (2) **Questo:** si accorda con il nome (questo letto, questa scrivania, questi libri, queste foto). (3) **Lingua:** è + singolare, sono + plurale.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens sechs Dinge aus deinem Zimmer. (2) **Questo:** passt sich dem Nomen an (questo letto, questa scrivania, questi libri, queste foto). (3) **Sprache:** è + Singular, sono + Plural.",
    "type": "open_answer",
@@ -56,5 +56,5 @@
    "lines": 5
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

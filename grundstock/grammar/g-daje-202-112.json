@@ -139,7 +139,9 @@
     {
      "id": "g1",
      "acceptedAnswers": [
-      "in"
+      "in",
+      "col",
+      "con il"
      ]
     },
     {
@@ -151,7 +153,8 @@
     {
      "id": "g3",
      "acceptedAnswers": [
-      "dal"
+      "dal",
+      "sul"
      ]
     },
     {
@@ -178,5 +181,5 @@
    "promptHelp": "Ergänze die Sätze mit einer einfachen Präposition oder einer Präposition mit Artikel."
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

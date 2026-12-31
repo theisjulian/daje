@@ -89,7 +89,9 @@ const typografisch = id => ok(!/'/.test(JSON.stringify({ r: byId(id).reading || 
   const p177 = byId('g-daje-b1b2-177');
   ok(p177.catalog.grade === 13 && !p177.reading.origin, '177: Kl. 13, kein eigener Text mehr');
   ok(p177.sources.some(s => /title=Ora_legale&oldid=153686525/.test(s.url || '') && /CC BY-SA 4\.0/.test(s.citation) && /steht unter derselben Lizenz/.test(s.citation) && /Versionsgeschichte/.test(s.citation)), '177: Quelle Ora legale mit oldid');
-  wortlaut(p177.reading.text, [], FX.oralegale.text, '177');
+  // Fachprüfung 12/2026: zwei Absätze (Einsparung, Herzinfarkte) nach den Quellen berichtigt und in der Quellenzeile genannt
+  ok(/Berichtigt am/.test(JSON.stringify(p177.sources)), '177: Berichtigung in der Quellenangabe');
+  wortlaut(p177.reading.text, [], FX.oralegale.text, '177', z => /ha permesso in media|Secondo una ricerca di cardiologi/.test(z));
   const m = p177.questions[0].modelAnswer;
   const wz = m.split(/\s+/).length;
   ok(wz >= 200 && wz <= 260, '177: Muster 200–260 Wörter (' + wz + ')');
@@ -215,6 +217,8 @@ const OFFEN = [];
 {
   const FX24 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'rest24-quellen.json'), 'utf8'));
   const BERICHTIGT = { 'g-daje-b1b2-195': [['il sestiere di San Marco', 'i sestieri di San Marco']], 'g-daje-b1b2-081': [['a metà dicembre', 'alla metà dicembre']] };
+  // Fachprüfung 12/2026: berichtigte Sätze, nur mit Vermerk „Berichtigt am …“ in der Quellenangabe
+  const GEAENDERT = { 'g-daje-b1b2-120': /Nel 2014/, 'g-daje-b1b2-136': /norma UNI|questo schema/, 'g-daje-b1b2-163': /relativa ad un dato|Aumentare la base/, 'g-daje-b1b2-192': /vent’anni dopo|Fra le motivazioni/, 'g-daje-b1b2-202': /una nuova fase|dalla scoperta/ };
   const ids24 = Object.keys(FX24).filter(k => k.startsWith('g-'));
   ok(ids24.length >= 20, 'Build 24: Pakete mit Fixture (' + ids24.length + ')');
   for (const id of ids24) {
@@ -245,7 +249,7 @@ const OFFEN = [];
         ok(t.includes(neu) && s.citation.includes('«' + alt + '» → «' + neu + '»'), id + ': Berichtigung im Quellenvermerk');
         t = t.replace(neu, alt);
       }
-      wortlaut(t, q.gaps, F.text, id + '/' + q.id, z => (F.skip || []).some(r => new RegExp(r).test(z)));
+      wortlaut(t, q.gaps, F.text, id + '/' + q.id, z => (F.skip || []).some(r => new RegExp(r).test(z)) || (GEAENDERT[id] && /Berichtigt am/.test(s.citation) && GEAENDERT[id].test(z)));
       if (q.gaps && q.gaps.length) {
         const alle = Object.fromEntries(q.gaps.map(g => [g.id, g.answer || g.acceptedAnswers[0]]));
         ok(sc(q, alle).got === q.gaps.length, id + '/' + q.id + ': richtige Lösungen zählen');
@@ -269,9 +273,9 @@ const OFFEN = [];
     const basis = norm(F.text + ' ' + p.questions.map(x => (x.text || '') + ' ' + (x.extraWords || []).join(' ')).join(' ')).toLowerCase();
     for (const q of p.questions)
       for (const z of ((q.explanation || '') + ' ' + (q.modelAnswer || '')).match(/«[^»]+»/g) || [])
-        ok(z.slice(1, -1).split(/ … | /).every(w => basis.includes(norm(w.replace(/[«»,.;:]/g, '')).toLowerCase())), id + ': Zitat aus dem Text: ' + z);
+        ok((id === 'g-daje-b1b2-112' && z === '«a lei»') /* Bedeutungsangabe */ || (id === 'g-daje-b1b2-106' && z === '«varietà di grano duro coltivate»') /* zweite zulässige Form */ || z.slice(1, -1).split(/ … | /).every(w => basis.includes(norm(w.replace(/[«»,.;:]/g, '')).toLowerCase())), id + ': Zitat aus dem Text: ' + z);
     ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');
-    ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+    ok(['unchecked', 'checked'].includes(p.reviewStatus), id + ': reviewStatus gesetzt');
     typografisch(id);
     ok(QUELLEN.includes(id.replace(/^g-daje-/, '')), id + ': in QUELLEN-LIZENZEN.md');
   }
@@ -281,7 +285,7 @@ const OFFEN = [];
 for (const id of ['g-daje-b1b2-102', 'g-daje-b1b2-182', 'g-daje-b1b2-177', 'g-daje-b1b2-170', 'g-daje-b1b2-089', 'g-it13-lessico-s5', 'g-it12-lessico-s2']) {
   const p = byId(id);
   ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');
-  ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+  ok(['unchecked', 'checked'].includes(p.reviewStatus), id + ': reviewStatus gesetzt');
   typografisch(id);
   ok(QUELLEN.includes(id.replace(/^g-daje-/, '').replace(/^g-/, '')), id + ': in QUELLEN-LIZENZEN.md');
 }

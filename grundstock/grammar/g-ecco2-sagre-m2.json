@@ -48,8 +48,8 @@
    "id": "q1",
    "prompt": "La tua classe organizza una piccola sagra per la scuola partner. Leggi la chat e scegli la forma giusta.",
    "promptHelp": "Deine Klasse organisiert ein kleines Fest für die Partnerschule. Lies den Chat und wähle die richtige Form.",
-   "explanation": "Per un programma e per le previsioni si usa il futuro (ci sarà, porterò, verranno, sarà). «Si comincia», «si pulisce il cortile»: si impersonale, il verbo è al singolare (il cortile = singolare).",
-   "explanationHelp": "Für Programm und Vorhersagen steht das futuro. „Si comincia“: unpersönliches si, Verb im Singular.",
+   "explanation": "Per il programma e le previsioni qui si usa il futuro. «Si comincia» è impersonale. In «si pulisce il cortile» è possibile una lettura passivante del «si»: il verbo concorda con il soggetto. Al plurale: «si puliscono i cortili».",
+   "explanationHelp": "Für Programm und Vorhersagen steht hier das Futur. „Si comincia“ ist unpersönlich. „Si pulisce il cortile“ lässt sich als si passivante lesen. Dann richtet sich das Verb nach dem Subjekt. Im Plural heißt es „si puliscono i cortili“.",
    "type": "gap_choice",
    "text": "Marta: Ragazzi, sabato prossimo [[g1]] la nostra sagra in cortile!\nLuca: Che bello! Domani io [[g2]] le sedie dalla palestra.\nSara: I miei nonni [[g3]] alle sette con la torta.\nMarta: Ok. [[g4]] alle sei con la musica.\nLuca: E se piove?\nMarta: Se piove, la festa [[g5]] in palestra.\nSara: Marta, [[g6]] portare le casse per la musica sabato?\nMarta: Certo! E dopo la festa [[g7]] il cortile, va bene?\nLuca: Secondo me [[g8]] una festa bellissima!",
    "gaps": [
@@ -128,7 +128,7 @@
    ]
   }
  ],
- "reviewStatus": "unchecked",
+ "reviewStatus": "checked",
  "teacherNotes": {
   "warmup": [
    "Gibt es in eurem Ort ein Dorf- oder Stadtfest? Was feiert man, was isst man dort?",

@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Inquinamento luminoso“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. Mai 2026, Version 150554486: https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&oldid=150554486, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und Abschnitt „Descrizione“, gekürzt, Sätze vereinfacht und umgestellt, Verweiswörter (esso, ne, ciò, vi) für die Übung ergänzt; die gesetzliche Definition in «…» wörtlich. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Inquinamento luminoso“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 5. Mai 2026, Version 150554486: https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&oldid=150554486, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung und Abschnitt „Descrizione“, gekürzt, Sätze vereinfacht und umgestellt, Verweiswörter (esso, ne, ciò, vi) für die Übung ergänzt; die gesetzliche Definition in «…» wörtlich. Apostrophe typografisch vereinheitlicht. Berichtigt am 31.12.2026 (daje): Sachangaben. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Inquinamento_luminoso&oldid=150554486",
    "rights": "cleared",
    "meta": {
@@ -69,8 +69,8 @@
   {
    "id": "q1r3",
    "type": "open_answer",
-   "prompt": "Chi «perde l’orientamento»?",
-   "promptHelp": "Wer „verliert die Orientierung“?",
+   "prompt": "Chi perde l’orientamento a causa della luce?",
+   "promptHelp": "Wer verliert wegen des Lichts die Orientierung?",
    "modelAnswer": "Molti animali: uccelli migratori, tartarughe marine, falene notturne.",
    "lines": 3
   },
@@ -101,9 +101,9 @@
   {
    "id": "q1r9",
    "type": "open_answer",
-   "prompt": "«Si spreca energia elettrica»: chi è il soggetto di «spreca»?",
-   "promptHelp": "„Si spreca energia elettrica“: Wer ist hier gemeint?",
-   "modelAnswer": "Nessuno in particolare: «si» impersonale (in generale, chi illumina). Il soggetto grammaticale è «energia elettrica» (si passivante).",
+   "prompt": "«Si spreca energia elettrica»: chi la spreca? Il testo lo dice?",
+   "promptHelp": "„Si spreca energia elettrica“: Wer verschwendet sie? Sagt der Text das?",
+   "modelAnswer": "No, il testo non lo dice: la frase con «si» parla in generale di chi illumina. Il soggetto grammaticale è «energia elettrica» (si passivante).",
    "lines": 3
   },
   {
@@ -117,7 +117,7 @@
  ],
  "reading": {
   "title": "L’inquinamento luminoso (da Wikipedia, adattato)",
-  "text": "L’inquinamento luminoso è l’alterazione della naturale illuminazione notturna causata dalle luci artificiali di città e di campagna. La definizione più usata nelle leggi lo descrive come «ogni irradiazione di luce diretta al di fuori delle aree a cui essa è funzionalmente dedicata, ed in particolare verso la volta celeste».\n\nQuesta alterazione provoca danni di diversa natura: ambientali, scientifici, culturali ed economici. Molti animali, come gli uccelli migratori, le tartarughe marine e le falene notturne, perdono l’orientamento. Anche l’uomo ne subisce le conseguenze: la produzione di melatonina viene bloccata già con pochissima luce, e ciò altera il sonno.\n\nIl danno culturale principale è la sparizione del cielo stellato. Da sempre esso è stato una fonte di ispirazione per la religione, la filosofia e la scienza. Oggi però la luce che si riflette nell’atmosfera produce un bagliore che nasconde le stelle. Fra le scienze più danneggiate c’è l’astronomia: i telescopi devono essere posizionati sempre più spesso lontano dalle città, perché un cielo troppo luminoso ne limita l’efficienza.\n\nC’è infine un danno economico. Si spreca energia elettrica per illuminare zone che non andrebbero illuminate, come il cielo, le facciate degli edifici o i prati a lato delle strade. Ogni 17 ottobre in Italia si celebra la Giornata nazionale contro l’inquinamento luminoso: chi vi partecipa riflette su questi problemi."
+  "text": "L’inquinamento luminoso è l’alterazione della naturale illuminazione notturna causata dalle luci artificiali di città e di campagna. La definizione più usata nelle leggi lo descrive come «ogni irradiazione di luce diretta al di fuori delle aree a cui essa è funzionalmente dedicata, ed in particolare verso la volta celeste».\n\nQuesta alterazione provoca danni di diversa natura: ambientali, scientifici, culturali ed economici. Molti animali, come gli uccelli migratori, le tartarughe marine e le falene notturne, perdono l’orientamento. Anche l’uomo ne subisce le conseguenze: la luce artificiale di sera riduce la produzione di melatonina, e ciò può alterare il sonno.\n\nIl danno culturale principale è la sparizione del cielo stellato. Da sempre esso è stato una fonte di ispirazione per la religione, la filosofia e la scienza. Oggi però la luce che si riflette nell’atmosfera produce un bagliore che nasconde le stelle. Fra le scienze più danneggiate c’è l’astronomia: i telescopi devono essere posizionati sempre più spesso lontano dalle città, perché un cielo troppo luminoso ne limita l’efficienza.\n\nC’è infine un danno economico. Si spreca energia elettrica per illuminare zone che non andrebbero illuminate, come il cielo, le facciate degli edifici o i prati a lato delle strade. Ogni 17 ottobre in Italia si celebra la Giornata nazionale contro l’inquinamento luminoso: chi vi partecipa riflette su questi problemi."
  },
  "reviewStatus": "unchecked"
 }

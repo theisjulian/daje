@@ -165,10 +165,10 @@
   },
   {
    "id": "q6",
-   "prompt": "Chatti con Giulia, una ragazza di Bologna. Scegli la reazione giusta secondo il testo.",
-   "promptHelp": "Du chattest mit Giulia aus Bologna. Wähle die passende Reaktion – nach dem Text.",
+   "prompt": "Chatti con Giulia, una ragazza di Bologna. Scegli la reazione giusta in base a quello che dici subito dopo. Nelle risposte 3 e 5 di’ se anche tu fai la stessa cosa.",
+   "promptHelp": "Du chattest mit Giulia aus Bologna. Wähle die passende Reaktion – anhand deiner anschließenden Aussage. Sag in Antwort 3 und 5, ob du das auch machst.",
    "explanation": "Hai ragione / sono d’accordo = l’altra persona dice una cosa giusta o hai la stessa opinione. Non sono d’accordo = hai un’altra opinione. (Se l’altra persona dice un fatto sbagliato, rispondi: «Ma no, non è vero!») Anch’io / Io no = rispondi a una frase con «io»: anch’io = faccio la stessa cosa, io no = non la faccio.",
-   "explanationHelp": "Hai ragione / sono d’accordo: Die andere Person hat recht oder du bist derselben Meinung. Non sono d’accordo: Du bist anderer Meinung. (Bei einer falschen Tatsache sagt man: „Ma no, non è vero!“) Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).",
+   "explanationHelp": "Hai ragione / sono d’accordo: Die andere Person hat recht oder du bist derselben Meinung. Non sono d’accordo: Du bist anderer Meinung. (Bei einer falschen Aussage sagt man: „Ma no, non è vero!“) Anch’io / Io no: Antwort auf einen Satz mit „io“ (ich auch / ich nicht).",
    "type": "gap_choice",
    "text": "Giulia: «Secondo me a Ferragosto è meglio restare in città.»\nTu: «[[g1]]: in città fa troppo caldo!»\nGiulia: «Con l’Epifania finiscono le feste di Natale.»\nTu: «[[g2]]: “Epifania, tutte le feste porta via”.»\nGiulia: «Io a Ferragosto vado sempre al mare.»\nTu: «[[g3]]! Il mare mi piace tanto.»\nGiulia: «Per me la Befana fa un po’ paura.»\nTu: «[[g4]]: è una vecchietta simpatica!»\nGiulia: «Io a Capodanno guardo sempre i fuochi d’artificio.»\nTu: «[[g5]]: io vado a letto presto.»",
    "gaps": [
@@ -224,7 +224,7 @@
   "title": "Due feste italiane: la Befana e Ferragosto (da Wikipedia, adattato)",
   "text": "**La Befana**\n\nNella notte tra il 5 e il 6 gennaio la Befana visita tutti i bambini d’Italia. È una donna molto vecchia, simile a una strega, e vola su una scopa. Sulla schiena porta un sacco pieno di dolci e regali.\n\nI bambini preparano una calza. Se si sono comportati bene, la Befana la riempie di caramelle, cioccolatini e piccoli giocattoli. Chi si è comportato male, invece, trova nella calza il carbone.\n\nIl 6 gennaio è la festa dell’Epifania, e il nome «Befana» viene proprio dalla parola «Epifania». Con questo giorno finiscono le feste di Natale. Per questo si dice: «Epifania, tutte le feste porta via».\n\n**Ferragosto**\n\nIl 15 agosto è Ferragosto. È il nome popolare di una festa religiosa, l’Assunzione di Maria. Ma Ferragosto è anche il periodo delle vacanze estive intorno a questo giorno.\n\nA Ferragosto molti italiani fanno una gita fuori città, un picnic o un barbecue. Fa molto caldo: tante persone vanno al mare, al lago, al fiume o in piscina. Altre vanno in montagna o in collina, dove fa meno caldo. La sera in molti posti ci sono falò e fuochi d’artificio.\n\nSecondo molti, il nome «Ferragosto» viene dal latino «feriae Augusti», cioè «feste di Augusto», l’imperatore romano.\n\n**Parole utili:** la strega = die Hexe · la scopa = der Besen · la schiena = der Rücken · il sacco = der Sack · i regali = die Geschenke · la calza = der Strumpf · si sono comportati / si è comportato bene = waren brav · riempie = füllt · le caramelle = die Bonbons · i cioccolatini = die Pralinen · i giocattoli = die Spielsachen · il carbone = die Kohle · l’Epifania = Dreikönigstag · popolare = volkstümlich · religiosa = religiös · l’Assunzione di Maria = Mariä Himmelfahrt · estive = Sommer- · intorno a = um … herum · la collina = der Hügel · il falò = das Lagerfeuer · i fuochi d’artificio = das Feuerwerk · l’imperatore = der Kaiser"
  },
- "reviewStatus": "unchecked",
+ "reviewStatus": "checked",
  "teacherNotes": {
   "warmup": [
    "Welche Feste feiert ihr im Winter und im Sommer? Was bekommt man, was isst man, wohin fährt man?",

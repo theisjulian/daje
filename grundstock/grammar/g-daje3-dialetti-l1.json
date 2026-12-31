@@ -241,7 +241,7 @@
    "evidence": "Nel Novecento la televisione e le migrazioni dal Sud al Nord hanno aiutato l’italiano a diffondersi.",
    "promptHelp": "Was half dem Italienischen im 20. Jahrhundert, sich zu verbreiten?",
    "explanation": "Chi andava dal Sud al Nord aveva bisogno di una lingua comune; la televisione la faceva sentire a molte persone.",
-   "explanationHelp": "Wer vom Süden in den Norden zog, brauchte eine gemeinsame Sprache; durch das Fernsehen hörten sie viele Menschen.",
+   "explanationHelp": "Wer vom Süden in den Norden zog, brauchte eine gemeinsame Sprache; über das Fernsehen hörten viele Menschen diese Sprache.",
    "type": "single_choice",
    "options": [
     {
@@ -264,7 +264,7 @@
   "title": "Quattro dialetti d’Italia (da Wikipedia, adattato)",
   "text": "In Italia, oltre all’italiano, si parlano molte lingue e molti dialetti. Eccone quattro.\n\n**Il piemontese** si parla in Piemonte e in alcune zone vicine. Quasi tutte le vocali finali non accentate cadono, ma la «a» resta. «Latte», per esempio, diventa «làit» e «aprile» diventa «avril».\n\n**Il fiorentino** è il dialetto di Firenze. È molto importante per la storia della lingua: l’italiano di oggi nasce dal fiorentino scritto del Trecento. Ma chi parla fiorentino non parla proprio come un libro: «il gatto», per esempio, diventa «i’ ggatto».\n\n**Il napoletano** è nato nell’Italia meridionale ed è documentato fin dal Medioevo. Per un periodo, nel Quattrocento, è stato anche la lingua degli uffici del re. In napoletano ci sono una ricca letteratura, opere di teatro e canzoni famose in diverse parti del mondo.\n\n**Il siciliano** si parla in Sicilia e nella punta più meridionale della Calabria. Già nel Duecento i poeti lo usavano per le loro opere. Nel siciliano ci sono parole di origine greca e araba, per esempio «zàgara», il fiore dell’arancio, che viene dall’arabo.\n\n**Lingua o dialetto?** Molti pensano che i dialetti siano «italiano sbagliato». Non è così: il piemontese, il napoletano e il siciliano derivano dal latino, come l’italiano. Per questo alcuni studiosi li chiamano «lingue sorelle» dell’italiano. Per distinguere una lingua da un dialetto, però, non esiste un criterio scientifico accettato da tutti.\n\n**E l’italiano?** Per molto tempo è stato soprattutto la lingua di chi scriveva. Nel 1861 lo parlava solo una piccola parte della popolazione: il 2,5 per cento secondo Tullio De Mauro, il 10 per cento secondo Arrigo Castellani. Nel Novecento la televisione e le migrazioni dal Sud al Nord hanno aiutato l’italiano a diffondersi.\n\n**Parole utili:** la vocale = der Vokal · accentato = betont · cadere = (hier) wegfallen · il Trecento = das 14. Jahrhundert · documentato = belegt · gli uffici del re = die königliche Verwaltung · la punta = die Spitze · il Duecento = das 13. Jahrhundert · l’arancio = der Orangenbaum · derivare da = abstammen von · lo studioso = der Wissenschaftler · distinguere = unterscheiden · il criterio = das Kriterium · diffondersi = sich verbreiten"
  },
- "reviewStatus": "unchecked",
+ "reviewStatus": "checked",
  "teacherNotes": {
   "warmup": [
    "Welche Dialektwörter benutzt du zu Hause, welche nie in der Schule? Warum?",

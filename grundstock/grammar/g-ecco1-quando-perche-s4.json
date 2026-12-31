@@ -49,12 +49,12 @@
    "id": "q1",
    "prompt": "Scrivi un breve testo sul tuo tempo libero (40–60 parole). Che cosa fai quando …? E perché? Usa almeno tre volte quando e tre volte perché.",
    "promptHelp": "Schreibe einen kurzen Text über deine Freizeit (40–60 Wörter). Was machst du, wenn …? Und warum? Verwende mindestens dreimal quando und dreimal perché.",
-   "explanation": "Controlla: (1) **Contenuto:** almeno tre attività con il momento (quando …) e il motivo (perché …). (2) **Frasi:** dopo quando e perché c’è un verbo coniugato (quando piove, perché mi piace). (3) **Lingua:** virgola dopo la frase con quando all’inizio.",
-   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens drei Aktivitäten mit Zeitpunkt (quando …) und Grund (perché …). (2) **Sätze:** Nach quando und perché steht ein konjugiertes Verb (quando piove, perché mi piace). (3) **Sprache:** Komma nach dem quando-Satz am Satzanfang.",
+   "explanation": "Controlla: (1) **Contenuto:** almeno tre frasi con quando e tre con perché sul tuo tempo libero. (2) **Frasi:** dopo quando e perché c’è un verbo coniugato (quando piove, perché mi piace). (3) **Lingua:** virgola dopo la frase con quando all’inizio.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens drei Sätze mit quando und drei mit perché über deine Freizeit. (2) **Sätze:** Nach quando und perché steht ein konjugiertes Verb (quando piove, perché mi piace). (3) **Sprache:** Komma nach dem quando-Satz am Satzanfang.",
    "type": "open_answer",
    "modelAnswer": "Quando ho tempo libero, gioco a calcio con i miei amici, perché mi piace stare all’aria aperta. Quando piove, resto a casa e leggo un libro. Il sabato vado in centro, perché lì c’è un bel cinema. Quando sono stanca, ascolto musica. Non suono uno strumento, perché non ho tempo.",
    "lines": 5
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

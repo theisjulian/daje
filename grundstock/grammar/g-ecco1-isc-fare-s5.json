@@ -47,8 +47,8 @@
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi un’e-mail a Giulia sulla tua scuola (40–60 parole). Usa fare e almeno tre verbi in -isc- (capire, finire, preferire, pulire …).",
-   "promptHelp": "Schreib Giulia eine E-Mail über deine Schule (40–60 Wörter). Verwende fare und mindestens drei Verben mit -isc- (capire, finire, preferire, pulire …).",
+   "prompt": "Scrivi un’e-mail a Giulia sulla tua scuola (40–60 parole). Parla dell’orario, delle materie, della pausa e del pomeriggio. Fai una domanda a Giulia. Usa fare e almeno tre verbi in -isc- (capire, finire, preferire, pulire …).",
+   "promptHelp": "Schreib Giulia eine E-Mail über deine Schule (40–60 Wörter). Schreibe über Stundenplan, Fächer, Pause und Nachmittag. Stelle Giulia eine Frage. Verwende fare und mindestens drei Verben mit -isc- (capire, finire, preferire, pulire …).",
    "explanation": "Controlla: (1) **Contenuto:** orario, materie, pausa, pomeriggio e una domanda a Giulia. (2) **Verbi in -isc-:** io capisco, tu preferisci, loro finiscono, ma noi puliamo (senza -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** Stundenplan, Fächer, Pause, Nachmittag und eine Frage an Giulia. (2) **Verben mit -isc-:** io capisco, tu preferisci, loro finiscono, aber noi puliamo (ohne -isc-). (3) **Fare:** faccio, fai, fa, facciamo, fate, fanno.",
    "type": "open_answer",
@@ -56,5 +56,5 @@
    "lines": 6
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

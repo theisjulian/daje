@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Completa il testo con i pronomi adatti. Le indicazioni tra parentesi dicono la funzione e il referente.",
-   "text": "Quando ho letto l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio curriculum era breve: frequentavo ancora la scuola e non avevo un vero impiego precedente. Avevo però collaborato all’organizzazione di una festa e possedevo alcune competenze utili. Nella candidatura ho spiegato che sapevo montare piccoli video e lavorare in gruppo.\nLa responsabile [[g1]] (oggetto diretto: il narratore) ha invitato a un colloquio. Non [[g2]] (oggetto indiretto: il narratore) ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito a un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima cercherei di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\nIl contratto indicava l’orario, il compenso e le mansioni. [[g4]] (oggetto diretto: il contratto) ho letto con calma. Volevo imparare, ma preferivo conoscere bene le responsabilità prima di accettare.\nDurante la prima settimana un tutor [[g3]] (oggetto diretto: il narratore) ha seguito nelle prove. Ogni sera [[g5]] (oggetto indiretto: il tutor) facevo domande su quello che non capivo. Alla fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e a rispettare le scadenze. È stata un’esperienza importante: [[g6]] (di questa esperienza) parlo volentieri quando qualcuno mi domanda che cosa so fare.",
+   "prompt": "Completa il testo con i pronomi adatti. Nella lacuna davanti a «ho letto» usa la forma con apostrofo. Le indicazioni tra parentesi dicono la funzione e il referente.",
+   "text": "Quando ho letto l’offerta del laboratorio teatrale, cercavo un lavoro estivo. Il mio curriculum era breve: frequentavo ancora la scuola e non avevo un vero impiego precedente. Avevo però collaborato all’organizzazione di una festa e possedevo alcune competenze utili. Nella candidatura ho spiegato che sapevo montare piccoli video e lavorare in gruppo.\nLa responsabile [[g1]] (oggetto diretto: il narratore) ha invitato a un colloquio. Non [[g2]] (oggetto indiretto: il narratore) ha chiesto soltanto quali programmi conoscessi. Voleva sapere come avrei reagito a un errore durante uno spettacolo. «Chiederei aiuto», ho risposto. «E prima cercherei di capire se il problema riguarda il suono o l’immagine». Lei ha sorriso: non cercava qualcuno che sapesse fare tutto.\nIl contratto indicava l’orario, il compenso e le mansioni. [[g4]] ho letto con calma (oggetto diretto: il contratto). Volevo imparare, ma preferivo conoscere bene le responsabilità prima di accettare.\nDurante la prima settimana un tutor [[g3]] (oggetto diretto: il narratore) ha seguito nelle prove. Ogni sera [[g5]] (oggetto indiretto: il tutor) facevo domande su quello che non capivo. Alla fine dell’estate non ero diventato un tecnico esperto; avevo però imparato a fare domande precise e a rispettare le scadenze. È stata un’esperienza importante: [[g6]] (di questa esperienza) parlo volentieri quando qualcuno mi domanda che cosa so fare.",
    "gaps": [
     {
      "id": "g1",
@@ -70,8 +70,7 @@
     {
      "id": "g4",
      "acceptedAnswers": [
-      "L’",
-      "Lo"
+      "L’"
      ]
     },
     {
@@ -87,7 +86,7 @@
      ]
     }
    ],
-   "promptHelp": "Ergänze den Text mit den passenden Pronomen. Die Angaben in Klammern nennen die Funktion und das Bezugswort."
+   "promptHelp": "Ergänze den Text mit den passenden Pronomen. Verwende vor „ho letto“ die Form mit Apostroph. Die Angaben in Klammern nennen die Funktion und das Bezugswort."
   },
   {
    "id": "q2",
@@ -136,5 +135,5 @@
    "promptHelp": "Schreibe die Sätze neu und ersetze den angegebenen Teil durch ein Pronomen."
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

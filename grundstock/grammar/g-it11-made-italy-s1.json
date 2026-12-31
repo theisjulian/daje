@@ -41,7 +41,7 @@
   "origin": "own",
   "order": 21,
   "rule": "**L’e-mail formale (candidatura):**\n- **Oggetto** chiaro: _Candidatura per uno stage estivo_\n- **Saluto:** _Gentile signora Rossi, / Gentile dott. Bianchi, / Spettabile Agenzia …_ (mai «Ciao»)\n- **Presentazione e motivo:** _Mi chiamo …, frequento la … classe del liceo … Le scrivo per …_\n- **Motivazione ed esperienze:** _Sono interessato/-a a … perché … Ho già …_\n- **Disponibilità:** _Sarei disponibile dal … al …_\n- **Chiusura:** _La ringrazio per l’attenzione e resto a disposizione per un colloquio. Cordiali saluti_\nSi usa il **Lei** (_Le scrivo, La ringrazio_) e il **condizionale** di cortesia (_vorrei, sarei disponibile_).",
-  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, großgeschrieben in Briefen) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
+  "ruleHelp": "**Formelle E-Mail (Bewerbung):** klarer **Betreff**; Anrede _Gentile signora …, Gentile dott. …_ (nie „Ciao“); Vorstellung und Anlass (_Le scrivo per …_); Motivation und Erfahrungen; Verfügbarkeit (_Sarei disponibile dal … al …_); Schluss (_La ringrazio per l’attenzione … Cordiali saluti_).\nHöflichkeitsform **Lei** (_Le, La_, in Briefen ist die Großschreibung möglich) und **condizionale** der Höflichkeit (_vorrei, sarei_)."
  },
  "questions": [
   {
@@ -51,9 +51,9 @@
    "explanation": "Controlla con la lista: (1) oggetto, (2) saluto formale, (3) presentazione (età, scuola, lingue), (4) motivo e interesse, (5) esperienze e competenze adatte all’annuncio, (6) disponibilità con date, (7) ringraziamento e congedo formale; sempre Lei, condizionale di cortesia; niente dati personali veri.",
    "explanationHelp": "Prüfe mit der Liste: (1) Betreff, (2) förmliche Anrede, (3) Vorstellung (Alter, Schule, Sprachen), (4) Anlass und Interesse, (5) passende Erfahrungen und Fähigkeiten, (6) Verfügbarkeit mit Daten, (7) Dank und förmlicher Gruß; durchgehend Lei, höflicher condizionale; keine echten persönlichen Daten.",
    "type": "open_answer",
-   "modelAnswer": "Oggetto: Candidatura per lo stage estivo all’ufficio turistico\nGentile Responsabile,\nmi chiamo Jonas Weber, ho 17 anni e frequento l’undicesima classe di un liceo linguistico in Baviera, dove studio italiano da quattro anni. Le scrivo perché ho letto il Vostro annuncio per uno stage estivo all’ufficio turistico e vorrei candidarmi.\nIl turismo mi interessa molto: l’anno scorso ho partecipato a uno scambio con una scuola di Padova e ho accompagnato gli studenti italiani nella mia città. Parlo tedesco, inglese e italiano, lavoro volentieri in gruppo e mi piace aiutare le persone a orientarsi.\nSarei disponibile dal 28 luglio al 9 agosto. Le allego il mio curriculum.\nLa ringrazio per l’attenzione e resto a disposizione per un colloquio, anche online.\nCordiali saluti\nJonas Weber",
+   "modelAnswer": "Oggetto: Candidatura per lo stage estivo all’ufficio turistico\nGentile Responsabile,\nmi chiamo Jonas Weber, ho 17 anni e frequento l’undicesima classe di un liceo linguistico in Baviera, dove studio italiano da quattro anni. Le scrivo perché ho letto il Suo annuncio per uno stage estivo all’ufficio turistico e vorrei candidarmi.\nIl turismo mi interessa molto: l’anno scorso ho partecipato a uno scambio con una scuola di Padova e ho accompagnato gli studenti italiani nella mia città. Parlo tedesco, inglese e italiano, lavoro volentieri in gruppo e mi piace aiutare le persone a orientarsi.\nSarei disponibile dal 28 luglio al 10 agosto. Le allego il mio curriculum.\nLa ringrazio per l’attenzione e resto a disposizione per un colloquio, anche online.\nCordiali saluti\nJonas Weber",
    "lines": 12
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

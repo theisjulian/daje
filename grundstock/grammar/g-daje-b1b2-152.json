@@ -54,7 +54,7 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 9604,
-  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · capire: **capisca** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
+  "rule": "**Congiuntivo presente** – dopo _penso che, spero che, voglio che, è meglio che_:\n| -are → **-i** | parli, parli, parli, parliamo, parliate, parlino |\n| -ere, -ire → **-a** | prenda, prenda, prenda, prendiamo, prendiate, prendano · con -isc-: capire → **capisca** |\n| irregolari | essere: **sia** · avere: **abbia** · andare: **vada** · fare: **faccia** · dire: **dica** · venire: **venga** · potere: **possa** · volere: **voglia** |\n**Congiuntivo imperfetto** – dopo _pensavo che, speravo che, vorrei che_ e dopo **se** (ipotesi possibile o irreale nel presente):\n| parlare | parla**ssi**, parla**ssi**, parla**sse**, parla**ssimo**, parla**ste**, parla**ssero** |\n| irregolari | essere: **fossi** · fare: **facessi** · dire: **dicessi** |\n**Condizionale presente** – desiderio, consiglio, conseguenza: tema del futuro + **-ei, -esti, -ebbe, -emmo, -este, -ebbero**: _parl**e**rei, **sar**ei, **avr**ei, **potr**ei, **vorr**ei, **verr**ei_.\n_**Se avessi** tempo, **verrei**._ Mai il condizionale subito dopo il **se** dell’ipotesi!\n**Analizzare una forma:** infinito, modo, tempo, persona. _parli_ può essere indicativo (tu) o congiuntivo (io, tu, lui/lei): decide la frase.",
   "ruleHelp": "**Congiuntivo presente** nach Meinung, Wunsch, Wille, Notwendigkeit (_penso che, spero che, voglio che_): die Vokale „tauschen“: -are → **-i**, -ere/-ire → **-a**. Die drei Singularformen sind gleich, deshalb nennt man oft das Subjekt.\n**Congiuntivo imperfetto:** Einleitung in der Vergangenheit (_pensavo che_) oder im condizionale (_vorrei che_) und nach **se** im irrealen Satz.\n**Condizionale:** Futurstamm + **-ei, -esti, -ebbe …** = „würde / könnte / hätte“. Verwechsle nicht _parleremo_ (Futur) und _parleremmo_ (condizionale).\n_Se avessi tempo, verrei_ = Wenn ich Zeit hätte, würde ich kommen. **Nach se steht hier kein condizionale**, auch wenn man auf Deutsch „wenn ich … würde“ sagt.\n**Formen bestimmen:** Infinitiv, Modus, Zeit, Person. _parli_ kann Indikativ (tu) oder congiuntivo (io, tu, lui/lei) sein; der Satz entscheidet."
  },
  "questions": [
@@ -93,7 +93,9 @@
      "id": "g4",
      "acceptedAnswers": [
       "congiuntivo imperfetto",
-      "imperfetto congiuntivo"
+      "imperfetto congiuntivo",
+      "congiuntivo, imperfetto",
+      "imperfetto (congiuntivo)"
      ]
     },
     {
@@ -124,7 +126,9 @@
      "id": "g8",
      "acceptedAnswers": [
       "congiuntivo presente",
-      "presente congiuntivo"
+      "presente congiuntivo",
+      "congiuntivo, presente",
+      "presente (congiuntivo)"
      ]
     },
     {
@@ -156,18 +160,20 @@
      "id": "g12",
      "acceptedAnswers": [
       "congiuntivo presente",
-      "presente congiuntivo"
+      "presente congiuntivo",
+      "congiuntivo, presente",
+      "presente (congiuntivo)"
      ]
     }
    ],
    "promptHelp": "Bestimme die Elemente in ihrem Zusammenhang: Wortart oder Modus und Zeitform (beim Indikativ genügt die Zeitform).",
    "explanation": "Dopo «che» relativo con un’idea di scopo (una legge che prevedesse) e dopo «affinché» si usa il congiuntivo: prevedesse (imperfetto, perché la frase principale è al passato), si superino e possa (presente). «alle» e «sui» sono preposizioni articolate (a + le, su + i). Per l’indicativo basta il tempo (presente, passato prossimo); per il congiuntivo scrivi anche il modo.",
-   "explanationHelp": "Nach einem Relativsatz mit Zweck („una legge che prevedesse“) und nach „affinché“ steht der congiuntivo: prevedesse (imperfetto, weil der Hauptsatz in der Vergangenheit steht), si superino und possa (presente). „alle“ und „sui“ sind Präpositionen mit Artikel (a + le, su + i). Beim Indikativ genügt die Zeit (presente, passato prossimo); beim congiuntivo nenne auch den Modus."
+   "explanationHelp": "In einem Relativsatz mit Zweckangabe („una legge che prevedesse“) und nach „affinché“ steht der congiuntivo: prevedesse (imperfetto, weil der Hauptsatz in der Vergangenheit steht), si superino und possa (presente). „alle“ und „sui“ sind Präpositionen mit Artikel (a + le, su + i). Beim Indikativ genügt die Zeit (presente, passato prossimo); beim congiuntivo nenne auch den Modus."
   }
  ],
  "reading": {
   "title": "Libera contro le mafie (da Wikipedia, adattato)",
   "text": "L’associazione Libera si è costituita il 25 marzo 1995 con l’intento di sollecitare la società civile nella lotta alle mafie. La prima iniziativa è stata la raccolta di un milione di firme per una proposta di legge che prevedesse il riutilizzo sociale dei beni confiscati alle mafie. La proposta è poi diventata la legge 7 marzo 1996, n. 109.\n\nTanti giovani scelgono di fare un’esperienza di volontariato e di formazione sui terreni confiscati alle mafie. L’obiettivo dei campi è diffondere una cultura fondata sulla legalità e sulla giustizia sociale, che possa contrapporsi alla cultura della violenza, del privilegio e del ricatto.\n\nLibera Memoria mantiene vivo il ricordo delle vittime innocenti delle mafie e sostiene i loro familiari. L’associazione si impegna affinché si superino le disparità di trattamento tra i familiari delle vittime che risiedono in regioni diverse."
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

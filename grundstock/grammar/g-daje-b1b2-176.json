@@ -61,17 +61,17 @@
   {
    "id": "q1",
    "type": "open_answer",
-   "prompt": "Analizza il condizionale e indica il suo valore nel contesto: opinione riportata (non verificata), possibilità o proposta/consiglio.\n1. «renderebbero» (A)\n2. «potrebbero essere utili» (A)\n3. «insegnerebbero» (B)\n4. «sarebbero necessari» (B)",
-   "promptHelp": "Bestimme den condizionale und seine Funktion im Zusammenhang: wiedergegebene (nicht geprüfte) Meinung, Möglichkeit oder Vorschlag/Rat.",
-   "modelAnswer": "1. rendere, condizionale presente: opinione riportata – è ciò che dicono gli educatori («Secondo loro»), il testo non lo garantisce.\n2. potere, condizionale presente: possibilità – una conclusione prudente tratta dai dati.\n3. insegnare, condizionale presente: opinione riportata dei sostenitori, che il testo subito dopo mette in dubbio («nessuna ricerca ha mai verificato»).\n4. essere, condizionale presente: proposta/consiglio dei ricercatori (servono altri studi).",
+   "prompt": "Analizza il condizionale e indica il suo valore nel contesto: opinione riportata, possibilità o proposta/consiglio. Puoi motivare più di una lettura.\n1. «renderebbero» (A)\n2. «potrebbero essere utili» (A)\n3. «insegnerebbero» (B)\n4. «sarebbero necessari» (B)",
+   "promptHelp": "Bestimme den condizionale und seine Funktion im Zusammenhang: wiedergegebene Meinung, Möglichkeit oder Vorschlag/Rat. Mehrere begründete Deutungen sind möglich.",
+   "modelAnswer": "1. rendere, condizionale presente: opinione riportata – è ciò che dicono gli educatori («Secondo loro»), il testo non lo garantisce.\n2. potere, condizionale presente: possibilità – una conclusione prudente tratta dai dati.\n3. insegnare, condizionale presente: opinione riportata dei sostenitori, che il testo subito dopo mette in dubbio («nessuna ricerca ha mai verificato»).\n4. essere, condizionale presente: opinione riportata («secondo alcuni ricercatori»), interpretabile anche come proposta di fare altri studi.",
    "lines": 8,
    "explanation": "Nei testi informativi il condizionale segnala spesso un’informazione riportata, di cui chi scrive non si fa garante (condizionale di dissociazione).",
-   "explanationHelp": "In Sachtexten zeigt der condizionale oft eine wiedergegebene Information an, für die die schreibende Person nicht bürgt (wie der deutsche Konjunktiv der indirekten Rede: „sollen“)."
+   "explanationHelp": "In Sachtexten zeigt der condizionale oft eine wiedergegebene Information an, für die die schreibende Person nicht bürgt (etwa „es seien weitere Studien nötig“)."
   }
  ],
  "reading": {
   "title": "I compiti a casa: due posizioni (da Wikipedia, adattato)",
   "text": "A — Le ragioni dei sostenitori. Alcuni educatori affermano che i compiti a casa migliorano l’apprendimento, sviluppano le abilità apprese in classe e permettono agli insegnanti di verificare se gli studenti hanno capito le lezioni. Secondo loro, i compiti renderebbero anche più probabile che gli studenti sviluppino buone abitudini di studio, utili per tutta la carriera scolastica. Secondo Bempechat (2004), i compiti sviluppano la motivazione. Inoltre i compiti offrono ai genitori l’occasione di partecipare all’istruzione dei figli.\nPer gli adolescenti i dati danno ai sostenitori almeno in parte ragione: chi dedica più tempo ai compiti ha in genere voti un po’ più alti. Per questo i compiti potrebbero essere utili soprattutto agli studenti con risultati scarsi, che ne traggono i maggiori vantaggi. Proprio a loro, però, gli insegnanti assegnano spesso meno compiti.\n\nB — Le ragioni dei critici. I critici ricordano che i compiti creano stress agli studenti e ai loro genitori e riducono il tempo per stare all’aperto, giocare, fare sport, lavorare e dormire. In uno studio del 2007 sugli studenti americani, l’89% si sentiva stressato dai compiti. Troppi compiti, inoltre, peggiorano i risultati: alle superiori chi ne svolge più di due ore al giorno ottiene risultati peggiori. Alle elementari i compiti non sembrano migliorare il rendimento.\nI sostenitori dicono che per i bambini piccoli i compiti insegnerebbero buone abitudini di studio, ma nessuna ricerca ha mai verificato questa affermazione. Secondo Kohn (2006), i compiti possono creare conflitti in famiglia e ridurre la qualità della vita degli studenti. Poiché studenti e genitori giudicano questo aspetto in modo diverso, secondo alcuni ricercatori sarebbero necessari altri studi."
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

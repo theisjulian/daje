@@ -47,7 +47,7 @@
   {
    "id": "q1",
    "type": "gap_fill",
-   "prompt": "Indica la categoria grammaticale di ogni parola. Usa questi termini: articolo determinativo, sostantivo, aggettivo, aggettivo possessivo, aggettivo indefinito, verbo, preposizione.",
+   "prompt": "Indica la categoria grammaticale di ogni parola. Usa questi termini: articolo determinativo, sostantivo, aggettivo qualificativo, aggettivo possessivo, aggettivo indefinito, verbo, preposizione.",
    "text": "la sala: la → [[g1]]\nla sala: sala → [[g2]]\nera luminosa: luminosa → [[g3]]\nera luminosa: era → [[g4]]\nil nostro ospite: nostro → [[g5]]\nper il pomeriggio: per → [[g6]]\ni tavoli: i → [[g7]]\ni tavoli: tavoli → [[g8]]\nerano ordinati: ordinati → [[g9]]\nerano ordinati: erano → [[g10]]\ncon chi: con → [[g11]]\nmolti spunti: molti → [[g12]]",
    "gaps": [
     {
@@ -135,12 +135,12 @@
      ]
     }
    ],
-   "promptHelp": "Bestimme die Wortart. Verwende diese Begriffe: articolo determinativo, sostantivo, aggettivo, aggettivo possessivo, aggettivo indefinito, verbo, preposizione."
+   "promptHelp": "Bestimme die Wortart. Verwende diese Begriffe: articolo determinativo, sostantivo, aggettivo qualificativo, aggettivo possessivo, aggettivo indefinito, verbo, preposizione."
   }
  ],
  "reading": {
   "text": "Ciao gruppo,\n\ngrazie per il pomeriggio di ieri! La sala era luminosa, i tavoli erano ordinati e le fotografie erano davvero interessanti. Il programma era semplice, ma ogni attività aveva uno scopo chiaro. Le spiegazioni erano brevi e comprensibili. La musica era piacevole e il volume non era troppo alto. I volontari erano disponibili; anche le persone nuove si sentivano a proprio agio. La pausa era un momento tranquillo: le bevande erano fresche e la torta era buonissima. I bambini erano curiosi e facevano domande divertenti. Il nostro ospite era un po’ stanco, però era felice di raccontare il suo lavoro. Io ero preoccupata prima dell’incontro, perché non conoscevo quasi nessuno. Alla fine ero contenta e avevo molti spunti per il progetto. Siete stati gentili anche con chi è arrivato tardi. Ho apprezzato soprattutto il tempo dedicato alle domande. Non sempre un evento piccolo riesce a creare un’atmosfera così accogliente.\n\nGrazie ancora e alla prossima,\nLuce",
   "origin": "own"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

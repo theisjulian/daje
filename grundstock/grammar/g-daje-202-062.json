@@ -75,7 +75,10 @@
     "Quello di scrittura",
     "Il laboratorio di scrittura continua online",
     "Continua online il laboratorio di scrittura",
-    "Il laboratorio di scrittura del giovedì continua online"
+    "Il laboratorio di scrittura del giovedì continua online",
+    "Il corso di scrittura",
+    "Il corso di scrittura del giovedì",
+    "Quello del giovedì"
    ],
    "modelAnswer": "Il laboratorio di scrittura del giovedì.",
    "promptHelp": "Welcher Abendkurs läuft online weiter?"
@@ -100,7 +103,10 @@
     "Nella cassetta vicino al cancello",
     "Si restituiscono nella cassetta",
     "Si restituiscono nella cassetta accanto al cancello",
-    "I libri si restituiscono nella cassetta accanto al cancello"
+    "I libri si restituiscono nella cassetta accanto al cancello",
+    "Nella cassetta di fianco al cancello",
+    "Nella cassetta a fianco del cancello",
+    "Nella cassetta presso il cancello"
    ],
    "modelAnswer": "Nella cassetta accanto al cancello.",
    "promptHelp": "Wo gibt man die Bücher nach 17 Uhr zurück?"
@@ -110,5 +116,5 @@
   "text": "Da lunedì 12 a venerdì 16 aprile, la sala principale del centro culturale resta chiusa per lavori. Le attività del mattino si svolgono nella sala verde, al piano terra. I corsi serali sono sospesi, tranne il laboratorio di scrittura del giovedì, che si tiene online. La biblioteca rimane aperta dalle nove alle diciassette; l’ingresso provvisorio è dal giardino. Sabato 17 aprile tutti i servizi riprendono normalmente. Chi ha prenotato un incontro nella sala principale può scegliere un’altra data oppure chiedere informazioni alla reception. Non occorre prenotare di nuovo le attività trasferite nella sala verde. Il prestito dei libri continua durante tutta la settimana. Per restituire libri dopo le diciassette si può usare la cassetta accanto al cancello. Il parcheggio delle biciclette resta accessibile. Il centro ringrazia i visitatori per la pazienza e invita a controllare il cartello all’ingresso prima di raggiungere le sale.\n\n**Parole utili:** i lavori = die Bauarbeiten · si svolgono = finden statt · sospesi = ausgesetzt · provvisorio = vorläufig · non occorre = man muss nicht · trasferite = verlegt · la cassetta = der Rückgabekasten · accessibile = zugänglich · riprendono = beginnen wieder",
   "origin": "own"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

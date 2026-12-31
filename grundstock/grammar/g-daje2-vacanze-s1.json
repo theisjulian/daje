@@ -49,8 +49,8 @@
    "id": "q1",
    "prompt": "Che cosa si scrive in una mail formale? Abbina ogni scopo alla frase giusta.",
    "promptHelp": "Was schreibt man in einer formellen Mail? Ordne jedem Zweck den passenden Satz zu.",
-   "explanation": "Con una persona che non conosci usi il «Lei»: Le scrivo, La ringrazio, Potrebbe. «Ciao» e «Baci» vanno bene solo con gli amici.",
-   "explanationHelp": "Bei Unbekannten verwendet man „Lei“: Le scrivo, La ringrazio, Potrebbe. „Ciao“ und „Baci“ passen nur zu Freunden.",
+   "explanation": "In una mail formale a una persona che non conosci usa il «Lei»: Le scrivo, La ringrazio, Potrebbe. «Ciao» e «Baci» sono informali.",
+   "explanationHelp": "In einer formellen Mail an eine unbekannte Person verwendest du „Lei“: Le scrivo, La ringrazio, Potrebbe. „Ciao“ und „Baci“ sind informell.",
    "type": "matching",
    "pairs": [
     {
@@ -66,7 +66,7 @@
     {
      "id": "p3",
      "left": "chiedere se c’è posto",
-     "right": "Avete ancora una camera libera dal 3 al 10 agosto?"
+     "right": "Ha ancora una camera libera dal 3 al 10 agosto?"
     },
     {
      "id": "p4",
@@ -100,5 +100,5 @@
    "lines": 9
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

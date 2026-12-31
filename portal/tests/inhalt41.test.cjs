@@ -33,7 +33,7 @@ const pruefe = (id, qid, teil, richtig, falsch) => {
 };
 
 // 1 · Verbformen in der Erklärung
-ok(/va bene anche l’altro tempo/.test(frage('g-ecco2-scienziate-m2', 'q1').explanation), 'Nr. 1: va bene anche l’altro tempo');
+ok(/Conta il punto di vista/.test(frage('g-ecco2-scienziate-m2', 'q1').explanation), 'Nr. 1: va bene anche l’altro tempo');
 
 // 2 und 23 · Ponte di Rialto (Wikipedia): Numerus berichtigt, falsche Ufer-Angabe gekürzt, Änderung vermerkt
 {

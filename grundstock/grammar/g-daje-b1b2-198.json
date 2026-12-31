@@ -67,15 +67,14 @@
   {
    "id": "q1b",
    "type": "gap_fill",
-   "prompt": "Il testo è scritto e per i fatti storici usa il passato remoto. Una guida racconta la stessa storia a voce, durante una visita: nel parlato di oggi userebbe il passato prossimo. Trasforma le forme tra parentesi. Attenzione all’accordo del participio. (parte 2/2)",
-   "promptHelp": "Der Text ist geschrieben und verwendet für historische Fakten das passato remoto. Eine Führerin erzählt dieselbe Geschichte mündlich bei einer Führung: Im heutigen gesprochenen Italienisch würde sie das passato prossimo verwenden. Forme die Verben in Klammern um. Achte auf die Angleichung des Partizips. (Teil 2/2)",
+   "prompt": "Il testo è scritto e per i fatti storici usa il passato remoto. Una guida racconta la stessa storia a voce, durante una visita: per questa visita sceglie il passato prossimo. Trasforma le forme tra parentesi. Attenzione all’accordo del participio. (parte 2/2)",
+   "promptHelp": "Der Text ist geschrieben und verwendet für historische Fakten das passato remoto. Eine Führerin erzählt dieselbe Geschichte mündlich bei einer Führung: Bei dieser Führung verwendet sie das passato prossimo. Forme die Verben in Klammern um. Achte auf die Angleichung des Partizips. (Teil 2/2)",
    "text": "1. [[g1]] (la fondarono) a Firenze nel 1852 i fratelli Leopoldo, Giuseppe e Romualdo Alinari.\n2. Nei musei i suoi fotografi [[g2]] (ripresero) le opere d’arte.\n3. Il catalogo [[g3]] (crebbe) soprattutto grazie a Vittorio, figlio di Leopoldo, che [[g4]] (pubblicò) volumi illustrati.\n4. Nel corso del Novecento le immagini Alinari [[g5]] (divennero) la maggiore fonte di illustrazioni della grande editoria italiana.\n5. Nel 2019 l’archivio [[g6]] (rimase) senza sede.\n6. Il 19 dicembre dello stesso anno la Regione Toscana [[g7]] (acquisì) il patrimonio Alinari e nel 2020 [[g8]] (costituì) una fondazione.",
    "gaps": [
     {
      "id": "g1",
      "acceptedAnswers": [
-      "L’hanno fondata",
-      "l’hanno fondata"
+      "L’hanno fondata"
      ]
     },
     {
@@ -122,13 +121,13 @@
      ]
     }
    ],
-   "explanation": "Con essere il participio si accorda con il soggetto: il catalogo è cresciuto, le immagini sono diventate, l’archivio è rimasto. Con avere e un pronome diretto prima del verbo il participio si accorda con il pronome: l’hanno fondata (la = la Fratelli Alinari).",
-   "explanationHelp": "Mit essere richtet sich das Partizip nach dem Subjekt (cresciuto, diventate, rimasto). Mit avere und einem direkten Objektpronomen davor richtet es sich nach dem Pronomen: l’hanno fondata (la = die Firma)."
+   "explanation": "Con essere il participio si accorda con il soggetto: il catalogo è cresciuto, le immagini sono diventate, l’archivio è rimasto. Con avere e uno dei pronomi diretti lo, la, li, le prima del verbo il participio si accorda con il pronome: l’hanno fondata (la = la Fratelli Alinari).",
+   "explanationHelp": "Mit essere richtet sich das Partizip nach dem Subjekt (cresciuto, diventate, rimasto). Mit avere und einem der direkten Objektpronomen lo, la, li, le davor richtet es sich nach dem Pronomen: l’hanno fondata (la = die Firma)."
   }
  ],
  "reading": {
   "title": "Fratelli Alinari (da Wikipedia, adattato)",
   "text": "La Fratelli Alinari è stata la più antica azienda del mondo nel campo della fotografia, dell’immagine e della comunicazione. La fondarono a Firenze nel 1852 i fratelli Leopoldo, Giuseppe e Romualdo Alinari. Fu la prima ditta fotografica ammessa al servizio dei Musei Vaticani, del Louvre e di vari musei italiani, dove i suoi fotografi ripresero le opere d’arte.\n\nIl catalogo crebbe soprattutto grazie a Vittorio, figlio di Leopoldo, che pubblicò volumi illustrati con fotografie realizzate apposta, come quello dedicato ai luoghi della Divina Commedia. Nel corso del Novecento le immagini Alinari divennero la maggiore fonte di illustrazioni della grande editoria italiana: oltre il dieci per cento.\n\nNegli archivi si conservano oltre 5,5 milioni di immagini originali, dall’inizio della storia della fotografia (1839) fino a oggi: arte, storia, paesaggio, industria e società d’Italia, d’Europa e del resto del mondo. Dal 1998 l’azienda creò un sistema di ricerca online con circa 350.000 immagini; una copia delle immagini digitali fu conservata su una pellicola speciale in una miniera sotto i ghiacci delle isole Svalbard.\n\nNel 2019 la sede storica fu disdetta e l’archivio rimase senza sede. Il 19 dicembre dello stesso anno la Regione Toscana acquisì il patrimonio Alinari e nel 2020 costituì una fondazione per gestirlo, conservarlo e valorizzarlo."
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

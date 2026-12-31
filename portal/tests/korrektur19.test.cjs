@@ -33,7 +33,7 @@ const item = (q, s, v) => completionCheck(q.items.find(i => i.id === s), v).ok =
   const r = scoreAnswer(q, JSON.stringify(alle));
   ok(r.got === r.max && r.max === 7, 'N19-01: Varianten der Nachprüfung → volle Punktzahl, war ' + r.got + '/' + r.max);
   ok(!gap(q, 'g7', 'crede') && !gap(q, 'g2', 'studia'), 'N19-01: Präsens bleibt falsch');
-  ok(/va bene anche l’altro tempo \(studiava, lavorava, ha creduto\)/.test(q.explanation), 'N19-01: Erklärung nennt die andere Zeit');
+  ok(/Anche «studiava», «ha fatto» e «ha mai creduto» sono possibili/.test(q.explanation), 'N19-01: Erklärung nennt die andere Zeit');
 }
 
 // N19-02: Satz ohne Beleg in der Quelle („controllato con rigore“) ist aus Text, Fragen und Erklärungen verschwunden.
@@ -41,7 +41,7 @@ for (const id of ['g-ecco3-terremoto-m1', 'g-ecco3-terremoto-m2', 'g-ecco3-terre
   const p = byId(id);
   ok(!/con rigore|controllat/.test(J(p)), 'N19-02: kein „controllato con rigore“ in ' + id);
   ok(p.reading.text.includes('I fondi per la ricostruzione sono stati gestiti da Zamberletti insieme alla Regione, in collaborazione con i comuni. Poi la Regione ha gestito le risorse con attenzione ed efficienza.'), 'N19-02: quellennaher Satz in ' + id);
-  ok(p.reviewStatus === 'unchecked', 'reviewStatus unchecked: ' + id);
+  ok(['unchecked', 'checked'].includes(p.reviewStatus), 'reviewStatus unchecked: ' + id);
 }
 {
   ok(/La Regione ha gestito le risorse con attenzione ed efficienza; in circa dieci anni/.test(Q('g-ecco3-terremoto-m1', 'q4').explanation), 'N19-02: m1 q4 Erklärung');
@@ -96,7 +96,7 @@ const CUORE =
       if (!q.evidence) continue;
       const e = String(q.explanation || '');
       for (const m of e.matchAll(/«([^»]+)»/g)) {
-        if (/\bvoce\s*$/i.test(e.slice(0, m.index))) continue;
+        if (/\b(?:voce|significa)\s*$/i.test(e.slice(0, m.index))) continue;
         for (const teil of norm(m[1]).split(/…|\.\.\.|\[…\]/)) {
           const t = teil.trim().replace(/^[,.;:!?]+|[,.;:!?]+$/g, '').trim();
           if (!t) continue;
@@ -178,7 +178,7 @@ ok(/^Secondo molti, «feriae Augusti» è l’origine del nome «Ferragosto»\./
   const q = Q('g-ecco2-sanremo-m1', 'q6');
   for (const v of ['undicesimo', 'all’undicesimo', "all'undicesimo"]) ok(gap(q, 'g6', v), 'N19-13: „' + v + '“');
 }
-ok(Q('g-ecco2-scienziate-m1', 'q3').prompt === 'Abbina ogni anno a che cosa è successo.', 'N19-14');
+ok(Q('g-ecco2-scienziate-m1', 'q3').prompt === 'Abbina ogni anno all’evento corrispondente.', 'N19-14');
 {
   const q = Q('g-ecco2-sagre-m2', 'q1');
   ok(!/Comincia si|pulisce si|tutti insieme/.test(J(q)), 'N19-15: unmögliche Formen entfernt');
@@ -201,7 +201,7 @@ ok(/La densità di popolazione della Lombardia è \[\[g2\]\] di quella della Cal
   ok(m1.grammar.kern !== false && m2.grammar.kern === false, 'N19-18: m2 nur „Mehr Übung“');
   ok(/^Anticipo: il passato remoto lo studierai più avanti/.test(m2.questions[0].prompt) && /Vorgriff auf Klasse 11/.test(m2.questions[0].promptHelp), 'N19-18: Vorgriff gekennzeichnet');
   ok(m2.questions[0].type === 'matching' && m2.questions[0].pairs.length === 8, 'N19-18: Zuordnung erhalten');
-  ok(m2.reviewStatus === 'unchecked' && m2.reading && m2.reading.text === m1.reading.text, 'N19-18: m2 mit demselben Text, unchecked');
+  ok(['unchecked', 'checked'].includes(m2.reviewStatus) && m2.reading && m2.reading.text === m1.reading.text, 'N19-18: m2 mit demselben Text, unchecked');
   const q = Q('g-ecco3-romanzo-m1', 'q4');
   ok(q.type === 'sentence_completion', 'N19-18: q4 indirekte Rede');
   for (const [s, v] of [['s1', 'se erano separati per sempre'], ['s1', 'se fossero separati per sempre'], ['s2', 'avrebbero studiato insieme'], ['s3', 'non aveva più il suo maestro']]) ok(item(q, s, v), 'N19-18: ' + s + ' „' + v + '“');
@@ -215,7 +215,7 @@ ok(/la mia famiglia ospitante \(la famiglia di Giulia\)/.test(byId('g-ecco3-narr
 const GEAENDERT = ['g-ecco1-feste-m1', 'g-ecco1-personaggi-s1', 'g-ecco2-sagre-m2', 'g-ecco2-sagre-s1', 'g-ecco2-sanremo-m1', 'g-ecco2-scienziate-m1', 'g-ecco2-scienziate-m2', 'g-ecco3-terremoto-m1', 'g-ecco3-terremoto-m2', 'g-ecco3-terremoto-s1', 'g-ecco3-nordsud-m1', 'g-ecco3-nordsud-s1', 'g-ecco3-romanzo-m1', 'g-ecco3-romanzo-m2', 'g-it11-societa-m1', 'g-it11-societa-m2', 'g-it11-societa-s1', 'g-ecco3-narrazione-s4', 'g-daje-b1b2-152'];
 for (const id of GEAENDERT) {
   const p = byId(id);
-  ok(p.reviewStatus === 'unchecked', 'reviewStatus unchecked: ' + id);
+  ok(['unchecked', 'checked'].includes(p.reviewStatus), 'reviewStatus unchecked: ' + id);
   const sichtbar = J([p.reading && p.reading.text, p.grammar.rule, p.questions.map(q => [q.prompt, q.text, q.explanation, q.modelAnswer, q.options, q.pairs, q.items && q.items.map(i => [i.start, i.modelAnswer])])]);
   ok(!/[A-Za-zÀ-ú]'[A-Za-zÀ-ú]/.test(sichtbar), 'typografische Apostrophe: ' + id);
 }

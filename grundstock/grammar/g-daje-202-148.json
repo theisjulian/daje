@@ -62,8 +62,8 @@
    "type": "gap_fill",
    "prompt": "Leggi la notizia del 2010 e completa con il futuro semplice dei verbi tra parentesi.",
    "promptHelp": "Lies die Nachricht von 2010 und ergänze das futuro semplice der Verben in Klammern. Wörter: svolgere = durchführen, riguardare = betreffen, il connazionale = der Landsmann, il monitoraggio = die Überwachung, la percezione visiva = die visuelle Wahrnehmung.",
-   "explanation": "Il futuro racconta che cosa succederà durante la missione: «Paolo Nespoli svolgerà» (svolgere → svolger- + -à), «esperimenti che riguarderanno» (riguardare: -are diventa -er-), «i compiti che dovranno svolgere» (dovere ha il futuro irregolare dovr-). Gli altri verbi della notizia sono al passato prossimo: «hanno effettuato»; «è stata denominata» e «è stata data» sono passato prossimo in forma passiva.",
-   "explanationHelp": "Das Futur beschreibt, was während der Mission passieren wird: svolgerà, riguarderanno (-are wird zu -er-), dovranno (unregelmäßiger Stamm dovr-). Die übrigen Verben der Nachricht stehen im passato prossimo (è stata denominata, è stata data: passato prossimo im Passiv).",
+   "explanation": "Il futuro racconta che cosa succederà durante la missione: «Paolo Nespoli svolgerà» (svolgere → svolger- + -à), «esperimenti che riguarderanno» (riguardare: -are diventa -er-), «i compiti che dovranno svolgere» (dovere ha il futuro irregolare dovr-). Nella notizia trovi anche il presente («combina») e il passato prossimo: «hanno effettuato»; «è stata denominata» e «è stata data» sono passato prossimo in forma passiva.",
+   "explanationHelp": "Das Futur beschreibt, was während der Mission passieren wird: svolgerà, riguarderanno (-are wird zu -er-), dovranno (unregelmäßiger Stamm dovr-). Neben dem Präsens (combina) steht auch das passato prossimo (è stata denominata, è stata data: passato prossimo im Passiv).",
    "text": "Di fronte ad un pubblico attento e meravigliato, i membri del volo astronautico Sojuz TMA-20 hanno effettuato il loro primo collegamento A/V in diretta dalla ISS: la Stazione Spaziale Internazionale in orbita attorno al nostro pianeta a 350 km di altezza. […]\nLa missione dell’astronauta italiano è stata denominata MagISStra, nome che combina la parola latina «magistra»(maestra) e l’acronimo anglosassone ISS (International Space Station). Durante questa missione il nostro connazionale Paolo Nespoli [[g1]] (svolgere, futuro) un intenso programma di esperimenti che [[g2]] (riguardare, futuro) il monitoraggio delle radiazioni ed una serie di studi sulle percezioni visive.\nOltre alla numerosa lista dei compiti che [[g3]] (dovere, futuro) svolgere i tre astronauti, in questa missione è stata data molta importanza alle comunicazioni con la Terra e in special modo attraverso le nuove piattaforme di Social Networking tra cui Twitter e il canale multimediale YouTube. […]",
    "gaps": [
     {
@@ -95,5 +95,5 @@
    "lines": 4
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

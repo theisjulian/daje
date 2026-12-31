@@ -63,8 +63,8 @@
    "type": "gap_fill",
    "prompt": "Completa il testo dell’enciclopedia con le forme passive o con il participio passato. Usa le indicazioni tra parentesi.",
    "promptHelp": "Ergänze den Lexikontext mit den Passivformen oder dem Partizip Perfekt. Beachte die Angaben in Klammern.",
-   "explanation": "Il participio si accorda con il soggetto o con il nome a cui si riferisce: «Il pane … È ottenuto», «grano duro coltivato», «il marchio … è stato riconosciuto», «Il pane … era impastato … e portato», «i cui articoli … sono stati trascritti», «l’antica ricetta tramandata», «La qualità … è garantita». Con venire il passivo si forma solo nei tempi semplici: «viene prodotto».",
-   "explanationHelp": "Das Partizip richtet sich nach dem Subjekt bzw. Bezugswort (il pane → ottenuto, impastato, portato; il marchio → riconosciuto; gli articoli → trascritti; la ricetta → tramandata; la qualità → garantita). Passiv mit venire nur in einfachen Zeiten (viene prodotto).",
+   "explanation": "Il participio si accorda con il soggetto o con il nome a cui si riferisce: «Il pane … È ottenuto», «grano duro coltivato» oppure «varietà di grano duro coltivate» (più varietà), «il marchio … è stato riconosciuto», «Il pane … era impastato … e portato», «i cui articoli … sono stati trascritti», «l’antica ricetta tramandata», «La qualità … è garantita». Con venire il passivo si forma solo nei tempi semplici: «viene prodotto».",
+   "explanationHelp": "Das Partizip richtet sich nach dem Subjekt bzw. Bezugswort (il pane → ottenuto, impastato, portato; grano duro → coltivato oder varietà im Plural → coltivate; il marchio → riconosciuto; gli articoli → trascritti; la ricetta → tramandata; la qualità → garantita). Passiv mit venire nur in einfachen Zeiten (viene prodotto).",
    "text": "Il pane di Altamura è un prodotto di panetteria tradizionale di Altamura, nella città metropolitana di Bari.\n[[g1]] (ottenere, passivo presente con essere) dall’impiego di semole (molto ricche di glutine) rimacinate di varietà di grano duro [[g2]] (coltivare, participio passato) nei territori dei comuni della Murgia.\nNel luglio 2003, a livello europeo, al pane di Altamura [[g3]] (riconoscere, passivo passato prossimo) il marchio denominazione di origine protetta (DOP). […]\nIl pane, come elemento base del regime alimentare delle popolazioni dell’Alta Murgia, prodotto tradizionalmente in grandi pezzature, […] [[g4]] (impastare, passivo imperfetto con essere) prevalentemente dalle donne tra le mura domestiche, e [[g5]] (portare, participio passato) a cuocere in forni pubblici. […]\nLa tradizionale attività di panificazione di Altamura trova conferma ne «Gli Statuti Municipali della Città fatti nell’anno 1527», i cui articoli relativi al dazio del forno [[g6]] (trascrivere, passivo passato prossimo), a cura di G. De Gemmis, nel Bollettino dell’Archivio-Biblioteca-Museo Civico, nell’anno 1954 (pag. 5-49). […]\nIl pane di Altamura [[g7]] (produrre, passivo presente con venire) ancora oggi seguendo l’antica ricetta [[g8]] (tramandare, participio passato) di generazione in generazione da contadini e pastori, sin dal Medioevo. […]\nLa qualità del Pane di Altamura D.O.P. [[g9]] (garantire, passivo presente con essere) dal Consorzio di Tutela, investito delle funzioni di controllo, promozione e valorizzazione della DOP, nonché di vigilanza contro qualsiasi forma di contraffazione.",
    "gaps": [
     {
@@ -76,7 +76,8 @@
     {
      "id": "g2",
      "acceptedAnswers": [
-      "coltivato"
+      "coltivato",
+      "coltivate"
      ]
     },
     {
@@ -132,5 +133,5 @@
    "lines": 5
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

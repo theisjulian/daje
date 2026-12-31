@@ -2340,5 +2340,14 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **Neue Abfrageformen** (`kreativ.js`): `abfragen` („Frag mich ab“, bewertet wie Karten über `data-rate`), `zeichnen` (Durchgang 1 malen, 4 schreiben; Striche in `s.bild`, nur in sessionStorage der Runde). `krPhasen(kind)` fasst die Formen in Durchgängen zusammen.
 - **Runde:** `gutesEnde()` setzt das sicherste Wort ans Ende; `s.vorher` merkt Wörter, die beim letzten Mal schwierig waren (`.erg-selbst` im Ergebnis).
 - **Karten:** Klammerzusatz klein (`.wort-zusatz`), geübtes Wort im Beispielsatz fett, lange Auswahlantworten einspaltig.
-- **Prüfpakete:** `werkzeuge/pruefpakete.py schreiben ORDNER` packt alle ungeprüften Grammatikübungen für einen eigenen Chat, `einlesen … --uebernehmen` übernimmt das Ergebnis. Viele Tests verlangen noch `reviewStatus: unchecked` für einzelne Übungen: beim Einlesen auf „unchecked oder checked“ stellen.
+- **Prüfpakete:** `werkzeuge/pruefpakete.py schreiben ORDNER` packt alle ungeprüften Grammatikübungen für einen eigenen Chat, `einlesen … --uebernehmen` übernimmt das Ergebnis.
 - **Belege:** `EMPIRIE.md` Abschnitt 12, 101 Quellen im Verzeichnis (`quellen.json`).
+
+## Fachprüfung (31.12.2026): Ergebnis des Prüfchats übernommen
+
+- **Ergebnis:** 287 Grammatikübungen geprüft: 65 ohne Befund, 162 korrigiert (227 jetzt `reviewStatus: checked`, der Hinweis „Noch nicht fachlich geprüft“ entfällt). Doppelte `acceptedAnswers` (nur Apostroph, Groß-/Kleinschreibung, Schlusspunkt) entfernt; Merkkästen mit gleichem altem Wortlaut in allen Paketen angeglichen.
+- **60 Klärungsfälle** sind berichtigt, bleiben aber `unchecked`, bis sie jemand gegengelesen hat (`werkzeuge/pruefpakete.py schreiben ORDNER` gibt genau diese 60 aus, 5 Pakete).
+- **Quellenvermerk:** Wo ein übernommener Text sachlich oder sprachlich berichtigt wurde, steht in der Quellenangabe „Berichtigt am 31.12.2026 (daje): …“. Die Wortlauttests (`rest23`, `offen26`) erlauben Abweichungen nur für einzeln aufgeführte Übungen mit diesem Vermerk.
+- **Abitur:** Kolloquium (zwei Teile zu etwa 15 Minuten, Sprache 60 %, Inhalt 40 %) und Textlängen (höchstens 800 Wörter gA, 1000 eA) nach den ISB-Blättern „Übersicht“ und „Hinweise zur mündlichen Prüfung“, Stand Juni 2025.
+- **Vertragsgrenze:** höchstens 20 `acceptedAnswers` je Tabellenzelle, sonst bricht `bundle_stock.cjs` ab.
+- Weiterhin offen: 7 Wortlisten (`it-redemittel-*`, `it-glossario-*`) und die Hörübungen, die mit der Aufnahme verglichen werden müssen.

@@ -30,7 +30,7 @@ for (const id of [...NEU10, ...NEU11, ...Object.keys(ERSETZT)]) {
   const p = byId(id);
   const grade = NEU10.includes(id) ? 10 : NEU11.includes(id) ? 11 : ERSETZT[id];
   ok(validatePackage(p).ok, id + ': validatePackage');
-  ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+  ok(['unchecked', 'checked'].includes(p.reviewStatus), id + ': reviewStatus gesetzt');
   ok(p.catalog.grade === grade, id + ': Klasse ' + grade);
   ok(!/'/.test(JSON.stringify(p.reading || {})), id + ': keine geraden Apostrophe im Lesetext');
 }

@@ -41,20 +41,20 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 54,
-  "rule": "Con **lo, la, li, le** (e **l’**) prima di _avere_, il participio passato **concorda** con il pronome:\n| il biglietto | **L’**ho comprat**o**. |\n| la cartolina | **L’**ho comprat**a**. |\n| i biglietti | **Li** ho comprat**i**. |\n| le cartoline | **Le** ho comprat**e**. |\n- **lo** e **la** diventano **l’** prima di _ho, hai, ha, abbiamo …_; **li** e **le** non cambiano mai: _li ho visti, le ho viste_.\n- Senza pronome davanti al verbo non c’è accordo: _Ho comprat**o** le cartoline._\n- Con la negazione: _**Non** l’ho vista._\n- Anche con **ne** + quantità: _Quante foto hai fatto? – **Ne** ho fatt**e** venti._",
-  "ruleHelp": "Stehen **lo, la, li, le** (auch **l’**) vor dem passato prossimo mit _avere_, richtet sich das **Partizip** nach dem Pronomen: _l’ho visto_ (ihn), _l’ho vista_ (sie), _li ho visti_, _le ho viste_. An der Endung erkennt man also, wofür **l’** steht.\n| il biglietto | **L’**ho comprat**o**. |\n| la cartolina | **L’**ho comprat**a**. |\n| i biglietti | **Li** ho comprat**i**. |\n| le cartoline | **Le** ho comprat**e**. |\nNur **lo** und **la** werden zu **l’**; **li** und **le** nie.\nOhne Pronomen vor dem Verb bleibt das Partizip unverändert: _Ho comprato le cartoline._ Im Deutschen gibt es diese Angleichung nicht.\nAuch bei **ne** + Menge: _Ne ho fatte venti._"
+  "rule": "Con **lo, la, li, le** (e **l’**) prima di _avere_, il participio passato **concorda** con il pronome:\n| il biglietto | **L’**ho comprat**o**. |\n| la cartolina | **L’**ho comprat**a**. |\n| i biglietti | **Li** ho comprat**i**. |\n| le cartoline | **Le** ho comprat**e**. |\n- **lo** e **la** di solito diventano **l’** prima di _ho, hai, ha, abbiamo …_; **li** e **le** non cambiano mai: _li ho visti, le ho viste_.\n- Senza pronome davanti al verbo non c’è accordo: _Ho comprat**o** le cartoline._\n- Con la negazione: _**Non** l’ho vista._\n- Anche con **ne** + quantità: _Quante foto hai fatto? – **Ne** ho fatt**e** venti._",
+  "ruleHelp": "Stehen **lo, la, li, le** (auch **l’**) vor dem passato prossimo mit _avere_, richtet sich das **Partizip** nach dem Pronomen: _l’ho visto_ (ihn), _l’ho vista_ (sie), _li ho visti_, _le ho viste_. An der Endung erkennt man also, wofür **l’** steht.\n| il biglietto | **L’**ho comprat**o**. |\n| la cartolina | **L’**ho comprat**a**. |\n| i biglietti | **Li** ho comprat**i**. |\n| le cartoline | **Le** ho comprat**e**. |\nNur **lo** und **la** werden hier in der Regel zu **l’**; **li** und **le** nie.\nOhne Pronomen vor dem Verb bleibt das Partizip unverändert: _Ho comprato le cartoline._ Im Deutschen gibt es diese Angleichung nicht.\nAuch bei **ne** + Menge: _Ne ho fatte venti._"
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Sei tornato o tornata da un viaggio. Scrivi (50–70 parole): che cosa hai fatto con i souvenir e con le foto? Usa lo, la, li, le con il passato prossimo (l’ho comprata, li ho regalati …).",
-   "promptHelp": "Du bist von einer Reise zurück. Schreibe (50–70 Wörter): Was hast du mit den Souvenirs und den Fotos gemacht? Verwende lo, la, li, le mit dem passato prossimo (l’ho comprata, li ho regalati …).",
-   "explanation": "Controlla: (1) **Contenuto:** almeno cinque cose e che cosa ne hai fatto. (2) **Accordo:** con lo, la, li, le il participio si accorda (l’ho comprata, li ho mangiati, le ho scritte). (3) **Lingua:** lo e la diventano l’ davanti a ho/ha.",
-   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens fünf Dinge und was du damit gemacht hast. (2) **Angleichung:** Mit lo, la, li, le wird das Partizip angeglichen (l’ho comprata, li ho mangiati, le ho scritte). (3) **Sprache:** lo und la werden vor ho/ha zu l’.",
+   "prompt": "Sei tornato o tornata da un viaggio. Scrivi (50–70 parole): che cosa hai fatto con i souvenir e con le foto? Parla di almeno cinque cose. Usa lo, la, li, le con il passato prossimo (l’ho comprata, li ho regalati …).",
+   "promptHelp": "Du bist von einer Reise zurück. Schreibe (50–70 Wörter): Was hast du mit den Souvenirs und den Fotos gemacht? Gehe auf mindestens fünf Dinge ein. Verwende lo, la, li, le mit dem passato prossimo (l’ho comprata, li ho regalati …).",
+   "explanation": "Controlla: (1) **Contenuto:** almeno cinque cose e che cosa ne hai fatto. (2) **Accordo:** con lo, la, li, le il participio si accorda (l’ho comprata, li ho mangiati, le ho scritte). (3) **Lingua:** lo e la di solito diventano l’ davanti a ho/ha.",
+   "explanationHelp": "Prüfe selbst: (1) **Inhalt:** mindestens fünf Dinge und was du damit gemacht hast. (2) **Angleichung:** Mit lo, la, li, le wird das Partizip angeglichen (l’ho comprata, li ho mangiati, le ho scritte). (3) **Sprache:** lo und la werden meist vor ho/ha zu l’.",
    "type": "open_answer",
    "modelAnswer": "Sono tornata da Roma con tanti souvenir. La maglietta con il Colosseo? L’ho comprata per mio fratello. Le cartoline le ho scritte ai nonni. I biscotti li ho mangiati sul treno, purtroppo! E le foto? Le ho già messe sul computer. Il libro sugli antichi Romani l’ho regalato alla mia prof di storia: l’ha letto in due giorni.",
    "lines": 6
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -34,7 +34,7 @@ const sc = (q, answers) => scoreAnswer(q, JSON.stringify(answers));
     s5: 'anche se il numero dei turisti è aumentato',
     s6: 'dopo che è stata chiusa la miniera',
     s7: 'da quando esiste il biglietto unico',
-    s8: 'perché mancano insegnanti'
+    s8: 'siccome mancano insegnanti'
   };
   const r = sc(q, acht);
   ok(r.got === 8 && r.max === 8, 'N17-01: 8 richtige Varianten → 8/8, war ' + r.got + '/' + r.max);
@@ -109,7 +109,7 @@ const sc = (q, answers) => scoreAnswer(q, JSON.stringify(answers));
   const fragen = m.split('\n').filter(l => /\?$/.test(l.trim()));
   ok(fragen.length === 5, 'N17-06: fünf Fragen');
   ok(fragen.every(f => !/\b(?:avete|eravate|siete|vi)\b/i.test(f)), 'N17-06: keine voi-Formen in den Fragen');
-  ok(/Come ha ottenuto le navi\?/.test(m) && /per Lei il momento più difficile/.test(m), 'N17-06: Lei-Fragen');
+  ok(/Come ha ottenuto le navi\?/.test(m) && /con Lei sono partiti mille volontari/.test(m), 'N17-06: Lei-Fragen');
 }
 // N17-07: „Sono io a + Infinitiv“ wird gewertet, Merkkasten nennt es auch für das Präsens
 {
@@ -180,14 +180,14 @@ for (const id of ['g-it12-sprachmittlung-s4', 'g-it13-sprachmittlung-s3']) ok(/l
   ok(!/traghetti/.test(q1(x.id).explanation) && /ÖPNV/.test(x.reading.text) && !/ÖVPN|Strecken führen/.test(x.reading.text), 'N17-23: Deutschlandticket');
   ok(/„ÖVPN“ → „ÖPNV“/.test(x.sources.find(s => s.kind === 'external').citation), 'N17-23: Vermerk');
 }
-ok(/la carta, invece, è gratuita perché il riciclo copre i costi/.test(q1('g-it13-sprachmittlung-s3').modelAnswer), 'N17-24');
+ok(/la carta, invece, spesso è gratuita perché il riciclo copre i costi/.test(q1('g-it13-sprachmittlung-s3').modelAnswer), 'N17-24');
 ok(/lo sciancato \(un operaio zoppo della cava\)/.test(J(q1('g-it12-remoto-prod-l3'))), 'N17-25: sciancato erklärt');
 ok(!gram.some(x => /\(Themenfeld /.test(x.title)), 'N17-25: kein deutsches „Themenfeld“ im italienischen Titel');
 for (const id of ['g-daje-b1b2-041', 'g-daje-b1b2-058', 'g-daje-b1b2-059', 'g-daje-b1b2-060']) ok(/Volevo imparare, ma preferivo/.test(J(byId(id))) && !/Vorrei imparare, ma preferirei/.test(J(byId(id))), 'N17-25: Tempus ' + id);
 
 // Geänderte Pakete: Prüfstand „unchecked“
 const geaendert = ['g-it13-lessico-s4', 'g-it11-implicite-m2', 'g-it13-scrittura-s3', 'g-it12-scrittura-s1', 'g-it12-scrittura-s2', 'g-it13-scrittura-s1', 'g-it13-scrittura-s2', 'g-it11-risorgimento-m1', 'g-it11-risorgimento-s1', 'g-ecco3-subordinate-congiuntivo-s4', 'g-ecco3-medici-m2', 'g-ecco1-quantita-s4', 'g-ecco1-are-presente-s5', 'g-ecco1-non-s4', 'g-ecco1-plurale-s4', 'g-ecco1-sprachmittlung-m1', 'g-ecco3-credenze-m1', 'g-ecco3-credenze-s1', 'g-ecco3-sprachmittlung-m4', 'g-it12-sprachmittlung-s4', 'g-it13-sprachmittlung-s3', 'g-it12-remoto-prod-l3', 'it-redemittel-grafico', 'g-daje-b1b2-041', 'g-daje-b1b2-058', 'g-daje-b1b2-059', 'g-daje-b1b2-060', ...gram.filter(x => x.grammar.topic === 'ecco2-messa-rilievo' || x.grammar.topic === 'it13-kolloquium').map(x => x.id)];
-for (const id of geaendert) ok(byId(id).reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+for (const id of geaendert) ok(['unchecked', 'checked'].includes(byId(id).reviewStatus), id + ': reviewStatus gesetzt');
 // typografische Apostrophe in den geänderten Paketen (ohne Quellen-URLs)
 for (const id of geaendert) {
   const x = byId(id);

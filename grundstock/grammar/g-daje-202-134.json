@@ -46,8 +46,8 @@
   {
    "id": "q1",
    "type": "gap_choice",
-   "prompt": "Passato prossimo o imperfetto? Scegli la forma giusta. Chiediti: è un fatto (che cosa è successo?) o una descrizione, un’abitudine, un’azione in corso?",
-   "promptHelp": "Passato prossimo oder imperfetto? Wähle die richtige Form. Frag dich: Ist es ein Ereignis (Was ist passiert?) oder eine Beschreibung, eine Gewohnheit, eine Handlung, die gerade im Gang war?",
+   "prompt": "Passato prossimo o imperfetto? Scegli la forma più adatta. Racconta gli eventi principali come azioni concluse. Con mentre descrivi la ricerca ancora in corso. Chiediti: è un fatto (che cosa è successo?) o una descrizione, un’abitudine, un’azione in corso?",
+   "promptHelp": "Passato prossimo oder imperfetto? Wähle die passendste Form. Erzähle die Hauptereignisse als abgeschlossene Handlungen. Beschreibe bei mentre die noch laufende Suche. Frag dich: Ist es ein Ereignis (Was ist passiert?) oder eine Beschreibung, eine Gewohnheit, eine Handlung, die gerade im Gang war?",
    "text": "Ieri pomeriggio una classe [[g1]] il centro culturale per preparare una mostra. Gli studenti [[g2]] con sé fotografie e disegni; la scatola con le vecchie cartoline, invece, era già al centro dalla settimana prima. Quando [[g3]] nella sala, però, la scatola non c’era. La professoressa [[g4]] a tutti di controllare le borse. Due ragazzi sono tornati all’ingresso, mentre gli altri [[g5]] vicino ai tavoli. Una volontaria ha ricordato che di solito il gruppo del mattino [[g6]] una scatola simile. Ha telefonato al responsabile e gli ha spiegato il problema. Il responsabile ha guardato nel suo ufficio e [[g7]] due scatole sullo scaffale. Una [[g8]] fogli bianchi; l’altra era quella della classe. Un collega ha detto: «Ho spostato la scatola per liberare il passaggio». La volontaria [[g9]] nella sala e ha consegnato le cartoline agli studenti. Tutti hanno controllato il contenuto: non mancava nulla. Alla fine del pomeriggio la mostra [[g10]] pronta e gli studenti [[g11]] il loro lavoro.",
    "gaps": [
     {
@@ -143,5 +143,5 @@
    "explanationHelp": "Ereignisse, abgeschlossene Handlungen, die die Geschichte voranbringen → passato prossimo. Beschreibungen und Zustände, Gewohnheiten (di solito …) und Handlungen im Verlauf (mentre …) → imperfetto."
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

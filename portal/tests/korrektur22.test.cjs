@@ -31,7 +31,7 @@ const GEAENDERT = ['097', '102', '128', '169', '171', '182', '184', '190'].map(i
 for (const id of GEAENDERT) {
   const x = byId(id);
   ok(validatePackage(JSON.parse(JSON.stringify(x))).ok, id + ': Vertrag');
-  ok(x.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+  ok(['unchecked', 'checked'].includes(x.reviewStatus), id + ': reviewStatus gesetzt');
   ok(!/[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/.test(JSON.stringify(x.questions) + (x.reading ? x.reading.text : '') + x.title), id + ': typografische Apostrophe');
   for (const q of x.questions.filter(q => q.gaps)) {
     const r = scoreAnswer(q, JSON.stringify(Object.fromEntries(q.gaps.map(g => [g.id, g.acceptedAnswers ? g.acceptedAnswers[0] : g.answer]))));
@@ -175,7 +175,7 @@ for (const id of ['g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-daje-b1b2-171']) {
   // Länge wie im Abitur (eA etwa 600–700 Wörter), Regel „circa“
   const w = vor.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu).length;
   ok(w >= 600 && w <= 720, 'Matteotti: Länge eA (circa 600–700): ' + w);
-  ok(/Testo d’esame: circa 400–500 parole nel gA, 600–700 nell’eA/.test(x.grammar.rule), 'Matteotti: Regel nennt „circa“');
+  ok(/al massimo 800 parole nel gA e 1000 nell’eA/.test(x.grammar.rule), 'Matteotti: Regel nennt die Höchstlängen des ISB (Stand Juni 2025)');
   // N22-09: Muster nur mit Fakten aus dem Auszug
   const [b1, b2, b3] = x.questions;
   ok(!/maggioranza/.test(t.replace(/maggioranza il contrario/, '')), 'Auszug: „maggioranza“ nur in „a maggioranza il contrario“');
@@ -197,7 +197,7 @@ for (const id of ['g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-daje-b1b2-171']) {
   ok(/^\*Premessa \(da Wikipedia, adattata\):/.test(x.reading.text), 'N22-11: Premessa (da Wikipedia, adattata)');
   const wp = x.sources.find(s => /Giacomo_Matteotti&oldid=153761914/.test(s.url || ''));
   ok(wp && /^Sachangaben/.test(wp.citation) && /Nach Wikipedia bearbeitet/.test(wp.citation) && /teilweise wörtlich/.test(wp.citation) && !/In eigenen Worten/.test(wp.citation), 'N22-11: Quellenzeile „nach Wikipedia bearbeitet, teilweise wörtlich“');
-  ok(!x.draft && x.reviewStatus === 'unchecked', 'Matteotti: sichtbar (Protokoll abgeglichen), aber unchecked');
+  ok(!x.draft && ['unchecked', 'checked'].includes(x.reviewStatus), 'Matteotti: sichtbar (Protokoll abgeglichen), aber unchecked');
 }
 
 // N22-15 / N22-16: „Due fonti“ – eigener Lehrplanbezug, Frage 5 genauer
@@ -206,7 +206,7 @@ for (const id of ['g-daje-b1b2-128', 'g-daje-b1b2-169', 'g-daje-b1b2-171']) {
   ok(/Leseverstehen: Sachtexte vergleichen, Quellenkritik \(zwei Wikipedia-Artikel\)$/.test(x.catalog.curriculum) && !/Südtirol/.test(x.catalog.curriculum), 'N22-15: Lehrplanbezug');
   ok(/Südtirol/.test(byId('g-it12-leseverstehen-s1').catalog.curriculum), 'N22-15: s1 behält den Themen-Lehrplanbezug');
   ok(x.questions.some(q => /per quasi ogni misura della vetta/.test(q.prompt)), 'N22-16: „per quasi ogni misura“');
-  ok(/il dato più recente \(dicembre 2025\) è 4\.807,3 metri/.test(x.questions.find(q => q.modelAnswer).modelAnswer), 'N22-16: Muster neutral');
+  ok(/l’ultimo dato indicato \(dicembre 2025\) è 4\.807,3 metri/.test(x.questions.find(q => q.modelAnswer).modelAnswer), 'N22-16: Muster neutral');
 }
 
 // N22-17: 097 – Aufgabe passt zum Muster (Gedanken und Gesten erlaubt)

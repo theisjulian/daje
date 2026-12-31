@@ -57,7 +57,11 @@
     "Le storie e i racconti",
     "Giada si occuperà delle storie",
     "Seguirà le storie",
-    "Giada seguirà le storie"
+    "Giada seguirà le storie",
+    "I racconti",
+    "Dei racconti",
+    "Si occuperà dei racconti",
+    "I racconti per i bambini"
    ],
    "modelAnswer": "Le storie.",
    "promptHelp": "Lies den Text und antworte mit wenigen Worten. Welchen Teil des Workshops wird Giada übernehmen?"
@@ -75,7 +79,9 @@
     "L’ha conosciuta alla festa della scuola",
     "L’ha conosciuta durante la festa della scuola",
     "Ha conosciuto la responsabile alla festa della scuola",
-    "Ha conosciuto la responsabile durante la festa della scuola"
+    "Ha conosciuto la responsabile durante la festa della scuola",
+    "Durante la festa scolastica",
+    "Alla festa di scuola"
    ],
    "modelAnswer": "Alla festa della scuola.",
    "promptHelp": "Wo hat Giada die Leiterin kennengelernt?"
@@ -122,7 +128,12 @@
     "Di sabato mattina",
     "Sabato",
     "Saranno il sabato mattina",
-    "Gli incontri saranno il sabato mattina"
+    "Gli incontri saranno il sabato mattina",
+    "Ogni sabato mattina",
+    "Il sabato di mattina",
+    "Tutti i sabati mattina",
+    "Al sabato mattina",
+    "Di sabato, la mattina"
    ],
    "modelAnswer": "Il sabato mattina.",
    "promptHelp": "Wann finden die Treffen statt?"
@@ -134,7 +145,8 @@
    "answer": false,
    "evidence": "Non riceveremo un compenso",
    "promptHelp": "Richtig oder falsch? Giada und die Gruppe bekommen eine Bezahlung.",
-   "explanation": "Falso. Nel testo: «Non riceveremo un compenso». Il centro fornirà i materiali e uno spazio per le prove."
+   "explanation": "Falso. Nel testo: «Non riceveremo un compenso». Il centro fornirà i materiali e uno spazio per le prove.",
+   "explanationHelp": "Falsch. Die Gruppe bekommt kein Geld, sondern Material und einen Raum für die Proben."
   },
   {
    "id": "q1r13",
@@ -163,5 +175,5 @@
   "text": "Cara Sofia,\n\nti scrivo una notizia che forse ti sorprenderà: ho deciso di partecipare al progetto del centro culturale. Non è un corso normale. Un piccolo gruppo preparerà un laboratorio per i bambini del quartiere e io mi occuperò delle storie. Ho conosciuto la responsabile durante la festa della scuola. Le ho raccontato che mi piace scrivere e lei mi ha invitata a un incontro. Non ho accettato subito, perché temevo di non avere abbastanza esperienza. Poi ho parlato con due partecipanti e ho capito che nessuno deve fare tutto da solo.\nIl gruppo comprende sei persone. Due studiano musica, una disegna, un ragazzo sa costruire piccoli oggetti e un’altra partecipante ha già lavorato con i bambini. Io porterò alcuni racconti brevi. Li leggeremo insieme e sceglieremo quelli più adatti. Non useremo tutte le storie: alcune sono troppo lunghe e altre hanno parole difficili. La responsabile ci aiuterà a semplificarle senza perdere il senso.\nGli incontri saranno il sabato mattina. Per me va bene, perché il mio corso di nuoto è al pomeriggio. Non riceveremo un compenso; il centro ci fornirà i materiali e uno spazio per le prove. Prima di cominciare faremo un incontro con gli educatori. Non conosco ancora la data del primo laboratorio, quindi non posso invitarti adesso. Quando avrò il programma definitivo, lo manderò anche a te.\nMi piacerebbe sapere che cosa pensi delle mie storie. Puoi leggere quella che ti ho lasciato ieri e dirmi dove ti annoi oppure non capisci? Non voglio soltanto complimenti: mi servono osservazioni sincere. Se hai tempo, ci incontriamo domenica in biblioteca. Porterò il quaderno e prenderò appunti.\n\nUn abbraccio,\nGiada",
   "origin": "own"
  },
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

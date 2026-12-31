@@ -92,7 +92,7 @@ for (const [g, v] of [['g4', 'altrimenti'], ['g8', 'nemmeno'], ['g2', 'finché']
   ok(/«intesi» = ho sentito/.test(p38) && /«ristettero» = si sono fermati/.test(p38) && /«pigliò» = ha preso/.test(p38) && !/= (sentii|si fermarono|prese)\b/.test(p38), 'N25-08: 038 Glossen');
   ok(/«aperse» = ha aperto/.test(p83) && /si è sentito/.test(p83) && !/= aprì|si sentì/.test(p83), 'N25-08: 083 Glossen');
   // N25-16: 089 „ebbe visto“ erklärt
-  ok(/ebbe visto = aveva visto/.test(Q('g-daje-b1b2-089').prompt), 'N25-16: 089 ebbe visto');
+  ok(/ebbe visto \(trapassato remoto\) = hatte gesehen/.test(Q('g-daje-b1b2-089').prompt), 'N25-16: 089 ebbe visto');
 }
 
 // N25-09 · 177: Terna-Satz wieder da, Zahl als italienische Zahl erkennbar
@@ -154,7 +154,7 @@ const IDS = ['g-daje-202-148', 'g-daje-b1b2-120', 'g-daje-b1b2-099', 'g-it12-les
 for (const id of IDS) {
   const p = byId(id);
   ok(validatePackage(JSON.parse(JSON.stringify(p))).ok, id + ': validatePackage');
-  ok(p.reviewStatus === 'unchecked', id + ': reviewStatus unchecked');
+  ok(['unchecked', 'checked'].includes(p.reviewStatus), id + ': reviewStatus gesetzt');
   ok(!/'/.test(JSON.stringify({ r: p.reading || {}, q: p.questions.map(q => [q.text, q.prompt, q.modelAnswer, q.explanation]) })), id + ': typografische Apostrophe');
 }
 console.log('korrektur25.test: ' + n + ' Prüfungen bestanden');

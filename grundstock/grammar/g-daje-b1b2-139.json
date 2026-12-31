@@ -19,7 +19,7 @@
   },
   {
    "kind": "external",
-   "citation": "Text nach: Voce „Barriera architettonica“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Februar 2026, Version 149512698: https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Descrizione“ und „Il quadro legislativo“, gekürzt, Sätze vereinfacht und umgestellt. Apostrophe typografisch vereinheitlicht. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
+   "citation": "Text nach: Voce „Barriera architettonica“. In: Wikipedia, l’enciclopedia libera (it.wikipedia.org), Bearbeitungsstand 20. Februar 2026, Version 149512698: https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698, abgerufen am 23.12.2026. Autorinnen und Autoren: siehe Versionsgeschichte (https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&action=history). Bearbeitet und vereinfacht für die Übung (daje): Auswahl aus Einleitung, „Descrizione“ und „Il quadro legislativo“, gekürzt, Sätze vereinfacht und umgestellt. Apostrophe typografisch vereinheitlicht. Berichtigt am 31.12.2026 (daje): Sachangaben. Lizenz: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.it). Der bearbeitete Lesetext in diesem Paket steht unter derselben Lizenz (Weitergabe unter gleichen Bedingungen).",
    "url": "https://it.wikipedia.org/w/index.php?title=Barriera_architettonica&oldid=149512698",
    "rights": "cleared",
    "meta": {
@@ -181,7 +181,7 @@
   {
    "id": "q1r6",
    "type": "single_choice",
-   "prompt": "Che cosa devono fare i vecchi edifici?",
+   "prompt": "Che cosa vale per i vecchi edifici?",
    "promptHelp": "Was gilt für alte Gebäude?",
    "options": [
     {
@@ -190,7 +190,7 @@
     },
     {
      "id": "o2",
-     "text": "Devono essere adeguati quando vengono ristrutturati."
+     "text": "Vanno adeguati in caso di ristrutturazione completa."
     },
     {
      "id": "o3",
@@ -198,9 +198,9 @@
     }
    ],
    "correctOptionId": "o2",
-   "evidence": "i vecchi edifici devono essere adeguati quando vengono ristrutturati",
-   "explanation": "Nel testo: «i vecchi edifici devono essere adeguati quando vengono ristrutturati»",
-   "explanationHelp": "Sie müssen bei einer Renovierung angepasst werden."
+   "evidence": "i vecchi edifici devono essere adeguati quando vengono ristrutturati completamente",
+   "explanation": "Nel testo: «i vecchi edifici devono essere adeguati quando vengono ristrutturati completamente»",
+   "explanationHelp": "Bei einer vollständigen Renovierung müssen sie angepasst werden."
   },
   {
    "id": "q1r7",
@@ -229,7 +229,7 @@
  ],
  "reading": {
   "title": "Barriere e accessibilità (da Wikipedia, adattato)",
-  "text": "Una barriera architettonica è qualunque elemento costruttivo che impedisca, limiti o renda difficili gli spostamenti o l’uso di servizi, specialmente per le persone con disabilità o con limitata capacità motoria. Ne consegue che un elemento che non è un ostacolo per una persona può esserlo per un’altra: il concetto di barriera viene percepito in modo diverso da ogni individuo.\n\nLe barriere più note sono scalini, porte strette, pendenze eccessive e spazi ridotti. Ce ne sono però molte meno evidenti: un parapetto «pieno», che impedisce la vista a chi è in carrozzina o è di bassa statura; un bancone del bar troppo alto; un sentiero di ghiaia. Per le persone non vedenti possono essere barriere anche un semaforo senza segnale acustico o un oggetto sporgente. Accanto alle barriere fisiche esistono poi le barriere comunicative, cioè i segnali dell’ambiente che non tutti riescono a percepire, e quelle virtuali, come i siti internet non conformi agli standard di accessibilità.\n\nIn Italia la legge n. 13 del 1989 stabilisce come deve essere garantita l’accessibilità, con particolare attenzione ai luoghi pubblici. Il decreto che la attua distingue tre livelli. L’accessibilità è la possibilità di raggiungere un edificio, di entrarvi agevolmente e di usarne spazi e attrezzature in sicurezza e autonomia. La visitabilità è la possibilità di accedere almeno agli spazi di relazione e a un servizio igienico. L’adattabilità, infine, è la possibilità di modificare lo spazio nel tempo, a costi limitati, per renderlo completamente fruibile.\n\nOgni nuova costruzione deve rispettare queste norme, e i vecchi edifici devono essere adeguati quando vengono ristrutturati. Promuovere l’accessibilità nelle città è essenziale per garantire un’effettiva inclusione di tutte le persone."
+  "text": "Una barriera architettonica è qualunque elemento costruttivo che impedisca, limiti o renda difficili gli spostamenti o l’uso di servizi, specialmente per le persone con disabilità o con limitata capacità motoria. Ne consegue che un elemento che non è un ostacolo per una persona può esserlo per un’altra: il concetto di barriera viene percepito in modo diverso da ogni individuo.\n\nLe barriere più note sono scalini, porte strette, pendenze eccessive e spazi ridotti. Ce ne sono però molte meno evidenti: un parapetto «pieno», che impedisce la vista a chi è in carrozzina o è di bassa statura; un bancone del bar troppo alto; un sentiero di ghiaia. Per le persone non vedenti possono essere barriere anche un semaforo senza segnale acustico o un oggetto sporgente. Accanto alle barriere fisiche esistono poi le barriere comunicative, cioè i segnali dell’ambiente che non tutti riescono a percepire, e quelle virtuali, come i siti internet non conformi agli standard di accessibilità.\n\nIn Italia la legge n. 13 del 1989 stabilisce come deve essere garantita l’accessibilità negli edifici privati, anche in quelli aperti al pubblico. Il decreto che la attua distingue tre livelli. L’accessibilità è la possibilità di raggiungere un edificio, di entrarvi agevolmente e di usarne spazi e attrezzature in sicurezza e autonomia. La visitabilità è la possibilità di accedere almeno agli spazi di relazione e a un servizio igienico. L’adattabilità, infine, è la possibilità di modificare lo spazio nel tempo, a costi limitati, per renderlo completamente fruibile.\n\nOgni nuova costruzione deve rispettare queste norme, e i vecchi edifici devono essere adeguati quando vengono ristrutturati completamente. Promuovere l’accessibilità nelle città è essenziale per garantire un’effettiva inclusione di tutte le persone."
  },
  "reviewStatus": "unchecked"
 }

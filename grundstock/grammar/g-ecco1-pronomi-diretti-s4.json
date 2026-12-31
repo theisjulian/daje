@@ -41,14 +41,14 @@
   "difficulty": "schwer",
   "origin": "own",
   "order": 34,
-  "rule": "I pronomi diretti sostituiscono un **oggetto diretto** (chi? che cosa?) e vanno **prima del verbo**:\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n\n- _Compri la gonna? – Sì, **la** compro._\n- _Vedi Marco? – Sì, **lo** vedo._\n- _Prendi i pomodori? – Sì, **li** prendo._ · _Le mele? – **Le** prendo io._\n- Davanti a vocale: **l’**: _L’aspetto._ · Negazione: _Non **lo** vedo._",
-  "ruleHelp": "Direkte Objektpronomen ersetzen ein **direktes Objekt** (wen? was?) und stehen **vor dem Verb**.\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n_Compri la gonna? – Sì, la compro._ · Vor Vokal: _l’_ (L’aspetto). · Verneinung: _Non lo vedo._"
+  "rule": "I pronomi diretti sostituiscono un **oggetto diretto** (chi? che cosa?) e di solito vanno **prima del verbo**. Con l’infinito e l’imperativo affermativo di tu e voi si uniscono al verbo (vederlo, guardalo, guardatelo):\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n\n- _Compri la gonna? – Sì, **la** compro._\n- _Vedi Marco? – Sì, **lo** vedo._\n- _Prendi i pomodori? – Sì, **li** prendo._ · _Le mele? – **Le** prendo io._\n- Davanti a vocale **lo** e **la** possono diventare **l’**. **Li** e **le** restano interi. Esempi: _L’aspetto. Li aspetto._ · Negazione: _Non **lo** vedo._",
+  "ruleHelp": "Direkte Objektpronomen ersetzen ein **direktes Objekt** (wen? was?) und stehen meist **vor dem Verb**. Beim Infinitiv und beim bejahten Imperativ von tu und voi werden sie angehängt (vederlo, guardalo, guardatelo).\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n_Compri la gonna? – Sì, la compro._ · Vor Vokal können lo und la zu _l’_ werden (L’aspetto). Li und le bleiben unverändert (Li aspetto). · Verneinung: _Non lo vedo._"
  },
  "questions": [
   {
    "id": "q1",
-   "prompt": "Scrivi due indovinelli su un vestito o su un cibo (40–60 parole in tutto). Usa lo, la, li, le al posto del nome. In classe gli altri indovinano.",
-   "promptHelp": "Schreibe zwei Rätsel über ein Kleidungsstück oder ein Lebensmittel (insgesamt 40–60 Wörter). Verwende lo, la, li, le statt des Nomens. In der Klasse raten die anderen.",
+   "prompt": "Scrivi due indovinelli su un capo di abbigliamento, un alimento o una bevanda. Dai almeno tre indizi per ciascuno e scrivi le soluzioni alla fine (40–60 parole in tutto). Al posto del nome scegli ogni volta il pronome adatto tra lo, la, li e le. In classe gli altri indovinano.",
+   "promptHelp": "Schreibe zwei Rätsel über ein Kleidungsstück, ein Lebensmittel oder ein Getränk. Gib jeweils mindestens drei Hinweise und schreibe die Lösungen ans Ende (insgesamt 40–60 Wörter). Wähle statt des Nomens jeweils das passende Pronomen aus lo, la, li und le. In der Klasse raten die anderen.",
    "explanation": "Controlla: (1) **Contenuto:** due indovinelli con almeno tre indizi; la soluzione alla fine. (2) **Pronomi:** lo/la/li/le come il nome (le scarpe → le, il caffè → lo). (3) **Posizione:** il pronome sta prima del verbo (le metto, lo prendo).",
    "explanationHelp": "Prüfe selbst: (1) **Inhalt:** zwei Rätsel mit mindestens drei Hinweisen; die Lösung am Ende. (2) **Pronomen:** lo/la/li/le wie das Nomen (le scarpe → le, il caffè → lo). (3) **Stellung:** Das Pronomen steht vor dem Verb (le metto, lo prendo).",
    "type": "open_answer",
@@ -56,5 +56,5 @@
    "lines": 6
   }
  ],
- "reviewStatus": "unchecked"
+ "reviewStatus": "checked"
 }

@@ -41,8 +41,8 @@
   "difficulty": "mittel",
   "origin": "own",
   "order": 31,
-  "rule": "I pronomi diretti sostituiscono un **oggetto diretto** (chi? che cosa?) e vanno **prima del verbo**:\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n\n- _Compri la gonna? – Sì, **la** compro._\n- _Vedi Marco? – Sì, **lo** vedo._\n- _Prendi i pomodori? – Sì, **li** prendo._ · _Le mele? – **Le** prendo io._\n- Davanti a vocale: **l’**: _L’aspetto._ · Negazione: _Non **lo** vedo._",
-  "ruleHelp": "Direkte Objektpronomen ersetzen ein **direktes Objekt** (wen? was?) und stehen **vor dem Verb**.\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n_Compri la gonna? – Sì, la compro._ · Vor Vokal: _l’_ (L’aspetto). · Verneinung: _Non lo vedo._"
+  "rule": "I pronomi diretti sostituiscono un **oggetto diretto** (chi? che cosa?) e di solito vanno **prima del verbo**. Con l’infinito e l’imperativo affermativo di tu e voi si uniscono al verbo (vederlo, guardalo, guardatelo):\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n\n- _Compri la gonna? – Sì, **la** compro._\n- _Vedi Marco? – Sì, **lo** vedo._\n- _Prendi i pomodori? – Sì, **li** prendo._ · _Le mele? – **Le** prendo io._\n- Davanti a vocale **lo** e **la** possono diventare **l’**. **Li** e **le** restano interi. Esempi: _L’aspetto. Li aspetto._ · Negazione: _Non **lo** vedo._",
+  "ruleHelp": "Direkte Objektpronomen ersetzen ein **direktes Objekt** (wen? was?) und stehen meist **vor dem Verb**. Beim Infinitiv und beim bejahten Imperativ von tu und voi werden sie angehängt (vederlo, guardalo, guardatelo).\n| mi | ti | lo | la | ci | vi | li | le |\n| mich | dich | ihn / es | sie / es | uns | euch | sie (m.) | sie (f.) |\n_Compri la gonna? – Sì, la compro._ · Vor Vokal können lo und la zu _l’_ werden (L’aspetto). Li und le bleiben unverändert (Li aspetto). · Verneinung: _Non lo vedo._"
  },
  "questions": [
   {
