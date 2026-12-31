@@ -1380,9 +1380,11 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     assert.ok(await page.evaluate(() => document.querySelectorAll('.et-zeile .gr-ea').length >= 1));
     await page.evaluate(() => openSettings());
     await page.waitForTimeout(200);
+    await page.click('#look-dialog details[data-falt="Niveau"] summary'); // Build 79: Zeile klappt am Handy auf
     await page.click('#look-dialog [data-niveau="eA"]');
     await page.waitForTimeout(200);
     assert.equal(await page.evaluate(() => abiNiveau()), 'eA');
+    await page.click('#look-dialog details[data-falt="Klasse"] summary'); // Build 79: Zeile klappt am Handy auf
     await page.click('#look-dialog [data-jahrgang="11"]');
     await page.waitForTimeout(200);
     assert.equal(await page.evaluate(() => klassenLernjahr()), 4);

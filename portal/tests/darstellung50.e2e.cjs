@@ -204,7 +204,7 @@ let fehler = 0;
     ['Lehrkraft am Handy: Rückfrage einzeilig, Vertretungsstunde in zwei Spalten, Prüfliste mit eigenem Pfeil', async () => {
       const { ctx, page } = await fresh(390, 844);
       const klick = t => page.evaluate(t => [...document.querySelectorAll('button')].filter(e => e.getClientRects().length).find(e => e.textContent.trim().startsWith(t)).click(), t);
-      await klick('Lehrkräfte');
+      await klick('Ich bin Lehrkraft'); // Build 79: Weg über die Klassenwahl auf der Startseite
       await page.waitForTimeout(400);
       const ja = await page.$eval('dialog[open] [data-frage=ok]', b => { const r = document.createRange(); r.selectNodeContents(b); return r.getClientRects().length; });
       assert.equal(ja, 1, 'Knopf der Rückfrage bricht um');
