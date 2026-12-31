@@ -75,7 +75,8 @@ Object.assign(ICONS, {
   beamer: '<rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M12 16v4M8.5 20.5h7"/>',
   suche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'
 });
-const DAJE_MARK = '<img class="daje-mark" src="assets/daje-icon.svg" alt="" width="20" height="20">';
+// Eigene Fassung ohne Schattenfilter: Safari rastert SVG-Filter in einfacher Auflösung, das Zeichen wäre auf iPhone und iPad unscharf.
+const DAJE_MARK = '<img class="daje-mark" src="assets/daje-zeichen.svg" alt="" width="30" height="30">';
 const icon = name =>
   `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -158,7 +159,8 @@ function setupShell() {
     `<span class="legal-links"><a href="${LEGAL.impressum}" target="_blank" rel="noopener">Impressum</a><button class="quiet" data-legal="recht-datenschutz">Datenschutz</button><button class="quiet" data-nav="quellen">Quellen</button></span>` +
     '<a class="brandmark" href="https://theisapps.de" target="_blank" rel="noopener" aria-label="© 2026 theisapps · theisapps.de"><span>© 2026</span><span id="brand-logo"></span></a>';
 
-  // Kopfzeile: Logo (Handy), Titel, Umschalter, Aktionen
+  // Kopfzeile: Logo (Handy), Titel, Aktionen. Der Umschalter steht nur bei bestätigten Lehrkräften oben (Klasse kann-lehren),
+  // für alle anderen in den Einstellungen: Lernende brauchen ihn nicht, und er führt zu Lösungen.
   const top = document.querySelector('.topbar');
   const actions = top.querySelector('.top-actions');
   const crumb = $('breadcrumb');
@@ -173,7 +175,7 @@ function setupShell() {
   sw.setAttribute('role', 'group');
   sw.setAttribute('aria-label', 'Ansicht wählen');
   sw.innerHTML =
-    '<button data-audience="learn" aria-pressed="true">Lernende</button><button data-audience="teach" aria-pressed="false">Lehrkräfte</button>';
+    `<button data-audience="learn" aria-pressed="true">${icon('profile')}<span>Lernende</span></button><button data-audience="teach" aria-pressed="false">${icon('klassen')}<span>Lehrkräfte</span></button>`;
   top.prepend(brand);
   crumb.after(sw);
   // Suche: am Computer bei den Aktionen oben rechts, auf iPhone/iPad neben dem Umschalter (dort ohne Aktionsleiste)
@@ -183,6 +185,12 @@ function setupShell() {
   searchM.dataset.suOpen = '';
   iconButton(searchM, 'suche', 'Suchen');
   sw.after(searchM);
+  const setM = document.createElement('button');
+  setM.type = 'button';
+  setM.className = 'top-search-m top-set-m';
+  setM.dataset.settingsOpen = '';
+  iconButton(setM, 'einstellungen', 'Einstellungen');
+  searchM.after(setM);
   const search = document.createElement('button');
   search.type = 'button';
   search.dataset.suOpen = '';

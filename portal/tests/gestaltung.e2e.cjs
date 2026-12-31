@@ -105,7 +105,7 @@ async function step(name, fn) {
     await page.addInitScript(FRAGE_JA);
     page.on('dialog', d => d.accept());
     page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
-    const q = opts.app ? '?intro=0&app=' + opts.app : opts.noE2E ? '' : '?intro=0';
+    const q = opts.app ? (opts.noE2E ? '?app=' : '?intro=0&app=') + opts.app : opts.noE2E ? '' : '?intro=0';
     await page.goto(base + q, { waitUntil: 'load' });
     if (!opts.noE2E) await page.waitForFunction(() => document.documentElement.classList.contains('shell-ready') && typeof nav === 'function');
     return { ctx, page };
@@ -143,14 +143,45 @@ async function step(name, fn) {
     await ctx.close();
   });
 
-  // ---------- UI9-22: Startanimation nur beim ersten Start und nach einer neuen Fassung ----------
-  await step('Gestaltung B9: Startanimation nicht nach langer Pause, aber beim ersten Start', async () => {
+  // ---------- Startanimation: Browser einmal je Fassung; App einmal am Tag ganz, danach kurz; Neuladen ohne ----------
+  await step('Gestaltung: Startanimation – Browser einmal, App täglich ganz und danach kurz, „j“ nicht angeschnitten', async () => {
     const lang = Date.now() - 40 * 24 * 3600 * 1000;
-    let { ctx, page } = await open({ noE2E: true, intro: JSON.stringify({ v: 1, t: lang, l: lang }) });
-    assert.equal(await page.evaluate(() => !!document.querySelector('.intro')), false, 'Animation nach 40 Tagen Pause');
-    await ctx.close();
-    ({ ctx, page } = await open({ noE2E: true }));
-    assert.equal(await page.evaluate(() => !!document.querySelector('.intro')), true, 'keine Animation beim ersten Start');
+    const art = page => page.evaluate(() => { const i = document.querySelector('.intro'); return !i ? 'keine' : i.classList.contains('is-kurz') ? 'kurz' : 'ganz'; });
+    const mit = async (opts, soll, was) => {
+      const { ctx, page } = await open({ noE2E: true, ...opts });
+      assert.equal(await art(page), soll, was);
+      if (soll === 'ganz' && !opts.app) {
+        const j = await page.evaluate(() => { const w = document.querySelector('.intro-word'), s = getComputedStyle(w); return { clip: s.overflow, lh: parseFloat(s.lineHeight) / parseFloat(s.fontSize) }; });
+        assert.ok(j.clip === 'visible' && j.lh >= 1.1, 'Unterlänge des „j“ angeschnitten: ' + JSON.stringify(j));
+      }
+      await ctx.close();
+    };
+    await mit({}, 'ganz', 'Browser, erster Start');
+    await mit({ intro: JSON.stringify({ v: 2, t: lang, l: lang }) }, 'keine', 'Browser, gleiche Fassung');
+    await mit({ intro: JSON.stringify({ v: 1, t: lang, l: lang }) }, 'ganz', 'Browser, neue Fassung');
+    await mit({ app: 'hoch', intro: JSON.stringify({ v: 2, t: lang, l: lang }) }, 'ganz', 'App, neuer Tag');
+    await mit({ app: 'hoch', intro: JSON.stringify({ v: 2, t: Date.now(), l: Date.now() }) }, 'kurz', 'App, gleicher Tag');
+  });
+
+  // ---------- Umschalter: nur bestätigte Lehrkräfte sehen ihn oben; sonst in den Einstellungen ----------
+  await step('Gestaltung: Umschalter oben nur für Lehrkräfte, sonst in den Einstellungen; Zeichen ohne SVG-Filter', async () => {
+    const { ctx, page } = await open({ app: 'hoch' });
+    const oben = () => page.evaluate(() => document.querySelector('.topbar .audience-switch').checkVisibility());
+    await page.evaluate(() => nav('start'));
+    assert.equal(await oben(), false, 'Umschalter bei Lernenden sichtbar');
+    await page.click('.topbar .top-set-m');
+    await page.click('#look-dialog .set-rolle[data-audience="teach"]');
+    // Rückfrage „Bist du Lehrkraft?“ beantwortet FRAGE_JA
+    await page.waitForFunction(() => document.querySelector('#look-dialog .set-rolle[data-audience="teach"]')?.getAttribute('aria-pressed') === 'true');
+    await page.evaluate(() => document.getElementById('look-dialog').close());
+    assert.equal(await oben(), true, 'Umschalter fehlt bei der Lehrkraft');
+    await page.click('.topbar [data-audience="learn"]');
+    assert.equal(await oben(), true, 'Umschalter weg nach Blick in die Ansicht der Lernenden');
+    await page.evaluate(() => openSettings());
+    await page.click('#look-dialog .set-rolle[data-audience="learn"]');
+    await page.evaluate(() => document.getElementById('look-dialog').close());
+    assert.equal(await oben(), false, 'Umschalter bleibt nach Wahl „Lernende“ in den Einstellungen');
+    assert.equal(await page.evaluate(async () => (await (await fetch(document.querySelector('.top-brand .daje-mark').src)).text()).includes('filter')), false, 'Zeichen mit SVG-Filter (auf iOS unscharf)');
     await ctx.close();
   });
 

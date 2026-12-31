@@ -692,6 +692,8 @@ function setPortalAudience(value) {
 }
 function applyAudienceLabels() {
   const teacher = portalAudience === 'teach';
+  document.documentElement.classList.toggle('kann-lehren', teacher || !!read('daje-lehrkraft-ok', false));
+  if (document.querySelector('#look-dialog.settings-dialog[open]') && typeof openSettings === 'function') setTimeout(openSettings, 0);
   const titles = {
     start: teacher ? 'Mein Unterricht' : 'Mein Lernbereich',
     hoeren: teacher ? 'Hörmaterial' : 'Hörverstehen',
@@ -892,6 +894,8 @@ function portalClick(e) {
         refreshAudience();
       });
     }
+    // „Lernende“ in den Einstellungen gilt ganz: der Umschalter oben verschwindet wieder
+    if (b.dataset.audience === 'learn') save('daje-lehrkraft-ok', !b.closest('#look-dialog') && portalAudience === 'teach');
     setPortalAudience(b.dataset.audience);
     return refreshAudience();
   }

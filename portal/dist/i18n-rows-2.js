@@ -2248,4 +2248,11 @@ UI_ROWS_EXTRA.push(
   ["Abends lernen, am nächsten Morgen kurz wiederholen", "Impara la sera, ripassa brevemente la mattina dopo", "Learn in the evening, review briefly the next morning", "Apprends le soir, révise brièvement le lendemain matin", "Studia la sera e ripassa un po’ la mattina dopo"],
   ["Nach ein paar Tagen noch einmal", "Ancora una volta dopo qualche giorno", "Once more after a few days", "Encore une fois après quelques jours", "Ancora dopo alcuni giorni"],
   ["Vor einem Test: jedes Wort schreiben, bis alles sitzt", "Prima di una verifica: scrivi ogni parola finché le sai tutte", "Before a test: write every word until you know them all", "Avant un test : écris chaque mot jusqu’à tout savoir", "Prima di una verifica: scrivi ogni parola finché le sai tutte"],
+  ["Ich bin Lehrkraft", "Sono insegnante", "I am a teacher", "Je suis enseignant·e", "Sono insegnante"],
+  ["Aussehen", "Aspetto", "Appearance", "Apparence", "Aspetto"],
+  ["Anweisungen", "Consegne", "Instructions", "Consignes", "Consegne"],
+  ["üben und wiederholen", "esercitarsi e ripassare", "practise and review", "s’entraîner et réviser", "esercitarsi e ripassare"],
+  ["mit Lösungen und Material", "con soluzioni e materiali", "with answers and materials", "avec corrigés et supports", "con soluzioni e materiali"],
+  ["Wörter pro Tag", "parole al giorno", "words per day", "mots par jour", "parole al giorno"],
+  ["wählen", "scegli", "choose", "choisir", "scegli"]
 );

@@ -83,7 +83,7 @@ Wie in `START-ANIMATION.md`: `LaunchScreen.storyboard` zeigt den Verlauf (`Splas
 1366×1366 @2x) und das Icon (`SplashIcon`, hell und dunkel, mit Schatten) in der Mitte des sicheren Bereichs, Größe
 1,32 × clamp(104, 27 % der kürzeren Seite, 208) pt – genau der erste Frame der App-Fassung von `intro.js`. Das
 Splash-Plugin hält dieses Bild (`launchAutoHide: false`), bis `intro.js` im ersten Animationsframe
-`SplashScreen.hide({ fadeOutDuration: 0 })` ruft. Läuft keine Animation (schon gesehen), blendet `native.js` den Splash
+`SplashScreen.hide({ fadeOutDuration: 0 })` ruft. Läuft keine Animation (Neuladen in derselben Sitzung, Aufgabenlink), blendet `native.js` den Splash
 nach dem ersten Aufbau in 220 ms aus. Sicherheitsnetz nach 4 s.
 
 Ohne Bundler gibt es kein `@capacitor/core` im Web-Code: `native.js` legt `Capacitor.Plugins.<Name>` als schlanke
@@ -120,7 +120,7 @@ Video (öffnet die Safari-Ansicht). Auf einem echten Gerät prüfen (siehe Risik
 3. Nach ca. 15–25 min Lauf und 5–30 min Verarbeitung bei Apple: App Store Connect → TestFlight. Interne Tester bekommen
    den Build sofort, externe nach kurzer Beta-Prüfung.
 4. Für den Store: In App Store Connect eine Version anlegen, den Build wählen, „Zur Prüfung einreichen“.
-5. Bei spürbaren Neuerungen `VERSION` in `portal/dist/intro.js` erhöhen (dann sehen alle die Startanimation einmal).
+5. Bei spürbaren Neuerungen `VERSION` in `portal/dist/intro.js` erhöhen (dann sehen alle die Startanimation; in der App kommt sie ohnehin einmal am Tag).
 
 Die Build-Nummer muss je Version steigen; `github.run_number` steigt immer. Ein erneuter Versuch desselben Laufs
 („Re-run“) nach erfolgreichem Upload würde dieselbe Nummer noch einmal schicken und von Apple abgelehnt – dann neu starten.

@@ -132,7 +132,7 @@ function writeSet(dir, contents, files) {
         const st = document.createElement('style');
         st.textContent = 'html,body,.intro{background:transparent!important}body>*:not(.intro){visibility:hidden!important}';
         document.head.append(st);
-        intro.querySelectorAll('.intro-bg, .intro-splash, .intro-copy').forEach(n => (n.style.visibility = 'hidden'));
+        intro.querySelectorAll('.intro-bg, .intro-splash, .intro-copy, .intro-abend, .intro-szene').forEach(n => (n.style.visibility = 'hidden'));
         const r = intro.querySelector('.intro-mark').getBoundingClientRect();
         const side = r.width * pad;
         return { x: r.left + r.width / 2 - side / 2, y: r.top + r.height / 2 - side / 2, width: side, height: side, s: r.width };

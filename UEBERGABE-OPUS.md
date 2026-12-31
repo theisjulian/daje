@@ -2351,3 +2351,12 @@ Regeln: `R47` und „Inhalt“/„Daten“ in druck.e2e.
 - **Abitur:** Kolloquium (zwei Teile zu etwa 15 Minuten, Sprache 60 %, Inhalt 40 %) und Textlängen (höchstens 800 Wörter gA, 1000 eA) nach den ISB-Blättern „Übersicht“ und „Hinweise zur mündlichen Prüfung“, Stand Juni 2025.
 - **Vertragsgrenze:** höchstens 20 `acceptedAnswers` je Tabellenzelle, sonst bricht `bundle_stock.cjs` ab.
 - Weiterhin offen: 7 Wortlisten (`it-redemittel-*`, `it-glossario-*`) und die Hörübungen, die mit der Aufnahme verglichen werden müssen.
+
+## Build 79 (31.12.2026): Startanimation, Kopfzeile, App-Leiste, Einstellungen
+
+- **Startanimation** neu (`VERSION` 2): Rom im Abendlicht, „j“ vollständig, in der App täglich einmal ganz, danach kurz. Alles in `uebergabe/START-ANIMATION.md`. Startbilder mit `ios-app/scripts/icons.cjs` neu erzeugt.
+- **Zeichen in der Kopfzeile:** `assets/daje-zeichen.svg` ohne SVG-Filter (Safari rastert Filter in einfacher Auflösung, daher unscharf). `daje-icon.svg` bleibt für große Darstellungen.
+- **Umschalter Lernende/Lehrkräfte:** oben nur auf bestätigten Lehrkraft-Geräten (`html.kann-lehren`: Lehrkraft-Ansicht aktiv oder `daje-lehrkraft-ok`). Sonst in den Einstellungen („Ansicht“) und als „Ich bin Lehrkraft“ auf der Startseite bei der Klassenwahl. „Lernende“ in den Einstellungen nimmt den Umschalter oben wieder weg, der Umschalter oben selbst nicht.
+- **App-Leiste:** gleitende Kapsel über `--tab` (CSS `:has`), Lesbarkeit durch dichteren Grund.
+- **Einstellungen:** Konto, Ansicht, Üben, Aussehen, Sprache, Rechtliches; Zeilen mit Symbol (`ZEILE`). Unter 600 px zeigt jede Zeile den Wert und klappt auf (`details name=einstellung`).
+- Tests: `gestaltung.e2e.cjs` (Startanimation, Umschalter).

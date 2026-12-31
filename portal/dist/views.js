@@ -490,7 +490,7 @@ const jgGewaehlt = () => {
     return true;
   }
 };
-const jgWahlHTML = () => `<section class="jg-wahl glass" aria-labelledby="jg-h"><div><h2 id="jg-h">In welcher Klasse bist du?</h2><p class="small muted">Dann passen Grammatik und Verben zu deinem Lernjahr. Ändern kannst du das jederzeit.</p></div><div class="chip-row" role="group" aria-label="Klasse">${[8, 9, 10, 11, 12, 13].map(k => `<button type="button" class="chip" data-jahrgang="${k}">Klasse ${k}</button>`).join('')}</div></section>`;
+const jgWahlHTML = () => `<section class="jg-wahl glass" aria-labelledby="jg-h"><div><h2 id="jg-h">In welcher Klasse bist du?</h2><p class="small muted">Dann passen Grammatik und Verben zu deinem Lernjahr. Ändern kannst du das jederzeit.</p></div><div class="chip-row" role="group" aria-label="Klasse">${[8, 9, 10, 11, 12, 13].map(k => `<button type="button" class="chip" data-jahrgang="${k}">Klasse ${k}</button>`).join('')}</div><button type="button" class="quiet jg-lehr" data-audience="teach">Ich bin Lehrkraft</button></section>`;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-jahrgang]');
   if (!b) return;

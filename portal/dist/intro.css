@@ -1,30 +1,16 @@
 /*
  * daje · Startanimation (gehört zu intro.js). Eigene Datei, damit app.css unberührt bleibt.
- * Zeitleiste ab Start (ms):
- *   Icon 0–560 · d-Stamm 80–380 · d-Bogen 200–660 · Punkt fällt und federt 540–1180 (Aufprall ≈ 780, Lichtblitz)
- *   Stapel hebt sich 880–1500 · „daje“ 940–1805 · Lautschrift mit Haarlinien 1160–1720
- *   „Römisch für dai!“ 1300 · „Los!“ 1400 · „Auf geht’s!“ 1520 · „Komm schon!“ 1640 (je 520)
- *   Abgang 2150–2710: Icon fliegt an seinen Platz in der App, Fläche und Schrift blenden über.
- * Alle Bewegungen mit Kurve (Einstieg cubic-bezier(.2,.8,.2,1), Punkt mit Schwerkraft und Feder), nichts linear.
+ * Abendhimmel über Rom in den Icon-Farben, in Hell und Dunkel gleich; er schließt nahtlos an den nativen Startbildschirm an.
+ * Zeitleiste in der App (ms): Punkt hüpft 60–640 · Sonne sinkt 0–2000 · Rom steigt auf 80–1080 · Stapel hebt sich 240–900 ·
+ *   „daje“ 420–1100 · Lautschrift 640 · „Römisch für dai!“ 780 · Bedeutungen 900/1010/1120 · Abgang 2060–2580.
+ * Im Web zeichnet sich vorher das „d“ (0–420), alles Weitere folgt 140 ms später. Kurzer Auftakt: 620 + 520 ms, ohne Text.
  */
 .intro {
   --s: clamp(104px, 27vmin, 208px);
-  --base: #f8f4fb;
-  --ink: #1f1452;
-  --muted: #5b4f7e;
-  --soft: #46396f;
-  --ipa: #6f2a85;
-  --rule: rgba(111, 42, 133, 0.35);
-  --accent: linear-gradient(95deg, #7b2b8e, #e0506a);
-  --aura-a: rgba(123, 43, 142, 0.2);
-  --aura-b: rgba(255, 170, 98, 0.46);
-  --aura-c: rgba(234, 90, 108, 0.2);
-  --halo: rgba(234, 90, 108, 0.34);
-  --flash: rgba(255, 226, 190, 0.95);
-  --shadow: rgba(42, 20, 90, 0.42);
-  --word: linear-gradient(100deg, #2a1d6a 6%, #7b2b8e 50%, #e0506a 96%);
+  --t: 140ms;
+  --gold: #ffd08a;
   --e-in: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --e-move: cubic-bezier(0.65, 0, 0.25, 1);
+  --e-move: cubic-bezier(0.6, 0, 0.2, 1);
   position: fixed;
   inset: 0;
   z-index: 2147483000;
@@ -32,28 +18,15 @@
   place-items: center;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow: hidden;
-  color: var(--ink);
+  color: #fff;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
 }
-.intro[data-tone='dark'] {
-  --base: #110a2b;
-  --ink: #fbf7ff;
-  --muted: #c3b6e6;
-  --soft: #e6dcf8;
-  --ipa: #ffc983;
-  --rule: rgba(255, 201, 131, 0.4);
-  --accent: linear-gradient(95deg, #ffd7a8, #ff8d9b);
-  --aura-a: rgba(123, 43, 142, 0.62);
-  --aura-b: rgba(234, 90, 108, 0.34);
-  --aura-c: rgba(255, 170, 98, 0.2);
-  --halo: rgba(234, 90, 108, 0.5);
-  --flash: rgba(255, 214, 170, 0.85);
-  --shadow: rgba(0, 0, 0, 0.6);
-  --word: linear-gradient(100deg, #ffffff 8%, #ffe2d4 48%, #ffb46a 96%);
+.intro.is-native {
+  --t: 0ms;
 }
 .intro p {
   margin: 0;
@@ -70,76 +43,72 @@
   white-space: nowrap;
 }
 
-/* ---------- Grund: ruhiger Sonnenuntergang in den Icon-Farben, langsam treibend ---------- */
-.intro-bg {
+/* ---------- Himmel: genau der Verlauf des nativen Startbildschirms, darüber zieht langsam der Abend auf ---------- */
+.intro-splash,
+.intro-abend,
+.intro-szene {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background: var(--base);
 }
-.intro-aura {
-  position: absolute;
-  width: 95vmax;
-  height: 95vmax;
-  border-radius: 50%;
-  will-change: transform;
-}
-.intro-aura.a {
-  left: -48vmax;
-  top: -52vmax;
-  background: radial-gradient(closest-side, var(--aura-a), transparent);
-  animation: intro-drift-a 7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-.intro-aura.b {
-  right: -42vmax;
-  bottom: -50vmax;
-  background: radial-gradient(closest-side, var(--aura-b), transparent);
-  animation:
-    intro-drift-b 6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
-    intro-warm 2.2s var(--e-in) both;
-}
-.intro-aura.c {
-  right: -60vmax;
-  top: -10vmax;
-  background: radial-gradient(closest-side, var(--aura-c), transparent);
-  animation: intro-drift-c 8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-@keyframes intro-drift-a {
-  to {
-    transform: translate(9vmax, 6vmax) scale(1.08);
-  }
-}
-@keyframes intro-drift-b {
-  to {
-    transform: translate(-8vmax, -7vmax) scale(1.12);
-  }
-}
-@keyframes intro-drift-c {
-  to {
-    transform: translate(-10vmax, 8vmax);
-  }
-}
-/* Die Sonne „geht unter“: das warme Licht unten rechts wird während der Animation kräftiger. */
-@keyframes intro-warm {
-  from {
-    opacity: 0.45;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Vollfläche im Icon-Verlauf: nur in der App sichtbar, als nahtlose Fortsetzung des nativen Splashs. */
 .intro-splash {
-  position: absolute;
-  inset: 0;
-  display: none;
   background:
     radial-gradient(62% 52% at 80% 92%, rgba(255, 180, 106, 0.9), rgba(255, 180, 106, 0) 100%),
     linear-gradient(160deg, #2a1d6a 0%, #7b2b8e 52%, #ea5a6c 100%);
 }
-.intro.is-native .intro-splash {
-  display: block;
+.intro-abend {
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(20, 10, 58, 0.5) 0%, rgba(36, 12, 74, 0.5) 62%, rgba(60, 14, 78, 0.12) 82%, rgba(60, 14, 78, 0) 100%);
+}
+.intro[data-tone='dark'] .intro-abend {
+  background: linear-gradient(180deg, rgba(12, 6, 38, 0.68) 0%, rgba(24, 8, 54, 0.62) 62%, rgba(40, 10, 60, 0.32) 82%, rgba(40, 10, 60, 0.2) 100%);
+}
+
+/* ---------- Rom im Gegenlicht ---------- */
+.intro-szene {
+  --h: clamp(150px, 25vh, 300px);
+  overflow: hidden;
+}
+.intro-rom {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  height: var(--h);
+  width: calc(var(--h) * 4);
+  margin-left: calc(var(--h) * -2);
+  overflow: visible;
+}
+.intro-fern {
+  fill: #6a2470;
+  opacity: 0;
+}
+.intro-nah {
+  fill: #2a1250;
+  opacity: 0;
+}
+.intro[data-tone='dark'] .intro-fern {
+  fill: #4b1a5c;
+}
+.intro[data-tone='dark'] .intro-nah {
+  fill: #180a36;
+}
+/* Die Sonne: derselbe goldene Punkt wie im Icon, groß und weich, zwischen Kolosseum und Kuppel */
+.intro-sonne {
+  position: absolute;
+  left: calc(50% + var(--h) * 0.2);
+  bottom: calc(var(--h) * 0.27);
+  width: calc(var(--h) * 0.48);
+  height: calc(var(--h) * 0.48);
+  margin-left: calc(var(--h) * -0.24);
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #fff0c8, #ffcf7e 48%, #ffab55);
+  opacity: 0;
+}
+.intro-sonne::before {
+  content: '';
+  position: absolute;
+  inset: -170%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 196, 120, 0.62), rgba(255, 150, 100, 0.22) 45%, rgba(255, 140, 100, 0));
 }
 
 /* ---------- Bühne ---------- */
@@ -149,10 +118,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 24px 16px;
+  padding: 0 16px;
+  /* etwas über der Mitte: unten steht Rom */
+  margin-bottom: clamp(64px, 15vh, 190px);
 }
 /* Vor dem Start steht das Icon genau in der Bildmitte (wie der native Splash). */
-.intro:not(.is-playing) .intro-stage {
+.intro:not(.is-playing) .intro-stage,
+.intro.is-kurz .intro-stage {
   transform: translateY(var(--lift, 0));
 }
 .intro-mark {
@@ -160,17 +132,18 @@
   width: var(--s);
   height: var(--s);
 }
-/* Farbiges Leuchten hinter dem Icon */
+/* Warmes Leuchten hinter dem Icon */
 .intro-mark::before {
   content: '';
   position: absolute;
-  inset: -55%;
+  inset: -60%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--halo), transparent);
+  background: radial-gradient(closest-side, rgba(255, 170, 130, 0.42), transparent);
   opacity: 0;
 }
 /* Weicher Schlagschatten wie bei iOS-Icons (Verlauf statt Filter, damit die Bewegung flüssig bleibt) */
 .intro-shadow {
+  --shadow: rgba(42, 20, 90, 0.42);
   position: absolute;
   left: 8%;
   right: 8%;
@@ -180,16 +153,19 @@
   background: radial-gradient(closest-side, var(--shadow), transparent);
   opacity: 0;
 }
+.intro[data-tone='dark'] .intro-shadow {
+  --shadow: rgba(0, 0, 0, 0.6);
+}
 /* Lichtblitz, wenn der Punkt landet */
 .intro-flash {
   position: absolute;
-  left: 50%;
-  top: 30%;
-  width: 150%;
-  height: 150%;
-  margin: -75% 0 0 -75%;
+  left: 71%;
+  top: 27%;
+  width: 90%;
+  height: 90%;
+  margin: -45% 0 0 -45%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, var(--flash), rgba(255, 190, 120, 0.25) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(255, 232, 190, 0.9), rgba(255, 190, 120, 0.25) 55%, transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -214,54 +190,49 @@
 
 /* ---------- Schrift ---------- */
 .intro-copy {
-  margin-top: clamp(20px, 3.6vh, 34px);
+  margin-top: clamp(16px, 3vh, 32px);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+.intro.is-kurz .intro-copy {
+  visibility: hidden;
+}
 .intro-word {
   font-family: SG, 'Space Grotesk', system-ui, sans-serif;
   font-weight: 600;
-  font-size: clamp(64px, 19vmin, 156px);
-  line-height: 0.9;
-  letter-spacing: -0.042em;
-  /* optischer Ausgleich: die Unterlänge des j zieht das Wort nach unten, das negative Laufweite-Ende nach links */
-  padding: 0 0.02em 0.1em 0.06em;
+  font-size: clamp(76px, 22vmin, 176px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  padding-left: 0.045em;
   white-space: nowrap;
 }
 .intro-word span {
   display: inline-block;
-  background: var(--word);
-  background-size: 4.1ch 100%;
-  background-position: calc(var(--i) * -0.98ch) 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #fff;
   opacity: 0;
 }
 .intro-ipa {
-  margin-top: clamp(8px, 1.4vh, 14px);
   display: flex;
   align-items: center;
   gap: 14px;
-  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, 'DejaVu Sans Mono', Consolas, monospace;
-  font-size: clamp(18px, 2.2vmin + 10px, 30px);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--ipa);
+  font-family: -apple-system, system-ui, 'Segoe UI', Roboto, 'DejaVu Sans', sans-serif;
+  font-size: clamp(19px, 2.2vmin + 11px, 32px);
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  color: var(--gold);
 }
 .intro-ipa > span {
   opacity: 0;
 }
 .intro-ipa-b {
-  opacity: 0.5;
+  opacity: 0.6;
 }
 .intro-rule {
   display: block;
-  width: clamp(22px, 5vmin, 40px);
+  width: clamp(24px, 6vmin, 48px);
   height: 1px;
-  background: var(--rule);
+  background: rgba(255, 208, 138, 0.55);
   transform: scaleX(0);
 }
 .intro-rule:first-child {
@@ -271,103 +242,164 @@
   transform-origin: 0 50%;
 }
 .intro-mean {
-  margin-top: clamp(18px, 3.2vh, 30px);
+  margin-top: clamp(16px, 3vh, 32px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1vh, 10px);
+  gap: clamp(3px, 0.8vh, 8px);
 }
 .intro-eyebrow {
   font-family: Inter, -apple-system, system-ui, sans-serif;
-  font-size: clamp(13px, 1.1vmin + 9px, 19px);
+  font-size: clamp(16px, 1.2vmin + 11px, 23px);
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.9);
   opacity: 0;
 }
 .intro-eyebrow i {
   font-family: Lora, Georgia, serif;
   font-style: italic;
   font-weight: 600;
-  color: var(--ink);
+  color: #fff;
 }
 .intro-gloss {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  flex-wrap: wrap;
+  gap: 0.6em;
   font-family: Lora, Georgia, 'Times New Roman', serif;
   font-style: italic;
-  line-height: 1.25;
+  font-size: clamp(18px, 2.4vmin + 9px, 32px);
+  line-height: 1.3;
   white-space: nowrap;
 }
 .intro-gloss > span {
   display: inline-block;
   opacity: 0;
-  color: var(--soft);
-  font-size: clamp(17px, 2.4vmin + 8px, 30px);
 }
 .intro-gloss .g2 {
-  margin: 0 0.55em;
-  font-size: clamp(23px, 3.2vmin + 11px, 40px);
+  font-size: 1.32em;
   font-weight: 600;
-  background: var(--accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  padding: 0 0.08em;
+  color: var(--gold);
+}
+/* iPhone quer: weniger Höhe, Rom bleibt ein schmaler Streifen */
+@media (max-height: 480px) {
+  .intro-szene {
+    --h: 78px;
+  }
+  .intro-stage {
+    margin-bottom: 44px;
+  }
+  .intro-copy {
+    margin-top: 4px;
+  }
+  .intro-word {
+    font-size: 68px;
+    line-height: 1.08;
+  }
+  .intro-mean {
+    margin-top: 2px;
+    gap: 0;
+  }
 }
 
-/* ---------- Ablauf im Web ---------- */
+/* ---------- Ablauf ---------- */
+.intro.is-playing .intro-abend {
+  animation: intro-fadein 1100ms cubic-bezier(0.3, 0, 0.4, 1) 80ms both;
+}
+.intro.is-playing .intro-sonne {
+  animation:
+    intro-fadein 700ms ease-out both,
+    intro-sinken 2300ms cubic-bezier(0.3, 0.3, 0.3, 1) both;
+}
+.intro.is-playing .intro-fern {
+  animation: intro-fern 1100ms var(--e-in) 60ms both;
+}
+.intro.is-playing .intro-nah {
+  animation: intro-nah 1100ms var(--e-in) 140ms both;
+}
 .intro.is-playing .intro-stage {
-  animation: intro-lift 620ms var(--e-move) 880ms both;
+  animation: intro-lift 680ms var(--e-move) calc(var(--t) * 2 + 240ms) both;
 }
 .intro.is-playing .intro-icon {
-  animation: intro-tile 560ms var(--e-in) both;
+  animation: intro-tile 480ms var(--e-in) both;
 }
 .intro.is-playing .intro-shadow {
-  animation: intro-fadein 700ms var(--e-in) 120ms both;
+  animation: intro-fadein 600ms var(--e-in) 60ms both;
 }
 .intro.is-playing .intro-mark::before {
-  animation:
-    intro-halo 1000ms var(--e-in) 200ms both,
-    intro-breathe 2.4s cubic-bezier(0.45, 0, 0.55, 1) 1200ms infinite alternate;
+  animation: intro-halo 1000ms var(--e-in) 200ms both;
 }
 .intro.is-playing .intro-stem {
-  animation: intro-draw 300ms cubic-bezier(0.5, 0, 0.25, 1) 80ms both;
+  animation: intro-draw 260ms cubic-bezier(0.5, 0, 0.25, 1) 40ms both;
 }
 .intro.is-playing .intro-bowl {
-  animation: intro-draw 460ms cubic-bezier(0.45, 0.05, 0.25, 1) 200ms both;
+  animation: intro-draw 380ms cubic-bezier(0.45, 0.05, 0.25, 1) 120ms both;
 }
 .intro.is-playing .intro-dot {
-  animation: intro-drop 640ms ease 540ms both;
+  animation: intro-drop 640ms ease 340ms both;
 }
 .intro.is-playing .intro-flash {
-  animation: intro-flash 560ms var(--e-in) 760ms both;
+  animation: intro-flash 520ms var(--e-in) 570ms both;
 }
 .intro.is-playing .intro-word span {
-  animation: intro-letter 700ms var(--e-in) calc(940ms + var(--i) * 55ms) both;
+  animation: intro-letter 640ms var(--e-in) calc(var(--t) * 2 + 420ms + var(--i) * 45ms) both;
 }
 .intro.is-playing .intro-rule {
-  animation: intro-rule 560ms var(--e-in) 1160ms both;
+  animation: intro-rule 560ms var(--e-in) calc(var(--t) + 660ms) both;
 }
 .intro.is-playing .intro-ipa > span {
-  animation: intro-rise 520ms var(--e-in) 1200ms both;
+  animation: intro-rise 480ms var(--e-in) calc(var(--t) + 640ms) both;
 }
 .intro.is-playing .intro-eyebrow {
-  animation: intro-rise 520ms var(--e-in) 1300ms both;
+  animation: intro-rise 480ms var(--e-in) calc(var(--t) + 780ms) both;
 }
 .intro.is-playing .intro-gloss .g1 {
-  animation: intro-rise 520ms var(--e-in) 1400ms both;
+  animation: intro-rise 480ms var(--e-in) calc(var(--t) + 900ms) both;
 }
 .intro.is-playing .intro-gloss .g2 {
-  animation: intro-pop 600ms var(--e-in) 1520ms both;
+  animation: intro-rise 480ms var(--e-in) calc(var(--t) + 1010ms) both;
 }
 .intro.is-playing .intro-gloss .g3 {
-  animation: intro-rise 520ms var(--e-in) 1640ms both;
+  animation: intro-rise 480ms var(--e-in) calc(var(--t) + 1120ms) both;
 }
-
+@keyframes intro-sinken {
+  from {
+    transform: translateY(-85%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-fern {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-nah {
+  from {
+    opacity: 0;
+    transform: translateY(96px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.34em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes intro-tile {
   from {
     opacity: 0;
@@ -394,11 +426,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes intro-breathe {
-  to {
-    transform: scale(1.08);
   }
 }
 @keyframes intro-draw {
@@ -474,16 +501,6 @@
     transform: none;
   }
 }
-@keyframes intro-letter {
-  from {
-    opacity: 0;
-    transform: translateY(0.38em) rotate(5deg) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes intro-rule {
   to {
     transform: none;
@@ -499,22 +516,8 @@
     transform: none;
   }
 }
-@keyframes intro-pop {
-  0% {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-1px) scale(1.03);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-/* ---------- Ablauf in der App (nach dem nativen Splash): d steht schon, Verlauf zieht sich zurück ---------- */
+/* ---------- In der App (nach dem nativen Splash): das „d“ steht schon, der Punkt hüpft einmal ---------- */
 .intro.is-native .intro-bowl,
 .intro.is-native .intro-stem,
 .intro.is-native .intro-dot,
@@ -528,38 +531,11 @@
 .intro.is-native.is-playing .intro-shadow {
   animation: none;
 }
-.intro.is-native.is-playing .intro-splash {
-  animation: intro-fade 560ms var(--e-move) both;
-}
 .intro.is-native.is-playing .intro-dot {
-  animation: intro-hop 600ms ease 260ms both;
+  animation: intro-hop 580ms ease 60ms both;
 }
 .intro.is-native.is-playing .intro-flash {
-  animation-delay: 560ms;
-}
-.intro.is-native.is-playing .intro-stage {
-  animation-delay: 560ms;
-}
-.intro.is-native.is-playing .intro-word span {
-  animation-delay: calc(620ms + var(--i) * 55ms);
-}
-.intro.is-native.is-playing .intro-rule {
-  animation-delay: 840ms;
-}
-.intro.is-native.is-playing .intro-ipa > span {
-  animation-delay: 880ms;
-}
-.intro.is-native.is-playing .intro-eyebrow {
-  animation-delay: 980ms;
-}
-.intro.is-native.is-playing .intro-gloss .g1 {
-  animation-delay: 1080ms;
-}
-.intro.is-native.is-playing .intro-gloss .g2 {
-  animation-delay: 1200ms;
-}
-.intro.is-native.is-playing .intro-gloss .g3 {
-  animation-delay: 1320ms;
+  animation-delay: 420ms;
 }
 @keyframes intro-hop {
   0% {
@@ -586,14 +562,29 @@
   }
 }
 
+/* Kurzer Auftakt (weitere Starts am selben Tag): Icon bleibt in der Mitte, Rom steigt schneller auf */
+.intro.is-kurz.is-playing .intro-stage {
+  animation: none;
+}
+.intro.is-kurz.is-playing .intro-abend,
+.intro.is-kurz.is-playing .intro-fern,
+.intro.is-kurz.is-playing .intro-nah {
+  animation-duration: 640ms;
+  animation-delay: 0ms;
+}
+
 /* ---------- Abgang: Überblendung in die App. Das Icon fliegt (intro.js, flyTo) an den Platz des echten Icons
-   und wird dort zu ihm; Grund und Schrift blenden gleichzeitig aus. Ohne Ziel wächst es sanft und verblasst. */
+   und wird dort zu ihm; Himmel und Schrift blenden gleichzeitig aus. Ohne Ziel wächst es sanft und verblasst. */
 .intro.is-leaving {
   pointer-events: none;
 }
-.intro.is-leaving .intro-bg,
-.intro.is-leaving .intro-splash {
-  animation: intro-fade 420ms cubic-bezier(0.4, 0, 0.6, 1) 110ms both;
+.intro.is-leaving .intro-splash,
+.intro.is-leaving .intro-szene {
+  animation: intro-fade 400ms cubic-bezier(0.4, 0, 0.6, 1) 90ms both;
+}
+.intro.is-leaving .intro-abend {
+  opacity: 1;
+  animation: intro-fade 400ms cubic-bezier(0.4, 0, 0.6, 1) 90ms both;
 }
 .intro.is-leaving .intro-copy {
   animation: intro-out 200ms cubic-bezier(0.4, 0, 0.8, 0.6) both;
@@ -627,9 +618,8 @@
   }
 }
 
-/* ---------- Weniger Bewegung: nur ein ruhiges Einblenden, kein Zeichnen, Springen, Treiben oder Fliegen ---------- */
-.intro.is-calm .intro-stage,
-.intro.is-calm:not(.is-playing) .intro-stage {
+/* ---------- Weniger Bewegung: das fertige Bild steht ruhig da, kein Zeichnen, Springen, Steigen oder Fliegen ---------- */
+.intro.is-calm:not(.is-kurz) .intro-stage {
   transform: none;
 }
 .intro.is-calm .intro-bowl,
@@ -640,20 +630,23 @@
 .intro.is-calm .intro-ipa > span,
 .intro.is-calm .intro-eyebrow,
 .intro.is-calm .intro-gloss > span,
-.intro.is-calm .intro-mark::before {
+.intro.is-calm .intro-mark::before,
+.intro.is-calm .intro-sonne,
+.intro.is-calm .intro-fern,
+.intro.is-calm .intro-nah,
+.intro.is-calm .intro-abend {
   opacity: 1;
   stroke-dashoffset: 0;
 }
 .intro.is-calm .intro-rule {
   transform: none;
 }
+.intro.is-calm.is-playing .intro-stage,
 .intro.is-calm .intro-stage *,
-.intro.is-calm .intro-mark::before,
-.intro.is-calm .intro-aura {
+.intro.is-calm .intro-szene *,
+.intro.is-calm .intro-abend,
+.intro.is-calm .intro-mark::before {
   animation: none !important;
-}
-.intro.is-calm.is-playing .intro-stage {
-  animation: none;
 }
 .intro.is-calm {
   animation: intro-in 240ms ease-out both;
@@ -661,8 +654,11 @@
 .intro.is-calm.is-native {
   animation: none;
 }
-.intro.is-calm.is-native.is-playing .intro-splash {
-  animation: intro-fade 300ms ease-out both;
+/* In der App: erst der native Startbildschirm, dann blendet das fertige Bild ruhig darüber */
+.intro.is-calm.is-native.is-playing .intro-abend,
+.intro.is-calm.is-native.is-playing .intro-szene,
+.intro.is-calm.is-native.is-playing .intro-copy {
+  animation: intro-in 400ms ease-out both !important;
 }
 .intro.is-calm.is-skipping {
   animation: intro-fade 280ms ease-out both;

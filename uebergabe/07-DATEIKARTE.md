@@ -86,8 +86,8 @@ Startanimation (22.12.2026, eigene Dateien neben app.css; Beschreibung und Über
 
 | Datei | Bytes | Funktionen oder Daten |
 | --- | ---: | --- |
-| dist/intro.js | 11927 | Startanimation „Was heißt daje?“: decide (wann sie kommt, Schlüssel daje-intro-v1), findTarget, flyTo, leave, finish, start; läuft synchron gleich nach `<body>` |
-| dist/intro.css | 16650 | Gestaltung und Zeitleiste der Startanimation (Web, nativ nach dem Splash, weniger Bewegung, Druck) |
+| dist/intro.js | 15286 | Startanimation „Was heißt daje?“: decide (wann sie kommt, Schlüssel daje-intro-v1), findTarget, flyTo, leave, finish, start; läuft synchron gleich nach `<body>` |
+| dist/intro.css | 16343 | Gestaltung und Zeitleiste der Startanimation (Web, nativ nach dem Splash, weniger Bewegung, Druck) |
 
 Neue Dateien für Ladezeit und Offline-Betrieb (22.12.2026):
 

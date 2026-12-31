@@ -110,6 +110,8 @@ async function step(name, fn) {
     if (!opts.guest) await ctx.addInitScript(() => (window.DAJE_E2E = true));
     const page = await ctx.newPage();
     await page.addInitScript(FRAGE_JA);
+    // Umschalter in der Kopfzeile gibt es nur auf Geräten einer Lehrkraft; der Weg dorthin steht in gestaltung.e2e.cjs
+    await page.addInitScript(() => localStorage.setItem('daje-lehrkraft-ok', 'true'));
     page.on('dialog', d => d.accept());
     page.on('pageerror', e => problems.push('Seitenfehler: ' + e.message));
     page.on('console', m => {
@@ -291,7 +293,7 @@ async function step(name, fn) {
 
   await step('Lehrkraftansicht: Druckvorschau für Aufgaben und Lösungen', async () => {
     await dp.goto(base + '?hoeren=it-torino-demo', { waitUntil: 'networkidle' });
-    const btn = dp.locator('[data-audience]').first();
+    const btn = dp.locator('.topbar [data-audience]').first();
     if (await btn.count()) await btn.click();
     const hasTeach = await dp.evaluate(
       () => typeof showTeaching === 'function' && typeof printTeaching === 'function'
@@ -325,16 +327,16 @@ async function step(name, fn) {
 
   await step('Umschalter Lernende/Lehrkräfte ändert Ansicht und bleibt gespeichert', async () => {
     await dp.goto(base, { waitUntil: 'networkidle' });
-    assert.equal(await dp.getAttribute('button[data-audience="learn"]', 'aria-pressed'), 'true');
-    await dp.click('button[data-audience="teach"]');
+    assert.equal(await dp.getAttribute('.topbar button[data-audience="learn"]', 'aria-pressed'), 'true');
+    await dp.click('.topbar button[data-audience="teach"]');
     assert.match(await dp.textContent('main'), /Stunde vorbereiten, Klasse starten/);
     await dp.reload({ waitUntil: 'networkidle' });
-    assert.equal(await dp.getAttribute('button[data-audience="teach"]', 'aria-pressed'), 'true');
+    assert.equal(await dp.getAttribute('.topbar button[data-audience="teach"]', 'aria-pressed'), 'true');
     await dp.goto(base + '?hoeren=it-torino-demo', { waitUntil: 'networkidle' });
     assert.ok(await dp.locator('[data-portal="toggle-key"]').isVisible());
     await dp.click('[data-portal="toggle-key"]');
     assert.ok((await dp.locator('.q-key').count()) >= 4);
-    await dp.click('button[data-audience="learn"]');
+    await dp.click('.topbar button[data-audience="learn"]');
     assert.equal(await dp.locator('.q-key').count(), 0);
   });
 
@@ -344,14 +346,14 @@ async function step(name, fn) {
     // Build 27 (D26-06): Lernende sehen Suche und Filter erst ab 9 Hörübungen; die Lehrkraft-Ansicht (Hörmaterial) hat sie immer
     if (listenCount < 9) {
       assert.equal(await dp.locator('#listen-search').count(), 0, 'Suche bei wenigen Hörübungen');
-      await dp.click('button[data-audience="teach"]');
+      await dp.click('.topbar button[data-audience="teach"]');
       await dp.click('.nav-list [data-nav="hoeren"]');
     }
     const n = await dp.locator('#catalog-grid .lcard').count();
     assert.ok(n > 0);
     await dp.fill('#listen-search', 'gelato');
     assert.ok((await dp.locator('#catalog-grid .lcard').count()) < n);
-    if (listenCount < 9) await dp.click('button[data-audience="learn"]');
+    if (listenCount < 9) await dp.click('.topbar button[data-audience="learn"]');
   });
 
   await step('Schriftauswahl wirkt und wird gespeichert', async () => {
@@ -495,7 +497,7 @@ async function step(name, fn) {
 
   await step('Handy: Lehrkräfte-Start ohne abgeschnittene Inhalte', async () => {
     await pp.goto(base, { waitUntil: 'networkidle' });
-    await pp.click('button[data-audience="teach"]');
+    await pp.click('.topbar button[data-audience="teach"]');
     await pp.waitForTimeout(200);
     const cut = await pp.evaluate(() => {
       const box = document.querySelector('.tdash-hero').getBoundingClientRect();
@@ -504,7 +506,7 @@ async function step(name, fn) {
       ).length;
     });
     assert.equal(cut, 0, 'Elemente ragen aus der Startkarte');
-    await pp.click('button[data-audience="learn"]');
+    await pp.click('.topbar button[data-audience="learn"]');
   });
 
   await step('Lernende sehen keine Redaktionsvermerke und keinen Redaktionszugang', async () => {
@@ -552,7 +554,7 @@ async function step(name, fn) {
     await pp.goto(base, { waitUntil: 'networkidle' });
     await pp.evaluate(() => { localStorage.removeItem('daje-arbeitsblatt-v1'); localStorage.removeItem('daje-mappe-schnell-v1'); });
     await pp.reload({ waitUntil: 'networkidle' });
-    await pp.click('button[data-audience="teach"]');
+    await pp.click('.topbar button[data-audience="teach"]');
     await pp.click('[data-ws-open]');
     await pp.fill('#wsq-query', 'articolo');
     await pp.click('[data-wsq-go]');
@@ -593,7 +595,7 @@ async function step(name, fn) {
     const url = await pp.getAttribute('#kl-dialog [data-qr-copy]', 'data-qr-copy');
     await pp.click('#kl-dialog [data-close]');
     await pp.click('#ws-dialog [data-close]');
-    await pp.click('button[data-audience="learn"]');
+    await pp.click('.topbar button[data-audience="learn"]');
     await pp.goto(url, { waitUntil: 'networkidle' });
     assert.equal(await pp.locator('.hw-tasks li').count(), 4);
     await pp.click('.hw-tasks li >> nth=0 >> [data-lesson]');
@@ -752,7 +754,7 @@ async function step(name, fn) {
 
   await step('Arbeitsblatt-Mappe: sammeln, ordnen, zwei Blätter, PDF-Vorschau und Lösungen', async () => {
     await pp.goto(base + '?seite=grammatik', { waitUntil: 'networkidle' });
-    await pp.click('button[data-audience="teach"]');
+    await pp.click('.topbar button[data-audience="teach"]');
     await pp.waitForTimeout(200);
     await pp.evaluate(() => document.querySelectorAll('details.et').forEach(d => (d.open = true)));
     await pp.click('[data-gr-topic="ecco1-are-presente"]');
@@ -924,7 +926,7 @@ async function step(name, fn) {
 
   await step('Redaktion: alle sieben Aufgabentypen per Formular anlegen', async () => {
     await pp.goto(base, { waitUntil: 'networkidle' });
-    await pp.click('button[data-audience="teach"]');
+    await pp.click('.topbar button[data-audience="teach"]');
     await pp.evaluate(() => nav('redaktion'));
     await pp.click('[data-ed-new="listening"]');
     await pp.fill('[data-ed="title"]', 'Alle Typen');
@@ -962,7 +964,7 @@ async function step(name, fn) {
     // Betreiber-Kasten nur mit GitHub-Zugang in diesem Browser (oder als Administrator)
     await pp.evaluate(() => localStorage.setItem('daje-github-v1', JSON.stringify({ token: 'github_pat_ALT' })));
     await pp.reload({ waitUntil: 'networkidle' });
-    await pp.click('button[data-audience="teach"]');
+    await pp.click('.topbar button[data-audience="teach"]');
     await pp.evaluate(() => edCopyFrom('it-a2-roma-citta'));
     await pp.waitForSelector('details#ed-rights');
     assert.equal(await pp.$('#ed-rights.warn'), null);
@@ -999,7 +1001,7 @@ async function step(name, fn) {
 
   await step('Redaktion: eigene Hörübung anlegen, teilen und als Lernende öffnen', async () => {
     await pp.goto(base, { waitUntil: 'networkidle' });
-    await pp.click('button[data-audience="teach"]');
+    await pp.click('.topbar button[data-audience="teach"]');
     await pp.evaluate(() => nav('redaktion'));
     await pp.click('[data-ed-new="listening"]');
     await pp.fill('[data-ed="title"]', 'Test eigene Übung');
@@ -1013,7 +1015,7 @@ async function step(name, fn) {
     await pp.click('[data-ed-act="share"]');
     const url = await pp.getAttribute('#ed-share-dialog [data-qr-copy]', 'data-qr-copy');
     await pp.click('#ed-share-dialog [data-close]');
-    await pp.click('button[data-audience="learn"]');
+    await pp.click('.topbar button[data-audience="learn"]');
     await pp.goto(url, { waitUntil: 'networkidle' });
     await pp.waitForTimeout(300);
     assert.match(await pp.textContent('main h1'), /Test eigene Übung/);
