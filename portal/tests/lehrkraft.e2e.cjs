@@ -1477,7 +1477,7 @@ async function step(name, fn) {
 
   await step('B24 L23-04/L23-08/L23-12/L23-17: Material und Druck ohne falschen Hörtext-Satz; Umfang „Text ≈ … Wörter“; Niveau-Chips gA/eA; Mappen-Titel „Abitur-Training“', async () => {
     const { ctx: c2, page: q } = await fresh();
-    await q.evaluate(id => { openListening(id, false); showTeaching(id); }, VERGA);
+    await q.evaluate(() => { openListening('g-it12-leseverstehen-s2', false); showTeaching('g-it12-leseverstehen-s2'); });
     await q.waitForSelector('#teaching-dialog[open] .editor-banner, .editor-banner');
     const ban = await q.evaluate(() => [...document.querySelectorAll('.editor-banner')].map(e => e.textContent).join(' '));
     assert.match(ban, /noch nicht fachlich geprüft/);

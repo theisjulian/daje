@@ -1789,11 +1789,15 @@ const RIGHT = ['il', 'la', 'lo', 'l’', 'il', 'la', 'l’', 'lo', 'il', 'la'];
     await page.evaluate(() => openListening('g-it13-kolloquium-m1', false));
     await page.waitForTimeout(200);
     const sc = await page.evaluate(() => { const fs = document.querySelector('#listening-form fieldset.q'); return { v: fs.querySelector('textarea').value, z: !!fs.querySelector('.oa-zaehler'), gespeichert: Object.keys(lessonProgress().answers).length }; });
-    assert.equal(sc.v, 'Introduzione: \nMateriale: \nCollegamenti: \nOpinione: \nConclusione: ');
+    assert.equal(sc.v, 'Introduzione: \nMateriale: \nAlmeno due collegamenti: \nOpinione motivata: \nConclusione: ');
     assert.equal(sc.z, false);
     assert.equal(sc.gespeichert, 0);
     // zweite Aufgabe (kein Scaletta-Auftrag) behält ihren Zähler
     assert.equal(await page.evaluate(() => !!document.querySelectorAll('#listening-form fieldset.q')[1].querySelector('.oa-zaehler')), true);
+    // geprüfte Übung ohne Hinweis, ungeprüfte mit einzeiligem Hinweis
+    assert.equal(await page.locator('.unchecked-note').count(), 0);
+    await page.evaluate(() => openListening('g-it13-kolloquium-m4', false));
+    await page.waitForTimeout(200);
     const uh = await page.evaluate(() => ({ span: getComputedStyle(document.querySelector('.unchecked-note > span')).display, quelle: document.querySelector('.listen-sources').textContent }));
     assert.equal(uh.span, 'none');
     assert.match(uh.quelle, /Noch nicht fachlich geprüft\. Kommt dir eine Lösung falsch vor\? Frag deine Lehrkraft\./);
